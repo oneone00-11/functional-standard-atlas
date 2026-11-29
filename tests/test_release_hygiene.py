@@ -122,7 +122,7 @@ def test_the_scan_covers_the_whole_archive():
             continue
         on_disk = {p.relative_to(REPO).as_posix() for p in base.rglob("*")
                    if p.is_file() and p.name != ".DS_Store"
-                   and "_scratch" not in p.parts}
+                   and "_scratch" not in p.parts and "_previous" not in p.parts}
         missing = sorted(on_disk - set(files))
         assert not missing, (
             f"{top}/ ships but {len(missing)} of its files are outside the scan:\n  "

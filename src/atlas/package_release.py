@@ -34,7 +34,9 @@ SHIPPED_UNTRACKED = ("data/raw", "data/frozen", "results")
 # `_scratch` is where development output goes (CONVENTIONS.md): smoke tests,
 # probes and one-off checks, none of which belong in a published archive.
 EXCLUDE_PARTS = ("__pycache__", ".venv", ".pytest_cache", ".git", "cache",
-                 "_scratch", "dist")
+                 "_scratch", "_previous", "dist")
+# `_previous` (results/_previous/) holds the outputs of the previous manuscript and of the
+# intermediate generations, which the present one does not cite: kept on disk, never shipped.
 # `dist` is where release candidates are built. An archive must never contain a
 # previous archive: a 47 MB zip reached a commit once, and the next build then
 # tried to package it into its own successor and failed on the file it had just

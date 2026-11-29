@@ -53,7 +53,9 @@ def test_manifest_covers_the_main_figures_and_tables():
     m = _manifest()
     assert m["by_role"]["main_figure"] >= MIN_MAIN_FIGURES, m["by_role"]
     assert m["by_role"]["main_table"] >= MIN_MAIN_TABLES, m["by_role"]
-    assert m["by_role"]["supp_figure"] > 0 and m["by_role"]["supp_table"] > 0
+    # the present manuscript has no supplementary figures (the previous one's are in
+    # results/_previous/, which ships with no release)
+    assert m["by_role"]["supp_table"] > 0
 
 
 def test_delivered_artefacts_match_their_recorded_hashes():
