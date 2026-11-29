@@ -72,6 +72,9 @@ NAMES: dict[str, str] = {
     "mavedb_rank_ceilings_summary": "mavedb_rank_ceilings_v1.json",
     "deposit_call_auroc": "deposit_call_auroc_v1.tsv",
     "deposit_call_auroc_summary": "deposit_call_auroc_v1.json",
+    # the manuscript's derived quantities, figures, tables and supplementary tables (A5)
+    "manuscript_summaries": "manuscript_summaries_v1.tsv",
+    "manuscript_summaries_summary": "manuscript_summaries_v1.json",
     # the other analyses that read the matrix
     "tie_audit": "tie_audit_v2.tsv",
     "power": "power_v2.tsv",

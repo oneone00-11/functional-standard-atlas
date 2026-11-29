@@ -1,11 +1,11 @@
 {
  "note": "SHA-256 of every delivered figure and table. Regenerate with `python -m atlas.artefact_manifest --write` after a rebuild; tests/test_artefact_manifest.py fails if a delivered artefact drifts from this record.",
- "n_files": 309,
+ "n_files": 311,
  "by_role": {
   "main_figure": 26,
   "supp_figure": 134,
   "main_table": 4,
-  "supp_table": 145
+  "supp_table": 147
  },
  "files": {
   "results/alphagenome_atlas_concordance_v1.tsv": {
@@ -992,6 +992,16 @@
    "role": "supp_table",
    "sha256": "623efd7d7a24945c95122f8f397b64c568ffaf93a9ae9bd22e5a1a6b1ad14fc9",
    "bytes": 9974
+  },
+  "results/manuscript_summaries_v1.json": {
+   "role": "supp_table",
+   "sha256": "287e8aca701eade603f0009b5a849007f8ed404b9840c64fbe93ca347dc8c5da",
+   "bytes": 18916
+  },
+  "results/manuscript_summaries_v1.tsv": {
+   "role": "supp_table",
+   "sha256": "971c457451ae210404b193fb95e775402a3fdaa27a51758fc71388f1035a8a4e",
+   "bytes": 57594
   },
   "results/mapping_summary_v1.json": {
    "role": "supp_table",

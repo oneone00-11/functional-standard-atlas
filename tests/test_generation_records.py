@@ -29,7 +29,9 @@ CURRENT_JSON = ["score_matrix_provenance", "assay_aux_provenance",
                 "error_models_summary", "rank_ceiling_validation_summary",
                 # A4c
                 "rank_ceiling_sensitivity_summary", "mavedb_rank_ceilings_summary",
-                "deposit_call_auroc_summary"]
+                "deposit_call_auroc_summary",
+                # A5
+                "manuscript_summaries_summary"]
 HOME_PATH = re.compile(r"(/Users/|/home/|[A-Za-z]:\\\\Users\\\\)[^/\\\\\"\s]+")
 
 
