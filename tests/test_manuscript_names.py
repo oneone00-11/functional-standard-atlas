@@ -77,3 +77,15 @@ def test_every_layer_reads_its_names_from_here():
         src = (REPO / rel).read_text(encoding="utf-8")
         assert "atlas.manuscript_names" in src, rel
         assert '"pangolin_score": "Pangolin"' not in src, rel       # no copy of its own
+
+
+def test_the_free_texts_words():
+    """TEXT rewords phrases of free text: never S12's evidence (a quotation), each phrase
+    changed, and no new phrase carrying a pipeline word."""
+    assert "evidence" not in mn.TEXT
+    for col, pairs in mn.TEXT.items():
+        for old, new in pairs:
+            assert old != new, (col, old)
+            assert not re.search(r"\bdeposits?\b|\bdeposit's|\bcore\b|\bexternal\b|\bcells?\b"
+                                 r"|\bown:|\bseed\b|atlas\.[a-z]", new), (col, new)
+    assert ("external genes", "additional genes") in mn.TEXT["accessed"]

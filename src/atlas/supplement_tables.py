@@ -15,7 +15,8 @@ members), so the same data give the same bytes.
 The tables are written for the reader: columns and values carry the manuscript's words
 (atlas.manuscript_names: COLUMN, VALUES), and the Description sheet gives each renamed
 column's name in the source file, so that every row can be found again in the outputs,
-which keep the pipeline's names.
+which keep the pipeline's names. Free text is reworded where it carries a pipeline word
+(atlas.manuscript_names.TEXT; S12's evidence, a quotation, never).
 
     python -m atlas.supplement_tables [--out DIR]
 """
@@ -33,7 +34,8 @@ import numpy as np
 import pandas as pd
 
 from atlas import paths
-from atlas.manuscript_names import (COLUMN, RESOURCE_ID, VALUES, VALUES_PARTIAL, call_rule)
+from atlas.manuscript_names import (COLUMN, RESOURCE_ID, TEXT, VALUES, VALUES_PARTIAL,
+                                    call_rule)
 
 REGIONS = ["coding_or_utr", "splice_1_2", "splice_3_10", "splice_11_50", "splice_deep"]
 UNIONS = ["all", "splice_region"]
@@ -138,7 +140,14 @@ def for_readers(frame: pd.DataFrame, rename: dict, keep: tuple) -> tuple[pd.Data
             out[c] = out[c].map(lambda v: VALUES_PARTIAL[c].get(v, v) if isinstance(v, str) else v)
         elif c == "rule":
             out[c] = out[c].map(call_rule)
+        for old, new in TEXT.get(c, ()):
+            TEXT_USED[(c, old)] = TEXT_USED.get((c, old), 0) + int(
+                out[c].map(lambda v: v.count(old) if isinstance(v, str) else 0).sum())
+            out[c] = out[c].map(lambda v: v.replace(old, new) if isinstance(v, str) else v)
     return out, {new: old for old, new in names.items() if new != old}
+
+
+TEXT_USED: dict[tuple[str, str], int] = {}     # (column, phrase) -> times replaced, this run
 
 
 @dataclass
@@ -265,8 +274,9 @@ def _layer(I: Inputs) -> pd.DataFrame:
 
 
 S3_COLUMNS = ["group", "gene", "urn", "stratum", "method", "n", "lof_share", "neutral_in_range",
-              "ceiling_neutral", "ceiling_neutral_lo", "ceiling_neutral_hi", "floor_neutral",
-              "estimable_neutral", "ceiling_own", "ceiling_own_lo", "ceiling_own_hi", "floor_own",
+              "ceiling_neutral", "rank_reliability_neutral", "ceiling_neutral_lo",
+              "ceiling_neutral_hi", "floor_neutral", "estimable_neutral", "ceiling_own",
+              "rank_reliability_own", "ceiling_own_lo", "ceiling_own_hi", "floor_own",
               "estimable_own", "ceiling_v2", "ceiling_lo_v2", "ceiling_hi_v2"]
 
 
@@ -274,7 +284,14 @@ def s3(I: Inputs) -> Table:
     lay = _layer(I)
     reg = lay[lay["stratum"].isin(REGIONS)][S3_COLUMNS].reset_index(drop=True)
     uni = lay[lay["stratum"].isin(UNIONS)][S3_COLUMNS].reset_index(drop=True)
-    defs = {"method": "Error information: replicates (BRCA1) or se (standard errors)"}
+    defs = {"method": "Error information: replicates (BRCA1) or se (standard errors)",
+            "rank_reliability_neutral": "The expected Spearman correlation between two "
+                                        "independent measurements of the set (the square of "
+                                        "the ceiling, which is 0 where this is negative), "
+                                        "neutral-variant model",
+            "rank_reliability_deposited": "The same under the deposited-error model"}
+    # the deposited-error model's expected correlation; COLUMN's rank_reliability is S12's
+    rename = {"rank_reliability_own": "rank_reliability_deposited"}
     return Table(3, "Ceilings by gene and region: the neutral-variant model, the deposited-error "
                     "model and the variance scale",
                  [paths.name("reliability"), paths.name("external_reliability")],
@@ -282,7 +299,7 @@ def s3(I: Inputs) -> Table:
                  "regions: the five regions; sheet unions: all SNVs and all intronic SNVs. A "
                  "ceiling enters a summary when estimable_neutral and neutral_in_range are both "
                  "true",
-                 [Sheet("regions", reg, defs), Sheet("unions", uni, defs)])
+                 [Sheet("regions", reg, defs, rename), Sheet("unions", uni, defs, rename)])
 
 
 S4_COLUMNS = ["group", "gene", "stratum", "model", "n", "rho", "rho_lo", "rho_hi",
@@ -317,7 +334,7 @@ def s5(I: Inputs) -> Table:
     d_em = {"error_model": "neutral-variant: the neutral-variant model; deposited-error: the "
                            "deposited-error model (neutral and own in the outputs)",
             "kind": "How the error is drawn: empirical (residuals) or gaussian",
-            "region": "whole gene: the gene-wide model; otherwise the region of a BRCA1 cell, "
+            "region": "whole gene: the gene-wide model; otherwise the region of a BRCA1 set, "
                       "as S3 Table names it (gene and the regions' names in the outputs)",
             "n": "Residuals (or, for a Gaussian row, variants with a standard error)",
             "centre": "Median of the residuals",
@@ -877,8 +894,13 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
     out = a.out or paths.path("supplement", a.results)
     I = Inputs(a.results)
-    for fn in TABLES:
-        info = write(fn(I), out)
+    TEXT_USED.clear()
+    tables = [fn(I) for fn in TABLES]
+    unused = [(c, old) for c, pairs in TEXT.items() for old, _ in pairs if not TEXT_USED.get((c, old))]
+    if unused:
+        raise ValueError(f"phrases of atlas.manuscript_names.TEXT found nowhere: {unused}")
+    for t in tables:
+        info = write(t, out)
         print(f"[supplement] {info['table']}: {info['rows']}")
     return 0
 

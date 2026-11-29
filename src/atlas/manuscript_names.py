@@ -19,6 +19,7 @@ call_rule        a score set's call rule (deposit_call_auroc_v1.json) -> its wor
 For the supplementary tables (atlas.supplement_tables): COLUMN, the columns renamed for the
 reader (a sheet may override one); VALUES, the words of the values of a column, by the
 reader's column name (VALUES_PARTIAL: a free-text column's few values that read otherwise);
+TEXT, the phrases of free text that carry a pipeline word, in the manuscript's words;
 RESOURCE_ID, predictor_resources_v2's names -> the predictor column (S1 Table's pipeline_id).
 """
 from __future__ import annotations
@@ -130,6 +131,39 @@ VALUES = {
 # free text with "deposit" as a noun, where a value is one of a few
 VALUES_PARTIAL = {"classes_source": {"the deposit carries no functional classification":
                                      "the score set carries no functional classification"}}
+# free text (A6.2): the outputs' phrases that carry a pipeline word (external, core, cell,
+# own, a prediction's or a module's name, deposit as a noun, seed) and the manuscript's
+# words for them, by the reader's column name; replaced in this order wherever they occur.
+# S12's evidence, which quotes its sources, is never reworded; every phrase must be found.
+TEXT = {
+    "accessed": [("external genes", "additional genes")],
+    "possible_mave_sge_overlap": [
+        ("are core genes of this atlas, so those two cells are flagged",
+         "are atlas genes, so its values in those two genes are flagged")],
+    "kind": [("within the cell", "within the set")],
+    "error_column": [("(d within the cell)", "(d within the set)")],
+    "neutral_source": [("atlas.error_models (neutral SNVs)", "the atlas's neutral class (neutral SNVs)")],
+    "note": [
+        # S6: the predictions that could not be made, by S6's column names
+        ("per_variant: not computable", "each variant's standard error: not computable"),
+        ("own: not computable", "deposited-error model: not computable"),
+        ("neutral: not computable", "neutral-variant model: not computable"),
+        ("d within the cell", "d within the set"),
+        # S6 and S12: deposit as a noun
+        ("the deposit has no error column", "the score set has no error column"),
+        ("the deposit carries no error", "the score set carries no error"),
+        ("one constant per deposit", "one constant per score set"),
+        ("One replicate per deposit", "One replicate per score set"),
+        ("The deposit rounds", "The score set rounds"),
+        ("the deposits' titles", "the score sets' titles"),
+        ("the deposit's title", "the score set's title"),
+        ("the deposit's own record", "the score set's own record"),
+        ("not the deposit's", "not the score set's"),
+        ("The deposit's paper", "The score set's paper"),
+    ],
+    "platform_basis": [("seed: score_95CI_low and title", "the column score_95CI_low and the title"),
+                       ("seed: score_95CI_low", "the column score_95CI_low")],
+}
 RESOURCE_ID = {
     "AlphaGenome": "alphagenome", "SpliceAI": "spliceai_ds", "Pangolin": "pangolin_score",
     "CADD": "cadd", "AlphaMissense": "alphamissense", "Evo2-7B": "evo2", "GPN-MSA": "gpn_msa",

@@ -37,6 +37,9 @@ def test_table1():
     assert (t1.loc[mt.ATLAS_GENES, "Predictors"] == "23").all()
     assert (t1.loc[mt.ADDITIONAL_GENES, "Predictors"] == "13").all()
     assert (t1.loc[mt.ADDITIONAL_GENES, "Note"] == mt.CODING_NOTE).all()
+    # the references (A6.2): PALB2, CTCF and SFPQ in one preprint, SBDS's score set cited itself
+    assert list(t1.loc[["PALB2", "CTCF", "SFPQ", "SBDS", "BRCA1", "RAD51D"], "Reference"]) == [
+        "N20", "N20", "N20", "N16", "19", "N5"]
 
 
 def test_table2():

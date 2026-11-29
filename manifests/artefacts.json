@@ -1676,8 +1676,8 @@
   },
   "results/supplement_v6/S12_Table.xlsx": {
    "role": "supp_table",
-   "sha256": "feaedb9bef711a30e55271cb3a9e509f6987ec2ad63e638f49dff8c75aec9989",
-   "bytes": 638726
+   "sha256": "fe7419f3a7654622f4bc18fa18b5a421d767967bcbf1bf2854ee51ff5b486a96",
+   "bytes": 638811
   },
   "results/supplement_v6/S12_Table_accounting.tsv": {
    "role": "supp_table",
@@ -1686,13 +1686,13 @@
   },
   "results/supplement_v6/S12_Table_audit.tsv": {
    "role": "supp_table",
-   "sha256": "7a31a9a3a0138cc493a3547d4c8edd68644104b129409aa4c8308c947303ed48",
-   "bytes": 182580
+   "sha256": "ae684c74f6a66849cef0fcd91cfc8d69aeeb8c98e1b89b599b7298c439a4f7df",
+   "bytes": 182670
   },
   "results/supplement_v6/S12_Table_ceilings.tsv": {
    "role": "supp_table",
-   "sha256": "60b1ce6434ac58adcf995a41b4f16866e4110fa1e7528eeabe8d45b1fc67e134",
-   "bytes": 584214
+   "sha256": "248081092661b2fe25a1d39a1b9a6efd7d354283b09ab306e1157ec42f04f670",
+   "bytes": 584236
   },
   "results/supplement_v6/S12_Table_rank_ceilings.tsv": {
    "role": "supp_table",
@@ -1701,8 +1701,8 @@
   },
   "results/supplement_v6/S12_Table_survey.tsv": {
    "role": "supp_table",
-   "sha256": "015d0f029a230b199a007ba5a91279f2f382031fc32aa1d444bacaa243f683d5",
-   "bytes": 754722
+   "sha256": "d7b1d98a93091bf55bfbabd3a3b34aeee0cdb5a826cf2a4b3883ef5e7cd28a9c",
+   "bytes": 767165
   },
   "results/supplement_v6/S13_Table.tsv": {
    "role": "supp_table",
@@ -1716,13 +1716,13 @@
   },
   "results/supplement_v6/S1_Table.tsv": {
    "role": "supp_table",
-   "sha256": "a32456deb17713404974c7ab85d44b8968a60c5ba7859c215894842fb7daceb5",
-   "bytes": 12434
+   "sha256": "d0cbeeca2d999665be8f2b8981cd8da03f5d12fba3c80e2ee67f54ac2981598b",
+   "bytes": 12437
   },
   "results/supplement_v6/S1_Table.xlsx": {
    "role": "supp_table",
-   "sha256": "be7e8f4c00d856fc465e373e5f4adfee28c99fc578b3427c3fbf33c158bbcf3a",
-   "bytes": 11347
+   "sha256": "d4b2560d8148705c74e5a2be03e1816c58c277ec16048e8d7b79cf1988623613",
+   "bytes": 11348
   },
   "results/supplement_v6/S2_Table.xlsx": {
    "role": "supp_table",
@@ -1741,18 +1741,18 @@
   },
   "results/supplement_v6/S3_Table.xlsx": {
    "role": "supp_table",
-   "sha256": "3b47a56b3312ff814023f7b3bc7ff9ba21d03c7aaa51e542ced0c2785f7e4155",
-   "bytes": 20242
+   "sha256": "25498bd62fcd103e69727bb5d56e75a6c426d9b19d6a81fad6602c26c7f2a425",
+   "bytes": 22047
   },
   "results/supplement_v6/S3_Table_regions.tsv": {
    "role": "supp_table",
-   "sha256": "fd8af4b77fb7f42b2bd56e7cc5a10a18f4ee0b0ffaa332616dbbd710150a4ce5",
-   "bytes": 11635
+   "sha256": "b1f6eba1253050b382be0d5bd82f387108e98a3d30fa57a582f2842071fd2ce6",
+   "bytes": 13219
   },
   "results/supplement_v6/S3_Table_unions.tsv": {
    "role": "supp_table",
-   "sha256": "a4e6eaf23bbc2d670d667dbcf8e8ee1176265653b69dd49561029f7f911dceaa",
-   "bytes": 5748
+   "sha256": "cab84048382f89812933b798a87a7580d3470b96646d1896705186067abc22ae",
+   "bytes": 6490
   },
   "results/supplement_v6/S4_Table.xlsx": {
    "role": "supp_table",
@@ -1771,13 +1771,13 @@
   },
   "results/supplement_v6/S5_Table.xlsx": {
    "role": "supp_table",
-   "sha256": "b95754ced4c1a893169a1bfb2b8842c1a110caa83a180896b48ab70b4d2c747d",
-   "bytes": 14538
+   "sha256": "2c3f762012bc7a4e5b50bd712e8add2c454b90b789feae915267adb092b8dfd9",
+   "bytes": 14537
   },
   "results/supplement_v6/S5_Table_error_models.tsv": {
    "role": "supp_table",
-   "sha256": "6c014791adb4d6f4f2490cb9d1399a7eb831f7996c234836738c56ee3ac57b65",
-   "bytes": 4774
+   "sha256": "3bebd9fc0be00a011f7e595b6a099adb30761ecb7415fc9f46b59826d575eb0b",
+   "bytes": 4760
   },
   "results/supplement_v6/S5_Table_error_scale.tsv": {
    "role": "supp_table",
@@ -1786,13 +1786,13 @@
   },
   "results/supplement_v6/S6_Table.tsv": {
    "role": "supp_table",
-   "sha256": "b3ab31cf2c9e97d879fccf086432107680948cc94279367b7a8e811517134802",
-   "bytes": 8467
+   "sha256": "9f2a0fa52077638128de4eceab16a6c95abf96fe192f0b6e72d74bca6a73e9ce",
+   "bytes": 8781
   },
   "results/supplement_v6/S6_Table.xlsx": {
    "role": "supp_table",
-   "sha256": "cbf58db5fc03d21d1d70cdf51124211c8fd5f357c3551f8d6bd62e410ee0c848",
-   "bytes": 12451
+   "sha256": "79dfd76b22ee83ab2e516d79f5bfd7a7d9976ffa87be441085c31de6432793b4",
+   "bytes": 12471
   },
   "results/supplement_v6/S7_Table.xlsx": {
    "role": "supp_table",
@@ -1856,8 +1856,8 @@
   },
   "results/table1_v6.tsv": {
    "role": "main_table",
-   "sha256": "92f785c712478d971b9508320dc2de873d0cd8f9447c58c3390f864634c90607",
-   "bytes": 2772
+   "sha256": "63216131860217a2644b3b076011d380530e8f9768096974e1cadfbc12a43459",
+   "bytes": 2773
   },
   "results/table2_model_inventory.tsv": {
    "role": "main_table",
@@ -1896,8 +1896,8 @@
   },
   "results/tables_v6_preview.md": {
    "role": "main_table",
-   "sha256": "91432581228bc2197a2e3a37855f754ad7368832c4471c51d257fb3b71bb4ff1",
-   "bytes": 4039
+   "sha256": "dc890cfc0bb03db02ac1e23a4426e04410fedfdaacfe37d99754fc6569632130",
+   "bytes": 4040
   },
   "results/tie_audit_rounded_vs_fullprec_v1.tsv": {
    "role": "supp_table",

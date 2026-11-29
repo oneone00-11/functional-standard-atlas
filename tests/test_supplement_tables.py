@@ -1,6 +1,6 @@
-"""The supplementary tables (A5.5): the rows of every sheet, a definition for every column,
-the workbook beside its text files, and the tables computed again give the delivered
-bytes."""
+"""The supplementary tables (A5.5, A6.2): the rows of every sheet, a definition for every
+column, the workbook beside its text files, the free text in the manuscript's words, S3's
+expected correlations, and the tables computed again give the delivered bytes."""
 from __future__ import annotations
 
 import re
@@ -137,3 +137,48 @@ def test_s14_is_gone_and_the_unions_sit_apart():
     top9, _ = _description(9)
     assert "the additional genes" in top9["Rows"] and "external" not in top9["Rows"]
 
+
+
+def test_free_text_carries_the_manuscripts_words():
+    """The pipeline's words are reworded in free text (atlas.manuscript_names.TEXT): no
+    deposit as a noun, no core or external genes, no cell for a set, no prediction or module
+    name; S12's evidence, which quotes its sources, is the output's own."""
+    import pandas as pd
+    t = dict(_tsvs())
+    d = _delivered()
+    noun = r"\bthe deposit\b|\bdeposit's|\bdeposits'|per deposit\b|\bThe deposit\b"
+    for f, c in (("S6_Table.tsv", "note"), ("S12_Table_audit.tsv", "note"), ("S12_Table_ceilings.tsv", "note")):
+        assert not t[d / f][c].str.contains(noun).any(), (f, c)
+    s1 = t[d / "S1_Table.tsv"]
+    assert s1["accessed"].str.contains("additional genes").sum() == 1
+    assert not s1["accessed"].str.contains("external").any()
+    assert s1["possible_mave_sge_overlap"].str.contains("BRCA1 and RAD51C are atlas genes").sum() == 1
+    assert not t[d / "S5_Table_error_models.tsv"]["kind"].str.contains("cell").any()
+    s6 = t[d / "S6_Table.tsv"]
+    assert not s6["note"].str.contains(r"\b(?:own|per_variant|neutral): ").any()
+    assert not s6["neutral_source"].str.contains(r"atlas\.").any()
+    assert not t[d / "S12_Table_survey.tsv"]["platform_basis"].str.contains("seed").any()
+    audit = t[d / "S12_Table_audit.tsv"]
+    src = pd.read_csv(paths.path("mavedb_survey_reaudit"), sep="\t", dtype=str, keep_default_na=False)
+    assert list(audit["evidence"]) == list(src.set_index("urn").loc[audit["urn"], "evidence"])
+
+
+def test_s3_gives_the_expected_correlation_of_two_measurements():
+    """S3's rank_reliability columns follow their ceilings and are the layer tables'
+    expected Spearman correlations between two measurements; the ceiling is their square
+    root, 0 where they are negative."""
+    import math
+    t = dict(_tsvs())
+    for sheet in ("regions", "unions"):
+        s3 = t[_delivered() / f"S3_Table_{sheet}.tsv"]
+        cols = list(s3.columns)
+        assert cols[cols.index("ceiling_neutral") + 1] == "rank_reliability_neutral"
+        assert cols[cols.index("ceiling_deposited") + 1] == "rank_reliability_deposited"
+        for r in s3.itertuples(index=False):
+            for m, c in (("rank_reliability_neutral", "ceiling_neutral"),
+                         ("rank_reliability_deposited", "ceiling_deposited")):
+                assert math.sqrt(max(float(getattr(r, m)), 0.0)) == float(getattr(r, c)), (r.gene, r.region)
+    _, cols = _description(3)
+    origin = {c: o for _, c, o in cols}
+    assert origin["rank_reliability_deposited"] == "rank_reliability_own"
+    assert not origin["rank_reliability_neutral"]

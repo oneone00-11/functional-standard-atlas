@@ -39,11 +39,12 @@ ADDITIONAL_GENES = ["CTCF", "RAD51D", "SBDS", "SFPQ", "XRCC2"]
 GENES = ATLAS_GENES + ADDITIONAL_GENES
 SPLICE3 = ["spliceai_ds", "pangolin_score", "alphagenome"]
 CODING3 = ["bayesdel_addaf", "cadd", "alphamissense"]
-# the manuscript draft's working reference numbers (v5's, and N for the new ones); the
-# score sets of CTCF, SFPQ and SBDS are cited themselves, having no publication
-REFERENCE = {"BRCA1": "19", "BRCA2": "38", "BARD1": "40", "PALB2": "39", "BAP1": "35",
-             "RAD51C": "36", "VHL": "37", "RAD51D": "N5", "XRCC2": "N5", "CTCF": "N13",
-             "SFPQ": "N15", "SBDS": "N16"}
+# the manuscript draft's working reference numbers (v5's, and N for the new ones): PALB2,
+# CTCF and SFPQ are reported in one preprint (N20); the score set of SBDS is cited itself,
+# having no publication
+REFERENCE = {"BRCA1": "19", "BRCA2": "38", "BARD1": "40", "PALB2": "N20", "BAP1": "35",
+             "RAD51C": "36", "VHL": "37", "RAD51D": "N5", "XRCC2": "N5", "CTCF": "N20",
+             "SFPQ": "N20", "SBDS": "N16"}
 DASH = "—"
 EN = "–"
 CODING_NOTE = ("Coding and UTR: the SNVs with a score and a standard error; they serve to "
