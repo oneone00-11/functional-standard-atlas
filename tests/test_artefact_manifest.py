@@ -57,8 +57,10 @@ def test_manifest_covers_the_main_figures_and_tables():
 
 
 def test_delivered_artefacts_match_their_recorded_hashes():
-    if not RESULTS.is_dir() or not any(RESULTS.iterdir()):
-        pytest.skip("results/ not built in this checkout")
+    sys.path.insert(0, str(REPO / "src"))
+    from atlas import paths
+    if not paths.built():
+        pytest.skip("results/ not built in this checkout (it holds the tracked files only)")
     problems = check()
     assert not problems, "delivered artefacts drifted from the manifest:\n" + "\n".join(problems)
 

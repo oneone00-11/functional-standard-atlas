@@ -1,0 +1,51 @@
+Region	Column	Cell	Keys
+Coding and UTR	Genes with error information	9	variance.coding_or_utr.genes
+Coding and UTR	Genes with an estimable ceiling	9	ceiling.coding_or_utr.genes
+Coding and UTR	Ceiling, median (range)	0.63 (0.51–0.76)	ceiling.coding_or_utr.median; ceiling.coding_or_utr.min; ceiling.coding_or_utr.max
+Coding and UTR	Variance-scale ceiling, median (range)	0.95 (0.89–0.99)	variance.coding_or_utr.median; variance.coding_or_utr.min; variance.coding_or_utr.max
+Coding and UTR	ρ / ceiling, median (genes): 1	BayesDel 0.58 (4)	share.coding_or_utr.bayesdel_addaf.median; share.coding_or_utr.genes
+Coding and UTR	ρ / ceiling, median (genes): 2	CADD 0.57 (4)	share.coding_or_utr.cadd.median; share.coding_or_utr.genes
+Coding and UTR	ρ / ceiling, median (genes): 3	AlphaMissense 0.54 (4)	share.coding_or_utr.alphamissense.median; share.coding_or_utr.genes
+Coding and UTR	AUROC, median (genes): SpliceAI	—	
+Coding and UTR	AUROC, median (genes): Pangolin	—	
+Coding and UTR	AUROC, median (genes): AlphaGenome	—	
+±1–2 bp	Genes with error information	8	variance.splice_1_2.genes
+±1–2 bp	Genes with an estimable ceiling	—	
+±1–2 bp	Ceiling, median (range)	Outside the model's range	ceiling.splice_1_2.in_range
+±1–2 bp	Variance-scale ceiling, median (range)	0.84 (0.45–0.99)	variance.splice_1_2.median; variance.splice_1_2.min; variance.splice_1_2.max
+±1–2 bp	ρ / ceiling, median (genes): 1	—	
+±1–2 bp	ρ / ceiling, median (genes): 2	—	
+±1–2 bp	ρ / ceiling, median (genes): 3	—	
+±1–2 bp	AUROC, median (genes): SpliceAI	0.55 (3)	auroc.splice_1_2.spliceai_ds.median; auroc.splice_1_2.genes
+±1–2 bp	AUROC, median (genes): Pangolin	0.51 (3)	auroc.splice_1_2.pangolin_score.median; auroc.splice_1_2.genes
+±1–2 bp	AUROC, median (genes): AlphaGenome	0.56 (3)	auroc.splice_1_2.alphagenome.median; auroc.splice_1_2.genes
+3–10 bp	Genes with error information	9	variance.splice_3_10.genes
+3–10 bp	Genes with an estimable ceiling	8	ceiling.splice_3_10.genes
+3–10 bp	Ceiling, median (range)	0.67 (0.47–0.76)	ceiling.splice_3_10.median; ceiling.splice_3_10.min; ceiling.splice_3_10.max
+3–10 bp	Variance-scale ceiling, median (range)	0.93 (0.88–0.99)	variance.splice_3_10.median; variance.splice_3_10.min; variance.splice_3_10.max
+3–10 bp	ρ / ceiling, median (genes): 1	SpliceAI 0.46 (8)	share.splice_3_10.spliceai_ds.median; share.splice_3_10.spliceai_ds.genes
+3–10 bp	ρ / ceiling, median (genes): 2	Pangolin 0.58 (8)	share.splice_3_10.pangolin_score.median; share.splice_3_10.pangolin_score.genes
+3–10 bp	ρ / ceiling, median (genes): 3	AlphaGenome 0.57 (8)	share.splice_3_10.alphagenome.median; share.splice_3_10.alphagenome.genes
+3–10 bp	AUROC, median (genes): SpliceAI	0.87 (8)	auroc.splice_3_10.spliceai_ds.median; auroc.splice_3_10.genes
+3–10 bp	AUROC, median (genes): Pangolin	0.88 (8)	auroc.splice_3_10.pangolin_score.median; auroc.splice_3_10.genes
+3–10 bp	AUROC, median (genes): AlphaGenome	0.89 (8)	auroc.splice_3_10.alphagenome.median; auroc.splice_3_10.genes
+11–50 bp	Genes with error information	9	variance.splice_11_50.genes
+11–50 bp	Genes with an estimable ceiling	3	ceiling.splice_11_50.estimable
+11–50 bp	Ceiling, median (range)	0.47 (0.45–0.52)	ceiling.splice_11_50.median; ceiling.splice_11_50.min; ceiling.splice_11_50.max
+11–50 bp	Variance-scale ceiling, median (range)	0.81 (0.25–0.97)	variance.splice_11_50.median; variance.splice_11_50.min; variance.splice_11_50.max
+11–50 bp	ρ / ceiling, median (genes): 1	SpliceAI 0.13 (3)	share.splice_11_50.spliceai_ds.median; share.splice_11_50.spliceai_ds.genes
+11–50 bp	ρ / ceiling, median (genes): 2	Pangolin 0.49 (3)	share.splice_11_50.pangolin_score.median; share.splice_11_50.pangolin_score.genes
+11–50 bp	ρ / ceiling, median (genes): 3	AlphaGenome 0.27 (3)	share.splice_11_50.alphagenome.median; share.splice_11_50.alphagenome.genes
+11–50 bp	AUROC, median (genes): SpliceAI	0.76 (7)	auroc.splice_11_50.spliceai_ds.median; auroc.splice_11_50.genes
+11–50 bp	AUROC, median (genes): Pangolin	0.78 (7)	auroc.splice_11_50.pangolin_score.median; auroc.splice_11_50.genes
+11–50 bp	AUROC, median (genes): AlphaGenome	0.78 (7)	auroc.splice_11_50.alphagenome.median; auroc.splice_11_50.genes
+>50 bp	Genes with error information	4	variance.splice_deep.genes
+>50 bp	Genes with an estimable ceiling	0	ceiling.splice_deep.estimable_count
+>50 bp	Ceiling, median (range)	—	
+>50 bp	Variance-scale ceiling, median (range)	0.00 (0.00–0.22)	variance.splice_deep.median; variance.splice_deep.min; variance.splice_deep.max
+>50 bp	ρ / ceiling, median (genes): 1	—	
+>50 bp	ρ / ceiling, median (genes): 2	—	
+>50 bp	ρ / ceiling, median (genes): 3	—	
+>50 bp	AUROC, median (genes): SpliceAI	—	
+>50 bp	AUROC, median (genes): Pangolin	—	
+>50 bp	AUROC, median (genes): AlphaGenome	—	

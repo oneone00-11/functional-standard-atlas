@@ -9,6 +9,7 @@ Rules honored here (CONVENTIONS.md):
 
 from __future__ import annotations
 
+import os
 import random
 from pathlib import Path
 
@@ -70,11 +71,15 @@ def _ensembl_ref_bases(chrom: str, pos: int, length: int) -> str:
     return r.text.strip().upper()
 
 
+@pytest.mark.skipif(os.environ.get("ATLAS_NETWORK_TESTS") != "1",
+                    reason="queries the Ensembl REST API; set ATLAS_NETWORK_TESTS=1 to run it "
+                           "(make test does not reach the network by itself)")
 def test_ref_alleles_match_grch38_live(matrix):
     """Spot-check: mapped ref alleles must equal the live GRCh38 reference.
 
     A seeded random sample of mapped variants is checked; expected bases come
-    from a live Ensembl REST query, never from hardcoded values.
+    from a live Ensembl REST query, never from hardcoded values. It runs only when
+    ATLAS_NETWORK_TESTS=1.
     """
     requests = pytest.importorskip("requests")
     ok = matrix[matrix["mapping_status"] == "ok"]

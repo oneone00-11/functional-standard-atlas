@@ -102,6 +102,8 @@ def test_every_cell_of_table2_is_the_text_of_named_rows():
 
 def test_computed_again_the_same_bytes(tmp_path):
     _tables()
+    if not paths.built():
+        pytest.skip("the pipeline's outputs are not in this checkout (results/ holds the tracked files only)")
     assert mt.main(["--out", str(tmp_path)]) == 0
     for p in (T1, T2, KEYS, KEYS1, MD):
         assert (tmp_path / p.name).read_bytes() == p.read_bytes(), p.name

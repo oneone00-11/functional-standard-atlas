@@ -82,7 +82,7 @@ def test_weak_matches_are_a_separate_class():
     number in a dense range matches by coincidence, so the checker alone could
     not have caught the complementarity range. That binding is what the
     analysis-claims manifest provides."""
-    if not RESULTS.is_dir() or not any(RESULTS.iterdir()):
+    if not __import__('atlas.paths', fromlist=['built']).built():
         pytest.skip("results/ not built in this checkout")
     pool = pipeline_values()
     n = int(np.sum(np.abs(pool - 0.12) <= 0.005))
@@ -194,7 +194,7 @@ def test_a_stale_count_would_otherwise_pass_as_verified(tmp_path):
     """Pinned so this check is never dropped as redundant with the value pool."""
     import numpy as np
     from atlas.check_manuscript_numbers import pipeline_values
-    if not RESULTS.is_dir() or not any(RESULTS.iterdir()):
+    if not __import__('atlas.paths', fromlist=['built']).built():
         pytest.skip("results/ not built in this checkout")
     pool = pipeline_values()
     for stale in (102, 118):

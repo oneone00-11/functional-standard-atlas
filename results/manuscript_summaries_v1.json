@@ -1,0 +1,1038 @@
+{
+ "definition": {
+  "rows": "one per number the manuscript cites that no output holds as a value; key, value (full precision), text (as printed), definition, sources, section",
+  "section": "the part of the manuscript the row was first made for; where each number is printed is given by config/manuscript_contexts.yaml, which the number gate (atlas.number_gate) reads",
+  "filters": "SNVs; avi in BRCA1 and RAD51C in no quantity across genes; estimable = estimable_neutral and neutral_in_range; medians and ranges across genes",
+  "variance_scale": "a summary of the variance-scale ceiling (ceiling_v2) across genes takes every gene with error information in the region (its main SNV row), whether or not the ceiling is estimable there",
+  "names": "predictors as the manuscript names them (atlas.manuscript_names.PREDICTOR)",
+  "mavedb_groups": "the stability platform (the survey's platform designed_stability), whatever the target; otherwise human score sets (a human target); otherwise score sets of other natural targets. The same as mavedb_ceilings_v2's stratum for every candidate (checked). mavedb.human and its two companions count every human target, the platform's included (S12 Table only)",
+  "text": "the full-precision value rounded once: decimal round-half-up (decimal.ROUND_HALF_UP) on the exact decimal expansion of the stored value, with no intermediate rounding; a percentage is the value multiplied by 100, then rounded; counts carry thousands separators; U+2212 for minus; words (none, most, every, about half, close to 0) where the manuscript prints words",
+  "bounds": "where the manuscript states a bound (at most, no more than, up to, at least, below, more than half), the number is the row's own text or the fixed threshold named, and the statement holds for the full-precision value (bound_statements)",
+  "nonuniform_nonsense": {
+   "rule": "spread_ratio >= 2: the nonsense class scatters at least twice as widely as the neutral class",
+   "same_genes_for": "any threshold above 1.52 (BRCA2) and up to 3.01 (SBDS)",
+   "genes_not_uniform": [
+    "BAP1",
+    "BARD1",
+    "CTCF",
+    "PALB2",
+    "RAD51C",
+    "RAD51D",
+    "SBDS",
+    "SFPQ",
+    "VHL",
+    "XRCC2"
+   ],
+   "genes_uniform": [
+    "BRCA1",
+    "BRCA2"
+   ]
+  },
+  "sge_score_sets": {
+   "rule": "status ok and reproduces_v2 in mavedb_rank_ceilings_v1.tsv, title matching SGE|saturation genome editing (case ignored)",
+   "urns": [
+    "urn:mavedb:00000097-0-2",
+    "urn:mavedb:00000662-k-1",
+    "urn:mavedb:00000662-l-1",
+    "urn:mavedb:00000662-m-1",
+    "urn:mavedb:00000662-n-1",
+    "urn:mavedb:00000662-q-1",
+    "urn:mavedb:00001250-a-2",
+    "urn:mavedb:00001259-a-2",
+    "urn:mavedb:00001260-a-2",
+    "urn:mavedb:00001262-a-3",
+    "urn:mavedb:00001263-a-2",
+    "urn:mavedb:00001264-a-2",
+    "urn:mavedb:00001265-a-2"
+   ]
+  },
+  "q_values": [
+   0.5,
+   0.85,
+   0.97
+  ],
+  "q_ties": 0.85,
+  "ties": "ties.splice_3_10.<predictor>.max: in each 3-10 bp set of Fig 2B (the genes with an estimable ceiling x SpliceAI, Pangolin and AlphaGenome), the share of the SNVs whose score another SNV of the set shares exactly; the set rebuilt as atlas.matched_ceilings builds its cells and checked against the cell's set_sha and n; per predictor the highest gene. The statement that these predictors give nearly every variant a score of its own holds while no share exceeds 0.05 (bound_statements)",
+  "selftest_real_cells": "selftest.real_cells.*: the part real_cells of the self-test table (gene x region x error model); within 0.05 unless bias_above_0.05 (|mean_bias| above atlas.rank_ceiling.REAL_BIAS_TOL), checked against the record's acceptance",
+  "reads": "results/ only, and the source files named in constants; nothing is estimated again"
+ },
+ "checks": {
+  "keys_unique": true,
+  "matrix_rows_as_provenance": true,
+  "predictor_resources_rows_as_predictors_core": true,
+  "snv_counts_core_sum": true,
+  "snv_counts_external_intronic_sum": true,
+  "snvs_by_region_sum": true,
+  "mavedb_groups_sum": true,
+  "mavedb_accounting_agrees": true,
+  "selftest_settings": true,
+  "bound_statements_hold": true,
+  "constants_resolved": true,
+  "holds": true
+ },
+ "bound_statements": [
+  {
+   "key": "selftest.signal.mean_bias.max_abs",
+   "statement": "the mean bias was at most 0.03 in absolute value",
+   "relation": "<=",
+   "bound": 0.03,
+   "value": 0.028110144455657973,
+   "holds": true
+  },
+  {
+   "key": "sensitivity.bins.max_abs",
+   "statement": "moved the ceiling by no more than 0.03",
+   "relation": "<=",
+   "bound": 0.03,
+   "value": 0.025965693105416854,
+   "holds": true
+  },
+  {
+   "key": "sensitivity.threshold.max_abs",
+   "statement": "moved it by up to 0.09",
+   "relation": "<=",
+   "bound": 0.09,
+   "value": 0.08741872368668119,
+   "holds": true
+  },
+  {
+   "key": "pairs.splice3.splice_3_10.max_abs_delta",
+   "statement": "no difference ... exceeded 0.016",
+   "relation": "<=",
+   "bound": 0.016,
+   "value": 0.01599173268514642,
+   "holds": true
+  },
+  {
+   "key": "calls.share_abnormal.splice_11_50.max",
+   "statement": "at 11-50 bp no more than 10%",
+   "relation": "<=",
+   "bound": 0.1,
+   "value": 0.09630818619582665,
+   "holds": true
+  },
+  {
+   "key": "canonical.spliceai_median.min",
+   "statement": "the median SpliceAI delta score was at least 0.92 in every gene",
+   "relation": ">=",
+   "bound": 0.92,
+   "value": 0.9244385361671448,
+   "holds": true
+  },
+  {
+   "key": "auroc.splice_11_50.CTCF.max",
+   "statement": "CTCF ... with AUROCs below 0.5 at 11-50 bp",
+   "relation": "<",
+   "bound": 0.5,
+   "value": 0.468783842321854,
+   "holds": true
+  },
+  {
+   "key": "canonical.sensitivity.lof_share.min",
+   "statement": "more than half of these SNVs scored at the loss-of-function level",
+   "relation": ">",
+   "bound": 0.5,
+   "value": 0.6888888888888889,
+   "holds": true
+  },
+  {
+   "key": "mavedb.published.designed_stability_share",
+   "statement": "More than half of the published score sets, 1,623, came from a single protein-stability platform",
+   "relation": ">",
+   "bound": 0.5,
+   "value": 0.5790224759186586,
+   "holds": true
+  },
+  {
+   "key": "selftest.signal.max_abs_error.max",
+   "statement": "no data set was off by more than 0.05 (S1 Text)",
+   "relation": "<=",
+   "bound": 0.05,
+   "value": 0.048026980087870985,
+   "holds": true
+  },
+  {
+   "key": "ties.splice_3_10.spliceai_ds.max",
+   "statement": "these predictors give nearly every variant a score of its own (no share of tied scores above 0.05; S1 Text, discussion)",
+   "relation": "<=",
+   "bound": 0.05,
+   "value": 0.0026041666666666665,
+   "holds": true
+  },
+  {
+   "key": "ties.splice_3_10.pangolin_score.max",
+   "statement": "these predictors give nearly every variant a score of its own (no share of tied scores above 0.05; S1 Text, discussion)",
+   "relation": "<=",
+   "bound": 0.05,
+   "value": 0.0,
+   "holds": true
+  },
+  {
+   "key": "ties.splice_3_10.alphagenome.max",
+   "statement": "these predictors give nearly every variant a score of its own (no share of tied scores above 0.05; S1 Text, discussion)",
+   "relation": "<=",
+   "bound": 0.05,
+   "value": 0.03515625,
+   "holds": true
+  },
+  {
+   "key": "sensitivity.threshold.genes_beyond_0_05",
+   "statement": "changes beyond 0.05 confined to the genes named",
+   "relation": "genes with |change| > 0.05",
+   "bound": 0.05,
+   "value": "BAP1 and RAD51D",
+   "holds": true
+  }
+ ],
+ "constants": {
+  "note": "the numbers of Materials and methods that are no row of the table; a code constant carries its value as read from the source, an output field is named and not copied",
+  "code": [
+   {
+    "number": "112",
+    "meaning": "the Ensembl release whose MANE Select exons anchor the additional genes' transcript models",
+    "file": "src/atlas/external_coding.py",
+    "constant": "module docstring",
+    "value": 112,
+    "resolved": true
+   },
+   {
+    "number": "2",
+    "meaning": "the region cut: canonical splice sites are intronic offsets 1-2",
+    "file": "src/atlas/evaluate.py",
+    "constant": "classify_region",
+    "value": 2,
+    "resolved": true
+   },
+   {
+    "number": "10",
+    "meaning": "the region cut: offsets 3-10",
+    "file": "src/atlas/evaluate.py",
+    "constant": "classify_region",
+    "value": 10,
+    "resolved": true
+   },
+   {
+    "number": "50",
+    "meaning": "the region cut: offsets 11-50; beyond 50 bp the rest",
+    "file": "src/atlas/evaluate.py",
+    "constant": "classify_region",
+    "value": 50,
+    "resolved": true
+   },
+   {
+    "number": "1.96",
+    "meaning": "the deposited 95% interval equals the score +- 1.96 SE (additional genes)",
+    "file": "src/atlas/external_reliability.py",
+    "constant": "CI_Z",
+    "value": 1.96,
+    "resolved": true
+   },
+   {
+    "number": "1.96",
+    "meaning": "the same check for BARD1 and PALB2",
+    "file": "src/atlas/assay_aux.py",
+    "constant": "literal in the interval check",
+    "value": 1.96,
+    "resolved": true
+   },
+   {
+    "number": "5",
+    "meaning": "neighbours on each side for the local median of a control class",
+    "file": "src/atlas/control_classes.py",
+    "constant": "NEIGHBOURS",
+    "value": 5,
+    "resolved": true
+   },
+   {
+    "number": "50",
+    "meaning": "SpliceAI's distance in bp (full-precision rescoring)",
+    "file": "models/spliceai/score_fullprec.py",
+    "constant": "DISTANCE",
+    "value": 50,
+    "resolved": true
+   },
+   {
+    "number": "50",
+    "meaning": "Pangolin's distance in bp",
+    "file": "models/pangolin/score_fullprec.py",
+    "constant": "DISTANCE",
+    "value": 50,
+    "resolved": true
+   },
+   {
+    "number": "2",
+    "meaning": "decimal places of the released delta scores",
+    "file": "models/spliceai/score_fullprec.py",
+    "constant": "module docstring",
+    "value": 2,
+    "resolved": true
+   },
+   {
+    "number": "16",
+    "meaning": "the window of the older AlphaGenome definition, 2**14 bp (16 kb)",
+    "file": "models/alphagenome/score.py",
+    "constant": "DEFAULT_WIDTH",
+    "value": 16,
+    "resolved": true
+   },
+   {
+    "number": "30",
+    "meaning": "the least SNVs scored for a rho",
+    "file": "src/atlas/evaluate_ext.py",
+    "constant": "MIN_N",
+    "value": 30,
+    "resolved": true
+   },
+   {
+    "number": "30",
+    "meaning": "the least SNVs of a gene-by-region set for a ceiling",
+    "file": "src/atlas/reliability.py",
+    "constant": "MIN_N",
+    "value": 30,
+    "resolved": true
+   },
+   {
+    "number": "30",
+    "meaning": "the same for the additional genes: the constant imported from atlas.reliability",
+    "file": "src/atlas/external_reliability.py",
+    "constant": "MIN_N",
+    "value": 30,
+    "resolved": true
+   },
+   {
+    "number": "2",
+    "meaning": "the least genes for a pooled rho",
+    "file": "src/atlas/evaluate_ext.py",
+    "constant": "literal in pooled_row",
+    "value": 2,
+    "resolved": true
+   },
+   {
+    "number": "0",
+    "meaning": "a negative mean taken as 0 (the rank-scale ceiling)",
+    "file": "src/atlas/rank_ceiling.py",
+    "constant": "literal in estimate",
+    "value": 0,
+    "resolved": true
+   },
+   {
+    "number": "95%",
+    "meaning": "the bootstrap interval of a ceiling: the 2.5% and 97.5% quantiles",
+    "file": "src/atlas/rank_ceiling.py",
+    "constant": "literal in interval",
+    "value": "95%",
+    "resolved": true
+   },
+   {
+    "number": "95%",
+    "meaning": "the interval of rho / ceiling: the same quantiles over the resamples",
+    "file": "src/atlas/rank_ceiling.py",
+    "constant": "literal in realisation_interval",
+    "value": "95%",
+    "resolved": true
+   },
+   {
+    "number": "0",
+    "meaning": "resamples with a ceiling of 0 left out of the interval of rho / ceiling",
+    "file": "src/atlas/rank_ceiling.py",
+    "constant": "literal in realisation_interval",
+    "value": 0,
+    "resolved": true
+   },
+   {
+    "number": "1",
+    "meaning": "kappa* = max(1, kappa)",
+    "file": "src/atlas/lof_end.py",
+    "constant": "literal in the task list",
+    "value": 1,
+    "resolved": true
+   },
+   {
+    "number": "0",
+    "meaning": "a negative reliability taken as 0 (the variance-scale ceiling)",
+    "file": "src/atlas/reliability.py",
+    "constant": "literal",
+    "value": 0,
+    "resolved": true
+   },
+   {
+    "number": "30",
+    "meaning": "the least variants a gene needs in a paired test",
+    "file": "src/atlas/robustness.py",
+    "constant": "MIN_N",
+    "value": 30,
+    "resolved": true
+   },
+   {
+    "number": "95%",
+    "meaning": "the interval of a difference: the 2.5 and 97.5 percentiles of the gene resamples",
+    "file": "src/atlas/robustness.py",
+    "constant": "literal",
+    "value": "95%",
+    "resolved": true
+   },
+   {
+    "number": "100",
+    "meaning": "the most records the MaveDB search endpoint returns",
+    "file": "src/atlas/mavedb_survey.py",
+    "constant": "literal in search_score_sets",
+    "value": 100,
+    "resolved": true
+   },
+   {
+    "number": "2",
+    "meaning": "replicate columns: every subset of 2 or more is tried",
+    "file": "src/atlas/mavedb_survey.py",
+    "constant": "literal in the replicate check",
+    "value": 2,
+    "resolved": true
+   },
+   {
+    "number": "50",
+    "meaning": "the least scored variants for a MaveDB ceiling",
+    "file": "src/atlas/mavedb_ceilings.py",
+    "constant": "MIN_N",
+    "value": 50,
+    "resolved": true
+   },
+   {
+    "number": "0",
+    "meaning": "a variance-scale reliability at or below 0: degenerate",
+    "file": "src/atlas/mavedb_ceilings.py",
+    "constant": "literal in classify_rel",
+    "value": 0,
+    "resolved": true
+   },
+   {
+    "number": "0.99",
+    "meaning": "a variance-scale reliability at or above 0.99: suspicious",
+    "file": "src/atlas/mavedb_ceilings.py",
+    "constant": "literal in classify_rel",
+    "value": 0.99,
+    "resolved": true
+   },
+   {
+    "number": "95%",
+    "meaning": "the deposited 95% interval: the two-sided coverage of z = 1.96 (CI_Z)",
+    "file": "src/atlas/external_reliability.py",
+    "constant": "CI_Z",
+    "value": "95%",
+    "resolved": true
+   },
+   {
+    "number": "95%",
+    "meaning": "Fig 2A: the interval of a pooled rho, the pooled estimate +- 1.96 standard errors (DerSimonian-Laird on Fisher's z)",
+    "file": "src/atlas/evaluate.py",
+    "constant": "literal in dl_pool",
+    "value": "95%",
+    "resolved": true
+   },
+   {
+    "number": "0.05",
+    "meaning": "self-test on the atlas's cells: a mean bias beyond 0.05 in absolute value is flagged (bias_above_0.05)",
+    "file": "src/atlas/rank_ceiling.py",
+    "constant": "REAL_BIAS_TOL",
+    "value": 0.05,
+    "resolved": true
+   },
+   {
+    "number": "2",
+    "meaning": "the error models: the neutral-variant and the deposited-error model",
+    "file": "src/atlas/rank_cells.py",
+    "constant": "MODELS",
+    "value": 2,
+    "resolved": true
+   },
+   {
+    "number": "3",
+    "meaning": "the splice predictors read against the ceiling: SpliceAI, Pangolin and AlphaGenome",
+    "file": "src/atlas/manuscript_summaries.py",
+    "constant": "SPLICE3",
+    "value": 3,
+    "resolved": true
+   },
+   {
+    "number": "3",
+    "meaning": "Table 2: the splice predictors of the intronic regions",
+    "file": "src/atlas/main_tables.py",
+    "constant": "SPLICE3",
+    "value": 3,
+    "resolved": true
+   },
+   {
+    "number": "3",
+    "meaning": "Table 2: the predictors of coding variants in the coding and UTR region",
+    "file": "src/atlas/main_tables.py",
+    "constant": "CODING3",
+    "value": 3,
+    "resolved": true
+   },
+   {
+    "number": "3",
+    "meaning": "Fig 2C: the splice predictors",
+    "file": "figures/v6/style.py",
+    "constant": "SPLICE3",
+    "value": 3,
+    "resolved": true
+   },
+   {
+    "number": "0.90",
+    "meaning": "the ceiling below which human score sets are counted (mavedb.rank.human.*_below_0_90)",
+    "file": "src/atlas/manuscript_summaries.py",
+    "constant": "CEILING_LOW",
+    "value": 0.9,
+    "resolved": true
+   },
+   {
+    "number": "0.90",
+    "meaning": "Fig 6C: the dotted line, with the shares below it",
+    "file": "figures/v6/fig6_mavedb.py",
+    "constant": "THRESHOLD",
+    "value": 0.9,
+    "resolved": true
+   },
+   {
+    "number": "0.85",
+    "meaning": "Fig 3A: the point at q = 0.85",
+    "file": "figures/v6/fig3_ceiling.py",
+    "constant": "q85",
+    "value": 0.85,
+    "resolved": true
+   },
+   {
+    "number": "0.10",
+    "meaning": "Fig 3C: the band of differences within 0.10",
+    "file": "figures/v6/fig3_ceiling.py",
+    "constant": "BAND",
+    "value": 0.1,
+    "resolved": true
+   },
+   {
+    "number": "−1",
+    "meaning": "Fig 1B: the vertical axis from -1",
+    "file": "figures/v6/fig1_atlas.py",
+    "constant": "YLIM",
+    "value": -1.0,
+    "resolved": true
+   },
+   {
+    "number": "2.5",
+    "meaning": "Fig 1B: the vertical axis to 2.5",
+    "file": "figures/v6/fig1_atlas.py",
+    "constant": "YLIM",
+    "value": 2.5,
+    "resolved": true
+   },
+   {
+    "number": "−1",
+    "meaning": "Fig 5A, on the scale of Fig 1B: the vertical axis from -1",
+    "file": "figures/v6/fig5_canonical.py",
+    "constant": "YLIM",
+    "value": -1.0,
+    "resolved": true
+   },
+   {
+    "number": "2.5",
+    "meaning": "Fig 5A, on the scale of Fig 1B: the vertical axis to 2.5",
+    "file": "figures/v6/fig5_canonical.py",
+    "constant": "YLIM",
+    "value": 2.5,
+    "resolved": true
+   },
+   {
+    "number": "250",
+    "meaning": "Fig 5B: the local-median line is not drawn across more than 250 positions",
+    "file": "figures/v6/fig5_canonical.py",
+    "constant": "GAP",
+    "value": 250,
+    "resolved": true
+   },
+   {
+    "number": "0.5",
+    "meaning": "Fig 1B: the dashed line at the loss-of-function level, midway between the class medians at 0 and 1",
+    "file": "figures/v6/fig1_atlas.py",
+    "constant": "literal (the dashed line)",
+    "value": 0.5,
+    "resolved": true
+   },
+   {
+    "number": "0",
+    "meaning": "Fig 1B: the dotted line at the median of the neutral class",
+    "file": "figures/v6/fig1_atlas.py",
+    "constant": "literal (the dotted lines)",
+    "value": 0,
+    "resolved": true
+   },
+   {
+    "number": "1",
+    "meaning": "Fig 1B: the dotted line at the median of the nonsense class",
+    "file": "figures/v6/fig1_atlas.py",
+    "constant": "literal (the dotted lines)",
+    "value": 1,
+    "resolved": true
+   },
+   {
+    "number": "0",
+    "meaning": "Fig 5A: the dotted line at the median of the neutral class",
+    "file": "figures/v6/fig5_canonical.py",
+    "constant": "literal (the dotted lines)",
+    "value": 0,
+    "resolved": true
+   },
+   {
+    "number": "1",
+    "meaning": "Fig 5A: the dotted line at the median of the nonsense class",
+    "file": "figures/v6/fig5_canonical.py",
+    "constant": "literal (the dotted lines)",
+    "value": 1,
+    "resolved": true
+   },
+   {
+    "number": "0.5",
+    "meaning": "Fig 2C: the dashed line at an AUROC of 0.5",
+    "file": "figures/v6/fig2_correlation.py",
+    "constant": "literal (the reference lines)",
+    "value": 0.5,
+    "resolved": true
+   },
+   {
+    "number": "0",
+    "meaning": "Fig 2C: the dotted line at a rho of 0",
+    "file": "figures/v6/fig2_correlation.py",
+    "constant": "literal (the reference lines)",
+    "value": 0.0,
+    "resolved": true
+   }
+  ],
+  "output_fields": [
+   {
+    "number": "0.1",
+    "meaning": "the neutral class: synonymous SNVs with a SpliceAI delta score below 0.1",
+    "file": "error_models_v2.json",
+    "field": "definition.neutral.variants",
+    "resolved": true
+   },
+   {
+    "number": "1.4826",
+    "meaning": "the robust standard deviation: 1.4826 x the median absolute deviation",
+    "file": "error_models_v2.json",
+    "field": "definition.neutral.sigma.sigma_b",
+    "resolved": true
+   },
+   {
+    "number": "5",
+    "meaning": "bins of standard error",
+    "file": "error_models_v2.json",
+    "field": "definition.neutral.sigma.bins",
+    "resolved": true
+   },
+   {
+    "number": "1",
+    "meaning": "BRCA1, neutral-variant model: the scale",
+    "file": "error_models_v2.json",
+    "field": "definition.neutral.BRCA1",
+    "resolved": true
+   },
+   {
+    "number": "1",
+    "meaning": "BRCA1, deposited-error model: the scale",
+    "file": "error_models_v2.json",
+    "field": "definition.own.BRCA1",
+    "resolved": true
+   },
+   {
+    "number": "200",
+    "meaning": "the grid: quantiles of the scores",
+    "file": "reliability_v4.json",
+    "field": "definition.rank_ceiling.grid",
+    "resolved": true
+   },
+   {
+    "number": "120",
+    "meaning": "the grid: evenly spaced points",
+    "file": "reliability_v4.json",
+    "field": "definition.rank_ceiling.grid",
+    "resolved": true
+   },
+   {
+    "number": "3",
+    "meaning": "the grid: median error scales beyond the scores",
+    "file": "reliability_v4.json",
+    "field": "definition.rank_ceiling.grid",
+    "resolved": true
+   },
+   {
+    "number": "1,000",
+    "meaning": "EM iterations, point estimate",
+    "file": "reliability_v4.json",
+    "field": "definition.rank_ceiling.em_iterations.point",
+    "resolved": true
+   },
+   {
+    "number": "20",
+    "meaning": "simulated remeasurements, point estimate",
+    "file": "reliability_v4.json",
+    "field": "definition.rank_ceiling.remeasure_repeats.point",
+    "resolved": true
+   },
+   {
+    "number": "1,000",
+    "meaning": "bootstrap resamples",
+    "file": "reliability_v4.json",
+    "field": "definition.rank_ceiling.bootstrap_B",
+    "resolved": true
+   },
+   {
+    "number": "95",
+    "meaning": "the floor: the 95th percentile",
+    "file": "reliability_v4.json",
+    "field": "definition.rank_ceiling.floor_quantile",
+    "resolved": true
+   },
+   {
+    "number": "500",
+    "meaning": "null data sets",
+    "file": "reliability_v4.json",
+    "field": "definition.rank_ceiling.nulls",
+    "resolved": true
+   },
+   {
+    "number": "300",
+    "meaning": "EM iterations, resamples and null data sets",
+    "file": "reliability_v4.json",
+    "field": "definition.rank_ceiling.em_iterations.resample",
+    "resolved": true
+   },
+   {
+    "number": "10",
+    "meaning": "simulated remeasurements, resamples and null data sets",
+    "file": "reliability_v4.json",
+    "field": "definition.rank_ceiling.remeasure_repeats.resample",
+    "resolved": true
+   },
+   {
+    "number": "0.5",
+    "meaning": "the neutral-variant model's range: lof_share at most 0.5 (more than half: out of range)",
+    "file": "reliability_v4.json",
+    "field": "definition.neutral_range",
+    "resolved": true
+   },
+   {
+    "number": "8",
+    "meaning": "self-test data sets per setting",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.data_sets",
+    "resolved": true
+   },
+   {
+    "number": "30",
+    "meaning": "a ceiling: at least 30 SNVs in the set (the fourth generation's cells are the second's main rows)",
+    "file": "reliability_v2.json",
+    "field": "definition.min_n",
+    "resolved": true
+   },
+   {
+    "number": "0.25",
+    "meaning": "self-test: settings with signal have a true ceiling of at least 0.25",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.acceptance",
+    "resolved": true
+   },
+   {
+    "number": "0.05",
+    "meaning": "self-test: the mean bias within +-0.05",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.acceptance",
+    "resolved": true
+   },
+   {
+    "number": "0.10",
+    "meaning": "self-test: no data set off by more than 0.10",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.acceptance",
+    "resolved": true
+   },
+   {
+    "number": "0.10",
+    "meaning": "validation: agreement within 0.10",
+    "file": "rank_ceiling_validation_v1.json",
+    "field": "acceptance.rule",
+    "resolved": true
+   },
+   {
+    "number": "300",
+    "meaning": "validation: score sets with at least 300 variants",
+    "file": "rank_ceiling_validation_v1.json",
+    "field": "acceptance.rule",
+    "resolved": true
+   },
+   {
+    "number": "100",
+    "meaning": "validation: BRCA1 regions with at least 100 variants",
+    "file": "rank_ceiling_validation_v1.json",
+    "field": "acceptance.rule",
+    "resolved": true
+   },
+   {
+    "number": "3",
+    "meaning": "sensitivity: 3 bins",
+    "file": "rank_ceiling_sensitivity_v1.json",
+    "field": "definition.estimates.bins_3.se_bins",
+    "resolved": true
+   },
+   {
+    "number": "8",
+    "meaning": "sensitivity: 8 bins",
+    "file": "rank_ceiling_sensitivity_v1.json",
+    "field": "definition.estimates.bins_8.se_bins",
+    "resolved": true
+   },
+   {
+    "number": "0.2",
+    "meaning": "sensitivity: SpliceAI below 0.2",
+    "file": "rank_ceiling_sensitivity_v1.json",
+    "field": "definition.estimates.ds_lt_0_2.spliceai_below",
+    "resolved": true
+   },
+   {
+    "number": "0.05",
+    "meaning": "sensitivity: SpliceAI below 0.05",
+    "file": "rank_ceiling_sensitivity_v1.json",
+    "field": "definition.estimates.ds_lt_0_05.spliceai_below",
+    "resolved": true
+   },
+   {
+    "number": "0.02",
+    "meaning": "sensitivity: SpliceAI below 0.02",
+    "file": "rank_ceiling_sensitivity_v1.json",
+    "field": "definition.estimates.ds_lt_0_02.spliceai_below",
+    "resolved": true
+   },
+   {
+    "number": "30",
+    "meaning": "rho / ceiling cells: at least 30 SNVs",
+    "file": "matched_ceilings_v4.json",
+    "field": "definition.min_n",
+    "resolved": true
+   },
+   {
+    "number": "3",
+    "meaning": "the splicing scores of AlphaGenome Atlas",
+    "file": "matched_ceilings_v4.json",
+    "field": "definition.predictors_core",
+    "resolved": true
+   },
+   {
+    "number": "2",
+    "meaning": "the genes of the Atlas's validation set (selection_overlap)",
+    "file": "deposit_call_auroc_v1.json",
+    "field": "definition.selection_overlap.avi",
+    "resolved": true
+   },
+   {
+    "number": "4,000",
+    "meaning": "resamples of genes in the paired tests",
+    "file": "robustness_v2.json",
+    "field": "n_boot",
+    "resolved": true
+   },
+   {
+    "number": "0.5",
+    "meaning": "functional calls: probability of abnormal function above 0.5",
+    "file": "deposit_call_auroc_v1.json",
+    "field": "definition.calls.BARD1",
+    "resolved": true
+   },
+   {
+    "number": "0.01",
+    "meaning": "functional calls: BAP1's false discovery rate below 0.01",
+    "file": "deposit_call_auroc_v1.json",
+    "field": "definition.calls.BAP1",
+    "resolved": true
+   },
+   {
+    "number": "10",
+    "meaning": "AUROC: each class at least 10 variants",
+    "file": "deposit_call_auroc_v1.json",
+    "field": "definition.auroc",
+    "resolved": true
+   },
+   {
+    "number": "95%",
+    "meaning": "AUROC: the interval, 1.96 x the Hanley-McNeil standard error on the logit scale",
+    "file": "deposit_call_auroc_v1.json",
+    "field": "definition.interval",
+    "resolved": true
+   },
+   {
+    "number": "95%",
+    "meaning": "the audit: Wilson 95% intervals",
+    "file": "mavedb_survey_reaudit_v2.json",
+    "field": "weighted.interval_method",
+    "resolved": true
+   },
+   {
+    "number": "95%",
+    "meaning": "MaveDB: the SE from a 95% interval",
+    "file": "mavedb_rank_ceilings_v1.json",
+    "field": "definition.se.ci",
+    "resolved": true
+   },
+   {
+    "number": "100",
+    "meaning": "MaveDB: null data sets for the floor",
+    "file": "mavedb_rank_ceilings_v1.json",
+    "field": "definition.floor",
+    "resolved": true
+   },
+   {
+    "number": "1",
+    "meaning": "AlphaGenome: a 1-Mb interval centred on the variant",
+    "file": "predictor_resources_v2.tsv",
+    "field": "predictor AlphaGenome: version_or_resource",
+    "resolved": true
+   },
+   {
+    "number": "1,500",
+    "meaning": "self-test: variants of the pattern with effects in 15%",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.cases.sparse_15pct.n",
+    "resolved": true
+   },
+   {
+    "number": "1,500",
+    "meaning": "self-test: variants of the pattern with effects in 3%",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.cases.sparse_3pct.n",
+    "resolved": true
+   },
+   {
+    "number": "500",
+    "meaning": "self-test: variants of the pattern with continuous effects",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.cases.continuous.n",
+    "resolved": true
+   },
+   {
+    "number": "1,500",
+    "meaning": "self-test: variants of the larger pattern without effect",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.cases.no_effect.n",
+    "resolved": true
+   },
+   {
+    "number": "300",
+    "meaning": "self-test: variants of the smaller pattern without effect",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.cases.no_effect_n300.n",
+    "resolved": true
+   },
+   {
+    "number": "15%",
+    "meaning": "self-test: effects in 15% of the variants",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.case_text.sparse_15pct",
+    "resolved": true
+   },
+   {
+    "number": "3%",
+    "meaning": "self-test: effects in 3% of the variants",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.case_text.sparse_3pct",
+    "resolved": true
+   },
+   {
+    "number": "0",
+    "meaning": "self-test: the true values of the patterns without effect are all 0, so is their ceiling",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.case_text.no_effect",
+    "resolved": true
+   },
+   {
+    "number": "95%",
+    "meaning": "self-test, heavy-tailed errors: 95% standard normal",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.errors.heavy_tailed",
+    "resolved": true
+   },
+   {
+    "number": "5%",
+    "meaning": "self-test, heavy-tailed errors: 5% normal with a larger standard deviation",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.errors.heavy_tailed",
+    "resolved": true
+   },
+   {
+    "number": "3.5",
+    "meaning": "self-test, heavy-tailed errors: that standard deviation",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.errors.heavy_tailed",
+    "resolved": true
+   },
+   {
+    "number": "1,300",
+    "meaning": "self-test, heavy-tailed errors: the further draws of noise alone behind the empirical model",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.errors.heavy_tailed",
+    "resolved": true
+   },
+   {
+    "number": "40",
+    "meaning": "self-test: the true ceiling over 40 repeats of two simulated measurements",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.known_truth.truth",
+    "resolved": true
+   },
+   {
+    "number": "8",
+    "meaning": "self-test on the atlas's cells: data sets per combination",
+    "file": "rank_ceiling_selftest_v3.json",
+    "field": "selftest.real_cells.procedure",
+    "resolved": true
+   },
+   {
+    "number": "4",
+    "meaning": "validation: the predictions",
+    "file": "rank_ceiling_validation_v1.json",
+    "field": "definition.predictions",
+    "resolved": true
+   },
+   {
+    "number": "2",
+    "meaning": "S13 Table: the two definitions of the AlphaGenome score (older and official)",
+    "file": "alphagenome_definition_change_v1.tsv",
+    "field": "rho_older, rho_official",
+    "resolved": true
+   }
+  ],
+  "all_resolved": true
+ },
+ "n_rows": 387,
+ "by_section": {
+  "abstract": 17,
+  "author_summary": 3,
+  "discussion": 11,
+  "figure_1": 66,
+  "figure_2": 15,
+  "figure_4": 8,
+  "figure_5": 2,
+  "figure_6": 12,
+  "introduction": 2,
+  "methods": 31,
+  "results_1": 13,
+  "results_2": 11,
+  "results_3": 25,
+  "results_4": 33,
+  "results_5": 51,
+  "results_6": 33,
+  "results_7": 9,
+  "results_8": 36,
+  "s10_table": 3,
+  "s12_table": 25,
+  "s1_text": 25,
+  "s4_table": 8,
+  "s7_table": 4,
+  "table_1": 60,
+  "table_2": 62
+ }
+}

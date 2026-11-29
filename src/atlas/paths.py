@@ -123,6 +123,18 @@ def name(key: str, **fields: str) -> str:
     return NAMES[key].format(**fields)
 
 
+# the outputs tracked in git (.gitignore's exceptions): those the number gate reads, so that
+# a clone can run make check-manuscript; each stays where it is under results/
+TRACKED_RESULTS = ("manuscript_summaries", "manuscript_summaries_summary", "table1", "table2",
+                   "table1_keys", "table2_keys", "rank_ceiling_selftest")
+
+
+def built(results: Path = RESULTS) -> bool:
+    """True where results/ holds the pipeline's outputs, not only the tracked files (a clone
+    has only those; the tests that need the outputs skip where this is false)."""
+    tracked = {NAMES[k] for k in TRACKED_RESULTS}
+    return results.is_dir() and any(p.name not in tracked for p in results.iterdir())
+
 def path(key: str, results: Path = RESULTS, **fields: str) -> Path:
     """The product's path under results/ (or under another results directory)."""
     return Path(results) / name(key, **fields)

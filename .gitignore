@@ -4,7 +4,16 @@ __pycache__/
 .venv/
 data/raw/
 data/frozen/
-results/
+results/*
+# the small outputs the number gate reads (make check-manuscript) are tracked, so that a
+# clone can run it; atlas.paths.TRACKED_RESULTS names the same files
+!results/manuscript_summaries_v1.tsv
+!results/manuscript_summaries_v1.json
+!results/table1_v6.tsv
+!results/table2_v6.tsv
+!results/table1_v6_keys.tsv
+!results/table2_v6_keys.tsv
+!results/rank_ceiling_selftest_v3.tsv
 models/*/cache/
 models/*/run_log.json
 !.gitkeep

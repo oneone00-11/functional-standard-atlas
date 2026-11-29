@@ -1,0 +1,169 @@
+Gene	Column	Cell	Keys
+BAP1	Gene	BAP1	
+BAP1	Group	Atlas	
+BAP1	MaveDB score set	urn:mavedb:00000662-0-1	
+BAP1	Reference	35	
+BAP1	Transcript	NM_004656.4	
+BAP1	Error information	Standard errors, checked against the deposited test statistic	
+BAP1	Coding and UTR	6,981	snv_count.BAP1.coding_or_utr
+BAP1	±1–2 bp	192	snv_count.BAP1.splice_1_2
+BAP1	3–10 bp	768	snv_count.BAP1.splice_3_10
+BAP1	11–50 bp	1,500	snv_count.BAP1.splice_11_50
+BAP1	>50 bp	0	snv_count.BAP1.splice_deep
+BAP1	Predictors	23	atlas.predictors_core
+BAP1	Functional calls	False discovery rate below 0.01 and log fold change below 0	
+BAP1	Note		
+BARD1	Gene	BARD1	
+BARD1	Group	Atlas	
+BARD1	MaveDB score set	urn:mavedb:00001250-a-2	
+BARD1	Reference	40	
+BARD1	Transcript	NM_000465.4	
+BARD1	Error information	Standard errors, checked against the deposited 95% interval	
+BARD1	Coding and UTR	6,519	snv_count.BARD1.coding_or_utr
+BARD1	±1–2 bp	119	snv_count.BARD1.splice_1_2
+BARD1	3–10 bp	473	snv_count.BARD1.splice_3_10
+BARD1	11–50 bp	1,458	snv_count.BARD1.splice_11_50
+BARD1	>50 bp	249	snv_count.BARD1.splice_deep
+BARD1	Predictors	23	atlas.predictors_core
+BARD1	Functional calls	Probability of abnormal function above 0.5	
+BARD1	Note		
+BRCA1	Gene	BRCA1	
+BRCA1	Group	Atlas	
+BRCA1	MaveDB score set	urn:mavedb:00000097-0-2	
+BRCA1	Reference	19	
+BRCA1	Transcript	NM_007294.4	
+BRCA1	Error information	Replicate scores (their mean is the score)	
+BRCA1	Coding and UTR	2,859	snv_count.BRCA1.coding_or_utr
+BRCA1	±1–2 bp	143	snv_count.BRCA1.splice_1_2
+BRCA1	3–10 bp	530	snv_count.BRCA1.splice_3_10
+BRCA1	11–50 bp	361	snv_count.BRCA1.splice_11_50
+BRCA1	>50 bp	0	snv_count.BRCA1.splice_deep
+BRCA1	Predictors	23	atlas.predictors_core
+BRCA1	Functional calls	None deposited	
+BRCA1	Note		
+BRCA2	Gene	BRCA2	
+BRCA2	Group	Atlas	
+BRCA2	MaveDB score set	urn:mavedb:00001225-a-1	
+BRCA2	Reference	38	
+BRCA2	Transcript	NM_000059.4	
+BRCA2	Error information	None	
+BRCA2	Coding and UTR	6,270	snv_count.BRCA2.coding_or_utr
+BRCA2	±1–2 bp	138	snv_count.BRCA2.splice_1_2
+BRCA2	3–10 bp	551	snv_count.BRCA2.splice_3_10
+BRCA2	11–50 bp	0	snv_count.BRCA2.splice_11_50
+BRCA2	>50 bp	0	snv_count.BRCA2.splice_deep
+BRCA2	Predictors	23	atlas.predictors_core
+BRCA2	Functional calls	None deposited	
+BRCA2	Note		
+PALB2	Gene	PALB2	
+PALB2	Group	Atlas	
+PALB2	MaveDB score set	urn:mavedb:00001259-a-2	
+PALB2	Reference	N20	
+PALB2	Transcript	NM_024675.4	
+PALB2	Error information	Standard errors, checked against the deposited 95% interval	
+PALB2	Coding and UTR	9,190	snv_count.PALB2.coding_or_utr
+PALB2	±1–2 bp	144	snv_count.PALB2.splice_1_2
+PALB2	3–10 bp	501	snv_count.PALB2.splice_3_10
+PALB2	11–50 bp	540	snv_count.PALB2.splice_11_50
+PALB2	>50 bp	0	snv_count.PALB2.splice_deep
+PALB2	Predictors	23	atlas.predictors_core
+PALB2	Functional calls	Probability of abnormal function above 0.5	
+PALB2	Note		
+RAD51C	Gene	RAD51C	
+RAD51C	Group	Atlas	
+RAD51C	MaveDB score set	urn:mavedb:00000673-0-1	
+RAD51C	Reference	36	
+RAD51C	Transcript	NM_058216.3	
+RAD51C	Error information	Standard errors not on the scale of the score	
+RAD51C	Coding and UTR	3,390	snv_count.RAD51C.coding_or_utr
+RAD51C	±1–2 bp	96	snv_count.RAD51C.splice_1_2
+RAD51C	3–10 bp	384	snv_count.RAD51C.splice_3_10
+RAD51C	11–50 bp	768	snv_count.RAD51C.splice_11_50
+RAD51C	>50 bp	0	snv_count.RAD51C.splice_deep
+RAD51C	Predictors	23	atlas.predictors_core
+RAD51C	Functional calls	Deposited class fast depleted or slow depleted	
+RAD51C	Note		
+VHL	Gene	VHL	
+VHL	Group	Atlas	
+VHL	MaveDB score set	urn:mavedb:00000675-a-1	
+VHL	Reference	37	
+VHL	Transcript	NM_000551.4	
+VHL	Error information	None	
+VHL	Coding and UTR	1,694	snv_count.VHL.coding_or_utr
+VHL	±1–2 bp	24	snv_count.VHL.splice_1_2
+VHL	3–10 bp	83	snv_count.VHL.splice_3_10
+VHL	11–50 bp	80	snv_count.VHL.splice_11_50
+VHL	>50 bp	387	snv_count.VHL.splice_deep
+VHL	Predictors	23	atlas.predictors_core
+VHL	Functional calls	None deposited	
+VHL	Note		
+CTCF	Gene	CTCF	
+CTCF	Group	Additional	
+CTCF	MaveDB score set	urn:mavedb:00001262-a-3	
+CTCF	Reference	N20	
+CTCF	Transcript	NM_006565.4	
+CTCF	Error information	Standard errors, checked against the deposited 95% interval	
+CTCF	Coding and UTR	4,692	snv_count.CTCF.coding_or_utr
+CTCF	±1–2 bp	90	snv_count.CTCF.splice_1_2
+CTCF	3–10 bp	360	snv_count.CTCF.splice_3_10
+CTCF	11–50 bp	1,010	snv_count.CTCF.splice_11_50
+CTCF	>50 bp	75	snv_count.CTCF.splice_deep
+CTCF	Predictors	13	atlas.predictors_external
+CTCF	Functional calls	Probability of abnormal function above 0.5	
+CTCF	Note	Coding and UTR: the SNVs with a score and a standard error; they serve to estimate ceilings and to define the control classes only	
+RAD51D	Gene	RAD51D	
+RAD51D	Group	Additional	
+RAD51D	MaveDB score set	urn:mavedb:00001260-a-2	
+RAD51D	Reference	N5	
+RAD51D	Transcript	NM_002878.4	
+RAD51D	Error information	Standard errors, checked against the deposited 95% interval	
+RAD51D	Coding and UTR	2,876	snv_count.RAD51D.coding_or_utr
+RAD51D	±1–2 bp	108	snv_count.RAD51D.splice_1_2
+RAD51D	3–10 bp	429	snv_count.RAD51D.splice_3_10
+RAD51D	11–50 bp	867	snv_count.RAD51D.splice_11_50
+RAD51D	>50 bp	60	snv_count.RAD51D.splice_deep
+RAD51D	Predictors	13	atlas.predictors_external
+RAD51D	Functional calls	Probability of abnormal function above 0.5	
+RAD51D	Note	Coding and UTR: the SNVs with a score and a standard error; they serve to estimate ceilings and to define the control classes only	
+SBDS	Gene	SBDS	
+SBDS	Group	Additional	
+SBDS	MaveDB score set	urn:mavedb:00001284-a-1	
+SBDS	Reference	N16	
+SBDS	Transcript	ENST00000246868.7	
+SBDS	Error information	Standard errors, checked against the deposited 95% interval	
+SBDS	Coding and UTR	2,168	snv_count.SBDS.coding_or_utr
+SBDS	±1–2 bp	45	snv_count.SBDS.splice_1_2
+SBDS	3–10 bp	189	snv_count.SBDS.splice_3_10
+SBDS	11–50 bp	258	snv_count.SBDS.splice_11_50
+SBDS	>50 bp	15	snv_count.SBDS.splice_deep
+SBDS	Predictors	13	atlas.predictors_external
+SBDS	Functional calls	Probability of abnormal function above 0.5	
+SBDS	Note	Coding and UTR: the SNVs with a score and a standard error; they serve to estimate ceilings and to define the control classes only	
+SFPQ	Gene	SFPQ	
+SFPQ	Group	Additional	
+SFPQ	MaveDB score set	urn:mavedb:00001265-a-2	
+SFPQ	Reference	N20	
+SFPQ	Transcript	NM_005066.3	
+SFPQ	Error information	Standard errors, checked against the deposited 95% interval	
+SFPQ	Coding and UTR	3,609	snv_count.SFPQ.coding_or_utr
+SFPQ	±1–2 bp	102	snv_count.SFPQ.splice_1_2
+SFPQ	3–10 bp	396	snv_count.SFPQ.splice_3_10
+SFPQ	11–50 bp	623	snv_count.SFPQ.splice_11_50
+SFPQ	>50 bp	0	snv_count.SFPQ.splice_deep
+SFPQ	Predictors	13	atlas.predictors_external
+SFPQ	Functional calls	Probability of abnormal function above 0.5	
+SFPQ	Note	Coding and UTR: the SNVs with a score and a standard error; they serve to estimate ceilings and to define the control classes only	
+XRCC2	Gene	XRCC2	
+XRCC2	Group	Additional	
+XRCC2	MaveDB score set	urn:mavedb:00001264-a-2	
+XRCC2	Reference	N5	
+XRCC2	Transcript	NM_005431.2	
+XRCC2	Error information	Standard errors, checked against the deposited 95% interval	
+XRCC2	Coding and UTR	2,549	snv_count.XRCC2.coding_or_utr
+XRCC2	±1–2 bp	24	snv_count.XRCC2.splice_1_2
+XRCC2	3–10 bp	96	snv_count.XRCC2.splice_3_10
+XRCC2	11–50 bp	294	snv_count.XRCC2.splice_11_50
+XRCC2	>50 bp	54	snv_count.XRCC2.splice_deep
+XRCC2	Predictors	13	atlas.predictors_external
+XRCC2	Functional calls	Probability of abnormal function above 0.5	
+XRCC2	Note	Coding and UTR: the SNVs with a score and a standard error; they serve to estimate ceilings and to define the control classes only	

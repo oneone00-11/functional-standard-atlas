@@ -1,0 +1,388 @@
+key	value	text	definition	sources	section
+atlas.genes	12	12	genes of the atlas: definition.core and definition.external_genes	matched_ceilings_v4.json	abstract; introduction; results_1
+atlas.genes_core	7	7	the atlas genes, all variants of their score sets: definition.core	matched_ceilings_v4.json	results_1; methods
+atlas.genes_external	5	5	the additional genes, intronic SNVs: definition.external_genes	matched_ceilings_v4.json	results_1; methods
+atlas.predictors_core	23	23	predictors scored in the atlas genes: definition.predictors_core	matched_ceilings_v4.json	abstract; introduction; results_1; methods
+atlas.predictors_external	13	13	predictors scored in the additional genes: definition.predictors_external	matched_ceilings_v4.json	results_1; methods
+atlas.genes_error_information	9	9	genes with error information: the genes of error_models_v2.json neutral_variants (BRCA1 by replicates, the others by standard errors)	error_models_v2.json	abstract; author_summary; results_1; results_4; discussion; methods
+atlas.genes_error_se	8	8	of these, the genes with standard errors: all but BRCA1	error_models_v2.json	results_1; methods
+atlas.genes_without_ceiling	3	3	atlas genes without error information (BRCA2, RAD51C, VHL): correlations only	matched_ceilings_v4.json; error_models_v2.json	methods
+atlas.genes_functional_calls	9	9	genes whose score set calls each variant normal or abnormal: the genes of deposit_classes_v1.tsv	deposit_classes_v1.tsv	results_1; methods
+atlas.variants_core	64178	64,178	variants of the atlas genes: the rows of the score matrix	score_matrix_atlas_v3.parquet	results_1; methods
+atlas.snvs_core	46392	46,392	SNVs of the atlas genes: variant_class snv	score_matrix_atlas_v3.parquet	results_1; methods
+atlas.snvs_external	5095	5,095	intronic SNVs of the additional genes: the rows of the external score table	external_scores_v2.parquet	results_1; methods
+atlas.intronic_within_50bp.core	0.9329750237116662	most	atlas genes: intronic SNVs within 50 bp (±1–2, 3–10, 11–50 bp) over all intronic SNVs (8,853 of 9,489); regions by atlas.evaluate.classify_region	score_matrix_atlas_v3.parquet	results_1
+atlas.intronic_within_50bp.external	0.9599607458292444	most	additional genes: the same share (4,891 of 5,095)	external_scores_v2.parquet	results_1
+snv_count.BRCA1.coding_or_utr	2859	2,859	BRCA1, coding_or_utr: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BRCA1.splice_1_2	143	143	BRCA1, splice_1_2: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BRCA1.splice_3_10	530	530	BRCA1, splice_3_10: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BRCA1.splice_11_50	361	361	BRCA1, splice_11_50: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BRCA1.splice_deep	0	0	BRCA1, splice_deep: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BARD1.coding_or_utr	6519	6,519	BARD1, coding_or_utr: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BARD1.splice_1_2	119	119	BARD1, splice_1_2: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BARD1.splice_3_10	473	473	BARD1, splice_3_10: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BARD1.splice_11_50	1458	1,458	BARD1, splice_11_50: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BARD1.splice_deep	249	249	BARD1, splice_deep: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.PALB2.coding_or_utr	9190	9,190	PALB2, coding_or_utr: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.PALB2.splice_1_2	144	144	PALB2, splice_1_2: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.PALB2.splice_3_10	501	501	PALB2, splice_3_10: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.PALB2.splice_11_50	540	540	PALB2, splice_11_50: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.PALB2.splice_deep	0	0	PALB2, splice_deep: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BAP1.coding_or_utr	6981	6,981	BAP1, coding_or_utr: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BAP1.splice_1_2	192	192	BAP1, splice_1_2: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BAP1.splice_3_10	768	768	BAP1, splice_3_10: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BAP1.splice_11_50	1500	1,500	BAP1, splice_11_50: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BAP1.splice_deep	0	0	BAP1, splice_deep: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.RAD51C.coding_or_utr	3390	3,390	RAD51C, coding_or_utr: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.RAD51C.splice_1_2	96	96	RAD51C, splice_1_2: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.RAD51C.splice_3_10	384	384	RAD51C, splice_3_10: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.RAD51C.splice_11_50	768	768	RAD51C, splice_11_50: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.RAD51C.splice_deep	0	0	RAD51C, splice_deep: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BRCA2.coding_or_utr	6270	6,270	BRCA2, coding_or_utr: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BRCA2.splice_1_2	138	138	BRCA2, splice_1_2: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BRCA2.splice_3_10	551	551	BRCA2, splice_3_10: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BRCA2.splice_11_50	0	0	BRCA2, splice_11_50: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.BRCA2.splice_deep	0	0	BRCA2, splice_deep: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.VHL.coding_or_utr	1694	1,694	VHL, coding_or_utr: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.VHL.splice_1_2	24	24	VHL, splice_1_2: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.VHL.splice_3_10	83	83	VHL, splice_3_10: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.VHL.splice_11_50	80	80	VHL, splice_11_50: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.VHL.splice_deep	387	387	VHL, splice_deep: SNVs of the score matrix	score_matrix_atlas_v3.parquet	table_1; figure_1
+snv_count.CTCF.coding_or_utr	4692	4,692	CTCF, coding_or_utr: the SNVs of the layer table's main row (the score set's coding and UTR SNVs with a score and a standard error; ceilings and control classes only)	external_reliability_v4.tsv	table_1; figure_1
+snv_count.CTCF.splice_1_2	90	90	CTCF, splice_1_2: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.CTCF.splice_3_10	360	360	CTCF, splice_3_10: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.CTCF.splice_11_50	1010	1,010	CTCF, splice_11_50: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.CTCF.splice_deep	75	75	CTCF, splice_deep: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.SFPQ.coding_or_utr	3609	3,609	SFPQ, coding_or_utr: the SNVs of the layer table's main row (the score set's coding and UTR SNVs with a score and a standard error; ceilings and control classes only)	external_reliability_v4.tsv	table_1; figure_1
+snv_count.SFPQ.splice_1_2	102	102	SFPQ, splice_1_2: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.SFPQ.splice_3_10	396	396	SFPQ, splice_3_10: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.SFPQ.splice_11_50	623	623	SFPQ, splice_11_50: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.SFPQ.splice_deep	0	0	SFPQ, splice_deep: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.RAD51D.coding_or_utr	2876	2,876	RAD51D, coding_or_utr: the SNVs of the layer table's main row (the score set's coding and UTR SNVs with a score and a standard error; ceilings and control classes only)	external_reliability_v4.tsv	table_1; figure_1
+snv_count.RAD51D.splice_1_2	108	108	RAD51D, splice_1_2: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.RAD51D.splice_3_10	429	429	RAD51D, splice_3_10: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.RAD51D.splice_11_50	867	867	RAD51D, splice_11_50: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.RAD51D.splice_deep	60	60	RAD51D, splice_deep: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.XRCC2.coding_or_utr	2549	2,549	XRCC2, coding_or_utr: the SNVs of the layer table's main row (the score set's coding and UTR SNVs with a score and a standard error; ceilings and control classes only)	external_reliability_v4.tsv	table_1; figure_1
+snv_count.XRCC2.splice_1_2	24	24	XRCC2, splice_1_2: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.XRCC2.splice_3_10	96	96	XRCC2, splice_3_10: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.XRCC2.splice_11_50	294	294	XRCC2, splice_11_50: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.XRCC2.splice_deep	54	54	XRCC2, splice_deep: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.SBDS.coding_or_utr	2168	2,168	SBDS, coding_or_utr: the SNVs of the layer table's main row (the score set's coding and UTR SNVs with a score and a standard error; ceilings and control classes only)	external_reliability_v4.tsv	table_1; figure_1
+snv_count.SBDS.splice_1_2	45	45	SBDS, splice_1_2: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.SBDS.splice_3_10	189	189	SBDS, splice_3_10: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.SBDS.splice_11_50	258	258	SBDS, splice_11_50: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+snv_count.SBDS.splice_deep	15	15	SBDS, splice_deep: SNVs of the external score table	external_scores_v2.parquet	table_1; figure_1
+atlas.snvs_by_region.coding_or_utr	36903	36,903	SNVs of the atlas at coding_or_utr: the atlas genes' SNVs of the score matrix (36,903); the additional genes' coding and UTR SNVs are no part of it	score_matrix_atlas_v3.parquet	figure_1
+atlas.snvs_by_region.splice_1_2	1225	1,225	SNVs of the atlas at splice_1_2: the atlas genes' (856, score matrix) and the additional genes' (369, external score table)	score_matrix_atlas_v3.parquet; external_scores_v2.parquet	figure_1
+atlas.snvs_by_region.splice_3_10	4760	4,760	SNVs of the atlas at splice_3_10: the atlas genes' (3,290, score matrix) and the additional genes' (1,470, external score table)	score_matrix_atlas_v3.parquet; external_scores_v2.parquet	figure_1
+atlas.snvs_by_region.splice_11_50	7759	7,759	SNVs of the atlas at splice_11_50: the atlas genes' (4,707, score matrix) and the additional genes' (3,052, external score table)	score_matrix_atlas_v3.parquet; external_scores_v2.parquet	figure_1
+atlas.snvs_by_region.splice_deep	840	840	SNVs of the atlas at splice_deep: the atlas genes' (636, score matrix) and the additional genes' (204, external score table)	score_matrix_atlas_v3.parquet; external_scores_v2.parquet	figure_1
+atlas.snvs_all	51487	51,487	SNVs of the atlas: the atlas genes' 46,392 SNVs and the additional genes' 5,095 intronic SNVs	score_matrix_atlas_v3.parquet; external_scores_v2.parquet	figure_1
+rho.pooled.splice3.coding_or_utr.min	0.10205985371933826	0.10	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at coding_or_utr: the lowest	eval_ext_v3.tsv	figure_2
+rho.pooled.splice3.coding_or_utr.max	0.13340289023479002	0.13	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at coding_or_utr: the highest	eval_ext_v3.tsv	figure_2
+rho.pooled.splice3.coding_or_utr.k_genes	7	7	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at coding_or_utr: genes pooled (k_genes)	eval_ext_v3.tsv	figure_2
+rho.pooled.splice3.splice_1_2.min	0.1257246031896364	0.13	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at splice_1_2: the lowest	eval_ext_v3.tsv	results_2
+rho.pooled.splice3.splice_1_2.max	0.19760148967206784	0.20	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at splice_1_2: the highest	eval_ext_v3.tsv	results_2
+rho.pooled.splice3.splice_1_2.k_genes	6	6	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at splice_1_2: genes pooled (k_genes)	eval_ext_v3.tsv	results_2
+rho.pooled.splice3.splice_3_10.min	0.4444210693200453	0.44	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at splice_3_10: the lowest	eval_ext_v3.tsv	results_2
+rho.pooled.splice3.splice_3_10.max	0.46041280200519175	0.46	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at splice_3_10: the highest	eval_ext_v3.tsv	results_2
+rho.pooled.splice3.splice_3_10.k_genes	7	7	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at splice_3_10: genes pooled (k_genes)	eval_ext_v3.tsv	results_2
+rho.pooled.splice3.splice_11_50.min	0.1466476070151547	0.15	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at splice_11_50: the lowest	eval_ext_v3.tsv	results_2
+rho.pooled.splice3.splice_11_50.max	0.17455504475051925	0.17	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at splice_11_50: the highest	eval_ext_v3.tsv	results_2
+rho.pooled.splice3.splice_11_50.k_genes	6	6	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at splice_11_50: genes pooled (k_genes)	eval_ext_v3.tsv	results_2
+rho.pooled.splice3.splice_deep.max_abs	0.05926074099447432	close to 0	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at splice_deep: the largest absolute value	eval_ext_v3.tsv	results_2
+rho.pooled.splice3.splice_deep.k_genes	2	2	pooled rho (eval_ext_v3, snv) of SpliceAI, Pangolin and AlphaGenome at splice_deep: genes pooled (k_genes)	eval_ext_v3.tsv	results_2
+concept.sqrt_1_minus_q3.q_0_5	0.9354143466934853	0.94	sqrt(1 - q^3) at q = 0.5: the Spearman ceiling of an error-free measurement when a fraction q of the variants share one true value	formula	s1_text
+concept.sqrt_1_minus_q3.q_0_85	0.6211883772254597	0.62	sqrt(1 - q^3) at q = 0.85: the Spearman ceiling of an error-free measurement when a fraction q of the variants share one true value	formula	results_3; s1_text
+concept.sqrt_1_minus_q3.q_0_97	0.29551142109908385	0.30	sqrt(1 - q^3) at q = 0.97: the Spearman ceiling of an error-free measurement when a fraction q of the variants share one true value	formula	s1_text
+concept.one_minus_q3.q_0_85	0.3858750000000001	0.39	1 - q^3 at q = 0.85: the expected Spearman correlation with an error-free measurement of a predictor that orders every variant with an effect correctly and gives distinct scores to the variants without effect (the square of the ceiling)	formula	s1_text
+calls.share_abnormal.coding_or_utr.min	0.117619926199262	12%	share of SNVs the score set calls abnormal (share_abnormal), coding_or_utr: the lowest gene	deposit_classes_v1.tsv	results_3
+calls.share_abnormal.coding_or_utr.max	0.22920353982300884	23%	share of SNVs the score set calls abnormal (share_abnormal), coding_or_utr: the highest gene	deposit_classes_v1.tsv	results_3
+calls.share_abnormal.coding_or_utr.genes	9	9	share of SNVs the score set calls abnormal (share_abnormal), coding_or_utr: genes	deposit_classes_v1.tsv	results_3
+calls.share_abnormal.splice_11_50.max	0.09630818619582665	10%	the same share at splice_11_50: the highest of 9 genes	deposit_classes_v1.tsv	results_3
+calls.BARD1.splice_11_50.n_abnormal	25	25	BARD1, splice_11_50: SNVs called abnormal	deposit_classes_v1.tsv	results_4
+calls.BARD1.splice_11_50.n	1458	1,458	BARD1, splice_11_50: SNVs	deposit_classes_v1.tsv	results_4
+selftest.no_effect.estimate_mean.min	0.12180740408636845	0.12	self-test with known truth, the four settings without effect (two errors x n 1,500 and 300): estimate_mean, the lowest	rank_ceiling_selftest_v3.tsv	results_3; s1_text
+selftest.no_effect.estimate_mean.max	0.21551836862661997	0.22	self-test with known truth, the four settings without effect (two errors x n 1,500 and 300): estimate_mean, the highest	rank_ceiling_selftest_v3.tsv	results_3; s1_text
+selftest.settings	10	10	self-test with known truth: settings, the rows of part known_truth (each pattern of true values with each of the 2 error distributions, selftest.known_truth.errors: gaussian, heavy_tailed)	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	methods; s1_text
+selftest.patterns	5	5	self-test with known truth: patterns of true values, selftest.known_truth.cases (sparse_15pct, sparse_3pct, continuous, no_effect, no_effect_n300)	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	methods; s1_text
+selftest.patterns.sparse	2	2	self-test with known truth: patterns whose effects are sparse (sparse_15pct, sparse_3pct; selftest.known_truth.case_text)	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	methods
+selftest.patterns.continuous	1	1	self-test with known truth: patterns whose effects are continuous (continuous; selftest.known_truth.case_text)	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	methods
+selftest.patterns.absent	2	2	self-test with known truth: patterns whose effects are absent (no_effect, no_effect_n300; selftest.known_truth.case_text)	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	methods
+selftest.signal.cases	6	6	self-test with known truth, the settings with signal (truth >= 0.25): rows	rank_ceiling_selftest_v3.tsv	results_3; methods; s1_text
+selftest.no_signal.cases	4	4	self-test with known truth, the settings without signal (truth below 0.25): rows	rank_ceiling_selftest_v3.tsv	methods; s1_text
+selftest.signal.mean_bias.min	-0.007718054395693993	−0.01	self-test with known truth, the settings with signal (truth >= 0.25): mean_bias, the lowest	rank_ceiling_selftest_v3.tsv	s1_text
+selftest.signal.mean_bias.max	0.028110144455657973	0.03	self-test with known truth, the settings with signal (truth >= 0.25): mean_bias, the highest	rank_ceiling_selftest_v3.tsv	s1_text
+selftest.signal.mean_bias.max_abs	0.028110144455657973	0.03	self-test with known truth, the settings with signal (truth >= 0.25): the largest absolute mean_bias	rank_ceiling_selftest_v3.tsv	results_3
+selftest.signal.max_abs_error.max	0.048026980087870985	0.05	self-test with known truth, the settings with signal (truth >= 0.25): max_abs_error, the largest	rank_ceiling_selftest_v3.tsv	s1_text
+selftest.real_cells.genes	9	9	self-test on data simulated from the atlas (part real_cells: gene x region x error model, splice_11_50, splice_3_10): genes, those with error information in both regions	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	s1_text
+selftest.real_cells.rows	36	36	self-test on data simulated from the atlas (part real_cells: gene x region x error model, splice_11_50, splice_3_10): rows	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	s1_text
+selftest.real_cells.within_0_05	31	31	self-test on data simulated from the atlas (part real_cells: gene x region x error model, splice_11_50, splice_3_10): rows whose mean bias is within 0.05 in absolute value	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	s1_text
+selftest.real_cells.beyond_0_05	5	5	self-test on data simulated from the atlas (part real_cells: gene x region x error model, splice_11_50, splice_3_10): rows whose mean bias exceeds 0.05 in absolute value (bias_above_0.05)	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	s1_text
+selftest.real_cells.beyond_0_05.regions	splice_11_50	11–50 bp	self-test on data simulated from the atlas (part real_cells: gene x region x error model, splice_11_50, splice_3_10): the regions of the rows beyond 0.05	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	s1_text
+selftest.real_cells.beyond_0_05.truth.min	0.046562496043572946	0.05	self-test on data simulated from the atlas (part real_cells: gene x region x error model, splice_11_50, splice_3_10): the rows beyond 0.05, truth_mean, the lowest	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	s1_text
+selftest.real_cells.beyond_0_05.truth.max	0.30310686816026083	0.30	self-test on data simulated from the atlas (part real_cells: gene x region x error model, splice_11_50, splice_3_10): the rows beyond 0.05, truth_mean, the highest	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	s1_text
+selftest.real_cells.beyond_0_05.mean_bias.min	0.06139894334858552	0.06	self-test on data simulated from the atlas (part real_cells: gene x region x error model, splice_11_50, splice_3_10): the rows beyond 0.05, mean_bias, the lowest	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	s1_text
+selftest.real_cells.beyond_0_05.mean_bias.max	0.11016303911142394	0.11	self-test on data simulated from the atlas (part real_cells: gene x region x error model, splice_11_50, splice_3_10): the rows beyond 0.05, mean_bias, the highest	rank_ceiling_selftest_v3.tsv; rank_ceiling_selftest_v3.json	s1_text
+validation.rows	15	15	validation against replicates, the rows the acceptance applies to: rows	rank_ceiling_validation_v1.tsv	results_3
+validation.replicate.diff_min	-0.06155736497513675	−0.06	validation against replicates, the rows the acceptance applies to: pred_minus_obs_replicate, the lowest	rank_ceiling_validation_v1.tsv	results_3
+validation.replicate.diff_max	0.00933999239360149	+0.01	validation against replicates, the rows the acceptance applies to: pred_minus_obs_replicate, the highest	rank_ceiling_validation_v1.tsv	results_3
+validation.r_obs.min	0.037908642195314354	0.04	validation against replicates, the rows the acceptance applies to: r_obs, the lowest	rank_ceiling_validation_v1.tsv	results_3
+validation.r_obs.max	0.9134475742761744	0.91	validation against replicates, the rows the acceptance applies to: r_obs, the highest	rank_ceiling_validation_v1.tsv	results_3
+validation.per_variant.second	0.10394105855230264	0.10	validation against replicates, the rows the acceptance applies to: pred_minus_obs_per_variant, the second largest (CYP2C19 VAMP-seq, synonymous)	rank_ceiling_validation_v1.tsv	results_3
+validation.per_variant.largest	0.14707854800885006	0.15	validation against replicates, the rows the acceptance applies to: pred_minus_obs_per_variant, the largest (T. brucei RBP6 DMS, score 2)	rank_ceiling_validation_v1.tsv	results_3
+validation.neutral.rows	11	11	validation against replicates, the rows the acceptance applies to with a neutral-variant prediction (pred_minus_obs_neutral not empty): rows	rank_ceiling_validation_v1.tsv	results_3
+validation.neutral.negative	10	10	validation against replicates, the rows the acceptance applies to with a neutral-variant prediction (pred_minus_obs_neutral not empty): rows below 0	rank_ceiling_validation_v1.tsv	results_3
+validation.neutral.negative_abs_min	0.04266228524938398	0.04	validation against replicates, the rows the acceptance applies to with a neutral-variant prediction (pred_minus_obs_neutral not empty): of the rows below 0, the smallest absolute difference	rank_ceiling_validation_v1.tsv	results_3
+validation.neutral.negative_abs_max	0.1335665446128052	0.13	validation against replicates, the rows the acceptance applies to with a neutral-variant prediction (pred_minus_obs_neutral not empty): of the rows below 0, the largest absolute difference	rank_ceiling_validation_v1.tsv	results_3
+validation.score_sets	9	9	MaveDB score sets of the validation: definition.deposits without BRCA1's SGE set	rank_ceiling_validation_v1.json	methods
+error_scale.genes	8	8	genes with standard errors in error_scale_v1.tsv	error_scale_v1.tsv	results_3
+error_scale.bin1.min	1.2579308032400434	1.26	neutral variants, the bin with the smallest standard errors (bin 1): sigma_b_over_rms_se across genes, the lowest	error_scale_v1.tsv	results_3
+error_scale.bin1.max	2.4535743497326408	2.45	neutral variants, the bin with the smallest standard errors (bin 1): sigma_b_over_rms_se across genes, the highest	error_scale_v1.tsv	results_3
+error_scale.bin5.min	0.6542408393755309	0.65	neutral variants, the bin with the largest standard errors (bin 5): sigma_b_over_rms_se across genes, the lowest	error_scale_v1.tsv	results_3
+error_scale.bin5.max	1.4044279329071747	1.40	neutral variants, the bin with the largest standard errors (bin 5): sigma_b_over_rms_se across genes, the highest	error_scale_v1.tsv	results_3
+error_models.neutral_class.min	372	372	SNVs of the neutral class, the smallest gene (SBDS)	error_models_v2.json	methods
+error_models.neutral_class.max	1807	1,807	SNVs of the neutral class, the largest gene (PALB2)	error_models_v2.json	methods
+ceiling.coding_or_utr.genes	9	9	ceiling (neutral model) at coding_or_utr, estimable genes: genes	reliability_v4.tsv; external_reliability_v4.tsv	results_4; table_2
+ceiling.coding_or_utr.median	0.6311921696136924	0.63	ceiling (neutral model) at coding_or_utr, estimable genes: median	reliability_v4.tsv; external_reliability_v4.tsv	results_4; table_2
+ceiling.coding_or_utr.min	0.5122287442933378	0.51	ceiling (neutral model) at coding_or_utr, estimable genes: the lowest	reliability_v4.tsv; external_reliability_v4.tsv	figure_4; table_2
+ceiling.coding_or_utr.max	0.761459016378055	0.76	ceiling (neutral model) at coding_or_utr, estimable genes: the highest	reliability_v4.tsv; external_reliability_v4.tsv	figure_4; table_2
+ceiling.splice_3_10.genes	8	8	ceiling (neutral model) at splice_3_10, estimable genes: genes	reliability_v4.tsv; external_reliability_v4.tsv	results_4; table_2
+ceiling.splice_3_10.median	0.6737033984795948	0.67	ceiling (neutral model) at splice_3_10, estimable genes: median	reliability_v4.tsv; external_reliability_v4.tsv	results_4; table_2
+ceiling.splice_3_10.min	0.4692544421520265	0.47	ceiling (neutral model) at splice_3_10, estimable genes: the lowest	reliability_v4.tsv; external_reliability_v4.tsv	figure_4; table_2
+ceiling.splice_3_10.max	0.7631152009897525	0.76	ceiling (neutral model) at splice_3_10, estimable genes: the highest	reliability_v4.tsv; external_reliability_v4.tsv	figure_4; table_2
+ceiling.coding_and_3_10.min	0.4692544421520265	0.47	ceiling (neutral model), coding_or_utr and splice_3_10 together, estimable cells: the lowest	reliability_v4.tsv; external_reliability_v4.tsv	abstract
+ceiling.coding_and_3_10.max	0.7631152009897525	0.76	ceiling (neutral model), coding_or_utr and splice_3_10 together, estimable cells: the highest	reliability_v4.tsv; external_reliability_v4.tsv	abstract; results_4
+ceiling.coding_and_3_10.min_about	0.4692544421520265	0.5	ceiling (neutral model), coding_or_utr and splice_3_10 together, estimable cells: the lowest, to one decimal	reliability_v4.tsv; external_reliability_v4.tsv	discussion
+ceiling.coding_and_3_10.max_about	0.7631152009897525	0.8	ceiling (neutral model), coding_or_utr and splice_3_10 together, estimable cells: the highest, to one decimal	reliability_v4.tsv; external_reliability_v4.tsv	discussion
+variance.coding_or_utr.genes	9	9	variance-scale ceiling (ceiling_v2) at coding_or_utr, the 9 genes with error information there, estimable or not: genes	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+variance.coding_or_utr.median	0.9476158160915013	0.95	variance-scale ceiling (ceiling_v2) at coding_or_utr, the 9 genes with error information there, estimable or not: median	reliability_v4.tsv; external_reliability_v4.tsv	results_4; table_2
+variance.coding_or_utr.min	0.8888814371913117	0.89	variance-scale ceiling (ceiling_v2) at coding_or_utr, the 9 genes with error information there, estimable or not: the lowest	reliability_v4.tsv; external_reliability_v4.tsv	figure_4; table_2
+variance.coding_or_utr.max	0.9922019816746012	0.99	variance-scale ceiling (ceiling_v2) at coding_or_utr, the 9 genes with error information there, estimable or not: the highest	reliability_v4.tsv; external_reliability_v4.tsv	figure_4; table_2
+variance.splice_1_2.genes	8	8	variance-scale ceiling (ceiling_v2) at splice_1_2, the 8 genes with error information there, estimable or not: genes	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+variance.splice_1_2.median	0.8440287268038432	0.84	variance-scale ceiling (ceiling_v2) at splice_1_2, the 8 genes with error information there, estimable or not: median	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+variance.splice_1_2.min	0.4540314063117182	0.45	variance-scale ceiling (ceiling_v2) at splice_1_2, the 8 genes with error information there, estimable or not: the lowest	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+variance.splice_1_2.max	0.9917241607632644	0.99	variance-scale ceiling (ceiling_v2) at splice_1_2, the 8 genes with error information there, estimable or not: the highest	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+variance.splice_3_10.genes	9	9	variance-scale ceiling (ceiling_v2) at splice_3_10, the 9 genes with error information there, estimable or not: genes	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+variance.splice_3_10.median	0.934965644559699	0.93	variance-scale ceiling (ceiling_v2) at splice_3_10, the 9 genes with error information there, estimable or not: median	reliability_v4.tsv; external_reliability_v4.tsv	results_4; table_2
+variance.splice_3_10.min	0.8805181578385779	0.88	variance-scale ceiling (ceiling_v2) at splice_3_10, the 9 genes with error information there, estimable or not: the lowest	reliability_v4.tsv; external_reliability_v4.tsv	figure_4; table_2
+variance.splice_3_10.max	0.9917311755819717	0.99	variance-scale ceiling (ceiling_v2) at splice_3_10, the 9 genes with error information there, estimable or not: the highest	reliability_v4.tsv; external_reliability_v4.tsv	figure_4; table_2
+variance.splice_11_50.genes	9	9	variance-scale ceiling (ceiling_v2) at splice_11_50, the 9 genes with error information there, estimable or not: genes	reliability_v4.tsv; external_reliability_v4.tsv	results_4; table_2
+variance.splice_11_50.median	0.8129634588573184	0.81	variance-scale ceiling (ceiling_v2) at splice_11_50, the 9 genes with error information there, estimable or not: median	reliability_v4.tsv; external_reliability_v4.tsv	results_4; table_2
+variance.splice_11_50.min	0.25031370814836595	0.25	variance-scale ceiling (ceiling_v2) at splice_11_50, the 9 genes with error information there, estimable or not: the lowest	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+variance.splice_11_50.max	0.9693310157638662	0.97	variance-scale ceiling (ceiling_v2) at splice_11_50, the 9 genes with error information there, estimable or not: the highest	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+variance.splice_deep.genes	4	4	variance-scale ceiling (ceiling_v2) at splice_deep, the 4 genes with error information there, estimable or not: genes	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+variance.splice_deep.median	0.0	0.00	variance-scale ceiling (ceiling_v2) at splice_deep, the 4 genes with error information there, estimable or not: median	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+variance.splice_deep.min	0.0	0.00	variance-scale ceiling (ceiling_v2) at splice_deep, the 4 genes with error information there, estimable or not: the lowest	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+variance.splice_deep.max	0.22217225031932614	0.22	variance-scale ceiling (ceiling_v2) at splice_deep, the 4 genes with error information there, estimable or not: the highest	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+variance.coding_and_3_10.min	0.8805181578385779	0.88	variance-scale ceiling, coding_or_utr and splice_3_10 together, every gene with error information in each: the lowest	reliability_v4.tsv; external_reliability_v4.tsv	abstract; results_4
+variance.coding_and_3_10.max	0.9922019816746012	0.99	variance-scale ceiling, coding_or_utr and splice_3_10 together, every gene with error information in each: the highest	reliability_v4.tsv; external_reliability_v4.tsv	abstract
+ceiling.splice_1_2.in_range	0	Outside the model's range	ceiling (neutral model) at splice_1_2: genes whose set lies within the model's range (neutral_in_range), of the 8 with error information	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+ceiling.splice_11_50.genes	9	9	ceiling (neutral model) at splice_11_50: genes with error information	reliability_v4.tsv; external_reliability_v4.tsv	abstract; results_4
+ceiling.splice_11_50.estimable	3	3	ceiling (neutral model) at splice_11_50: estimable genes (BAP1, PALB2, SFPQ)	reliability_v4.tsv; external_reliability_v4.tsv	abstract; results_4; table_2
+ceiling.splice_11_50.not_estimable	6	6	ceiling (neutral model) at splice_11_50: genes not estimable	reliability_v4.tsv; external_reliability_v4.tsv	results_4
+ceiling.splice_11_50.median	0.4739642289226925	0.47	ceiling (neutral model) at splice_11_50: estimable genes, median	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+ceiling.splice_11_50.min	0.4535767852828352	0.45	ceiling (neutral model) at splice_11_50: estimable genes, the lowest	reliability_v4.tsv; external_reliability_v4.tsv	results_4; table_2
+ceiling.splice_11_50.max	0.5173367616174449	0.52	ceiling (neutral model) at splice_11_50: estimable genes, the highest	reliability_v4.tsv; external_reliability_v4.tsv	results_4; table_2
+ceiling.BARD1.splice_11_50.lower_bound	0.23180406634846706	0.23	BARD1, splice_11_50: the lower bound of the ceiling's 95% interval	reliability_v4.tsv; external_reliability_v4.tsv	results_4
+ceiling.BARD1.splice_11_50.floor	0.2365560592318358	0.24	BARD1, splice_11_50: the no-signal floor	reliability_v4.tsv; external_reliability_v4.tsv	results_4
+ceiling.splice_deep.genes	4	4	ceiling (neutral model) beyond 50 bp: genes with a row	reliability_v4.tsv; external_reliability_v4.tsv	results_4
+ceiling.splice_deep.estimable	0	none	ceiling (neutral model) beyond 50 bp: estimable genes	reliability_v4.tsv; external_reliability_v4.tsv	abstract; results_4
+ceiling.splice_deep.estimable_count	0	0	the same as a count (Table 2 prints the number)	reliability_v4.tsv; external_reliability_v4.tsv	table_2
+sensitivity.sets	39	39	gene-by-region SNV sets of the sensitivity table in the five regions (the unions all and splice_region aside)	rank_ceiling_sensitivity_v1.tsv	methods
+sensitivity.cells	20	20	sensitivity, the five regions, estimable cells: cells	rank_ceiling_sensitivity_v1.tsv	results_4
+sensitivity.bins.max_abs	0.025965693105416854	0.03	sensitivity, the five regions, estimable cells: d_bins_3 and d_bins_8, the largest absolute change	rank_ceiling_sensitivity_v1.tsv	results_4
+sensitivity.threshold.min	-0.08741872368668119	−0.09	sensitivity, the five regions, estimable cells: the four neutral-class columns (d_syn_all, d_ds_lt_0_2, d_ds_lt_0_05, d_ds_lt_0_02), the lowest	rank_ceiling_sensitivity_v1.tsv	results_4
+sensitivity.threshold.max	0.07947412837295731	0.08	sensitivity, the five regions, estimable cells: the same columns, the highest	rank_ceiling_sensitivity_v1.tsv	results_4
+sensitivity.threshold.max_abs	0.08741872368668119	0.09	sensitivity, the five regions, estimable cells: the same columns, the largest absolute change	rank_ceiling_sensitivity_v1.tsv	results_4
+sensitivity.threshold.genes_beyond_0_05	BAP1 and RAD51D	BAP1 and RAD51D	sensitivity, the five regions, estimable cells: genes with a change beyond 0.05 in absolute value in those columns	rank_ceiling_sensitivity_v1.tsv	results_4
+sensitivity.lof_end.median_fall	0.03249951232686965	0.03	sensitivity, the five regions, estimable cells: d_lof_end, minus its median (the ceilings fall)	rank_ceiling_sensitivity_v1.tsv	results_4
+sensitivity.lof_end.cells_lower	20	every	sensitivity, the five regions, estimable cells: cells with d_lof_end below 0	rank_ceiling_sensitivity_v1.tsv	results_4
+sensitivity.own.splice_11_50.estimable	5	5	the deposited-error model at splice_11_50: estimable genes (BAP1, BRCA1, CTCF, RAD51D, SFPQ)	reliability_v4.tsv; external_reliability_v4.tsv	results_4
+sensitivity.own.splice_11_50.shared_with_main	2	2	of these, genes estimable under the neutral model too (BAP1, SFPQ)	reliability_v4.tsv; external_reliability_v4.tsv	results_4
+sensitivity.main.splice_11_50.estimable	3	3	the neutral model at splice_11_50: estimable genes	reliability_v4.tsv; external_reliability_v4.tsv	results_4
+share.splice_3_10.spliceai_ds.median	0.46136888351485184	0.46	rho / ceiling (realisation_neutral) at splice_3_10, spliceai_ds, estimable genes: median	matched_ceilings_v4.tsv	results_5; table_2
+share.splice_3_10.spliceai_ds.genes	8	8	rho / ceiling (realisation_neutral) at splice_3_10, spliceai_ds, estimable genes: genes	matched_ceilings_v4.tsv	results_5; table_2
+share.splice_3_10.spliceai_ds.min	0.2599267589881422	0.26	rho / ceiling (realisation_neutral) at splice_3_10, spliceai_ds, estimable genes: the lowest	matched_ceilings_v4.tsv	figure_2
+share.splice_3_10.spliceai_ds.max	0.8047958605414122	0.80	rho / ceiling (realisation_neutral) at splice_3_10, spliceai_ds, estimable genes: the highest	matched_ceilings_v4.tsv	figure_2
+share.splice_3_10.pangolin_score.median	0.5761381214907636	0.58	rho / ceiling (realisation_neutral) at splice_3_10, pangolin_score, estimable genes: median	matched_ceilings_v4.tsv	results_5; table_2
+share.splice_3_10.pangolin_score.genes	8	8	rho / ceiling (realisation_neutral) at splice_3_10, pangolin_score, estimable genes: genes	matched_ceilings_v4.tsv	results_5; table_2
+share.splice_3_10.pangolin_score.min	0.3058241458312543	0.31	rho / ceiling (realisation_neutral) at splice_3_10, pangolin_score, estimable genes: the lowest	matched_ceilings_v4.tsv	figure_2
+share.splice_3_10.pangolin_score.max	0.8010316145090138	0.80	rho / ceiling (realisation_neutral) at splice_3_10, pangolin_score, estimable genes: the highest	matched_ceilings_v4.tsv	figure_2
+share.splice_3_10.alphagenome.median	0.567503428893572	0.57	rho / ceiling (realisation_neutral) at splice_3_10, alphagenome, estimable genes: median	matched_ceilings_v4.tsv	results_5; table_2
+share.splice_3_10.alphagenome.genes	8	8	rho / ceiling (realisation_neutral) at splice_3_10, alphagenome, estimable genes: genes	matched_ceilings_v4.tsv	results_5; table_2
+share.splice_3_10.alphagenome.min	0.4613891030376554	0.46	rho / ceiling (realisation_neutral) at splice_3_10, alphagenome, estimable genes: the lowest	matched_ceilings_v4.tsv	figure_2
+share.splice_3_10.alphagenome.max	0.814059469808149	0.81	rho / ceiling (realisation_neutral) at splice_3_10, alphagenome, estimable genes: the highest	matched_ceilings_v4.tsv	figure_2
+share.splice_3_10.avi.median	0.5607842196256146	0.56	rho / ceiling (realisation_neutral) at splice_3_10, avi, estimable genes: median	matched_ceilings_v4.tsv	results_5; s4_table
+share.splice_3_10.avi.genes	7	7	rho / ceiling (realisation_neutral) at splice_3_10, avi, estimable genes: genes	matched_ceilings_v4.tsv	results_5; s4_table
+share.splice_3_10.avi_splice_sites.median	0.5407980963269499	0.54	rho / ceiling (realisation_neutral) at splice_3_10, avi_splice_sites, estimable genes: median	matched_ceilings_v4.tsv	results_5; s4_table
+share.splice_3_10.avi_splice_sites.genes	8	8	rho / ceiling (realisation_neutral) at splice_3_10, avi_splice_sites, estimable genes: genes	matched_ceilings_v4.tsv	results_5; s4_table
+share.splice_3_10.avi_splice_site_usage.median	0.5573778706146386	0.56	rho / ceiling (realisation_neutral) at splice_3_10, avi_splice_site_usage, estimable genes: median	matched_ceilings_v4.tsv	results_5; s4_table
+share.splice_3_10.avi_splice_site_usage.genes	8	8	rho / ceiling (realisation_neutral) at splice_3_10, avi_splice_site_usage, estimable genes: genes	matched_ceilings_v4.tsv	results_5; s4_table
+share.splice_3_10.avi_splice_junctions.median	0.5426303443764853	0.54	rho / ceiling (realisation_neutral) at splice_3_10, avi_splice_junctions, estimable genes: median	matched_ceilings_v4.tsv	results_5; s4_table
+share.splice_3_10.avi_splice_junctions.genes	8	8	rho / ceiling (realisation_neutral) at splice_3_10, avi_splice_junctions, estimable genes: genes	matched_ceilings_v4.tsv	results_5; s4_table
+share.splice_3_10.splice3_medians.min	0.46136888351485184	about half	rho / ceiling at splice_3_10, the medians of SpliceAI, Pangolin and AlphaGenome: the lowest	matched_ceilings_v4.tsv	abstract; author_summary; discussion
+share.splice_3_10.splice3_medians.max	0.5761381214907636	about half	rho / ceiling at splice_3_10, the medians of SpliceAI, Pangolin and AlphaGenome: the highest	matched_ceilings_v4.tsv	abstract; author_summary; discussion
+share.splice_3_10.BARD1_BRCA1.min	0.7424869897830352	0.74	rho / ceiling at splice_3_10, BARD1 and BRCA1, the three splice predictors: the lowest	matched_ceilings_v4.tsv	results_5
+share.splice_3_10.BARD1_BRCA1.max	0.814059469808149	0.81	rho / ceiling at splice_3_10, BARD1 and BRCA1, the three splice predictors: the highest	matched_ceilings_v4.tsv	results_5
+share.splice_3_10.XRCC2.min	0.2599267589881422	0.26	rho / ceiling at splice_3_10, XRCC2, the three splice predictors: the lowest	matched_ceilings_v4.tsv	results_5
+share.splice_3_10.XRCC2.max	0.46163091082763036	0.46	rho / ceiling at splice_3_10, XRCC2, the three splice predictors: the highest	matched_ceilings_v4.tsv	results_5
+share.coding_or_utr.genes	4	4	rho / ceiling at coding_or_utr on the 4 atlas genes with error information (BAP1, BARD1, BRCA1, PALB2): genes	matched_ceilings_v4.tsv	results_5; table_2
+share.coding_or_utr.bayesdel_addaf.median	0.5787857346918117	0.58	rho / ceiling at coding_or_utr on the 4 atlas genes with error information (BAP1, BARD1, BRCA1, PALB2): bayesdel_addaf, median	matched_ceilings_v4.tsv	results_5; table_2
+share.coding_or_utr.cadd.median	0.5727394974666176	0.57	rho / ceiling at coding_or_utr on the 4 atlas genes with error information (BAP1, BARD1, BRCA1, PALB2): cadd, median	matched_ceilings_v4.tsv	results_5; table_2
+share.coding_or_utr.alphamissense.median	0.5369394525959796	0.54	rho / ceiling at coding_or_utr on the 4 atlas genes with error information (BAP1, BARD1, BRCA1, PALB2): alphamissense, median	matched_ceilings_v4.tsv	results_5; table_2
+share.coding_or_utr.highest	BayesDel	BayesDel	rho / ceiling at coding_or_utr on the 4 atlas genes with error information (BAP1, BARD1, BRCA1, PALB2): the predictor with the highest median, over predictors scored in all of them	matched_ceilings_v4.tsv	results_5
+share.coding_or_utr.second	CADD	CADD	rho / ceiling at coding_or_utr on the 4 atlas genes with error information (BAP1, BARD1, BRCA1, PALB2): the second highest	matched_ceilings_v4.tsv	results_5
+share.splice_3_10.coding_genes.min	0.6679964400230154	0.67	rho / ceiling at splice_3_10 on the same 4 genes: the medians of the three splice predictors, the lowest	matched_ceilings_v4.tsv	results_5
+share.splice_3_10.coding_genes.max	0.7104270481123263	0.71	rho / ceiling at splice_3_10 on the same 4 genes: the medians of the three splice predictors, the highest	matched_ceilings_v4.tsv	results_5
+share.splice_11_50.genes	3	3	rho / ceiling at splice_11_50, the estimable genes x the three splice predictors: genes	matched_ceilings_v4.tsv	results_5
+share.splice_11_50.splice3.min	0.05420641856691106	0.05	rho / ceiling at splice_11_50, the estimable genes x the three splice predictors: the lowest	matched_ceilings_v4.tsv	results_5
+share.splice_11_50.splice3.max	0.608504613605913	0.61	rho / ceiling at splice_11_50, the estimable genes x the three splice predictors: the highest	matched_ceilings_v4.tsv	results_5
+share.splice_11_50.spliceai_ds.median	0.13114004249668754	0.13	rho / ceiling (realisation_neutral) at splice_11_50, spliceai_ds, estimable genes: median	matched_ceilings_v4.tsv	table_2
+share.splice_11_50.spliceai_ds.genes	3	3	rho / ceiling (realisation_neutral) at splice_11_50, spliceai_ds, estimable genes: genes	matched_ceilings_v4.tsv	table_2
+share.splice_11_50.pangolin_score.median	0.48573709833573836	0.49	rho / ceiling (realisation_neutral) at splice_11_50, pangolin_score, estimable genes: median	matched_ceilings_v4.tsv	table_2
+share.splice_11_50.pangolin_score.genes	3	3	rho / ceiling (realisation_neutral) at splice_11_50, pangolin_score, estimable genes: genes	matched_ceilings_v4.tsv	table_2
+share.splice_11_50.alphagenome.median	0.2690330434193145	0.27	rho / ceiling (realisation_neutral) at splice_11_50, alphagenome, estimable genes: median	matched_ceilings_v4.tsv	table_2
+share.splice_11_50.alphagenome.genes	3	3	rho / ceiling (realisation_neutral) at splice_11_50, alphagenome, estimable genes: genes	matched_ceilings_v4.tsv	table_2
+share.splice_11_50.pangolin_score.BAP1	0.608504613605913	0.61	rho / ceiling at splice_11_50, Pangolin, BAP1	matched_ceilings_v4.tsv	results_5
+share.splice_11_50.pangolin_score.PALB2	0.36932632775546637	0.37	rho / ceiling at splice_11_50, Pangolin, PALB2	matched_ceilings_v4.tsv	results_5
+share.splice_11_50.pangolin_score.SFPQ	0.48573709833573836	0.49	rho / ceiling at splice_11_50, Pangolin, SFPQ	matched_ceilings_v4.tsv	results_5
+share.splice_11_50.pangolin_score.min	0.36932632775546637	0.37	rho / ceiling at splice_11_50, Pangolin: the lowest gene	matched_ceilings_v4.tsv	results_5
+share.splice_11_50.pangolin_score.max	0.608504613605913	0.61	rho / ceiling at splice_11_50, Pangolin: the highest gene	matched_ceilings_v4.tsv	results_5
+share.splice_11_50.pangolin_highest	3	each	genes at splice_11_50 in which Pangolin has the highest rho / ceiling of the three splice predictors	matched_ceilings_v4.tsv	results_5
+ties.splice_3_10.spliceai_ds.max	0.0026041666666666665	0.3%	SpliceAI at splice_3_10, the 8 genes with an estimable ceiling (BAP1, BARD1, BRCA1, CTCF, PALB2, RAD51D, SFPQ, XRCC2): the share of the cell's SNVs whose score another SNV of the cell shares exactly, the highest gene (BAP1)	matched_ceilings_v4.tsv; score_matrix_atlas_v3.parquet; assay_aux_v2.parquet; external_scores_v2.parquet	s1_text; discussion
+ties.splice_3_10.pangolin_score.max	0.0	0.0%	Pangolin at splice_3_10, the 8 genes with an estimable ceiling (BAP1, BARD1, BRCA1, CTCF, PALB2, RAD51D, SFPQ, XRCC2): the share of the cell's SNVs whose score another SNV of the cell shares exactly, the highest gene (BAP1)	matched_ceilings_v4.tsv; score_matrix_atlas_v3.parquet; assay_aux_v2.parquet; external_scores_v2.parquet	s1_text; discussion
+ties.splice_3_10.alphagenome.max	0.03515625	3.5%	AlphaGenome at splice_3_10, the 8 genes with an estimable ceiling (BAP1, BARD1, BRCA1, CTCF, PALB2, RAD51D, SFPQ, XRCC2): the share of the cell's SNVs whose score another SNV of the cell shares exactly, the highest gene (BAP1)	matched_ceilings_v4.tsv; score_matrix_atlas_v3.parquet; assay_aux_v2.parquet; external_scores_v2.parquet	s1_text; discussion
+auroc.splice_3_10.spliceai_ds.median	0.8668729085344713	0.87	AUROC against the functional calls at splice_3_10, the three splice predictors: spliceai_ds, median	deposit_call_auroc_v1.tsv	figure_2; table_2
+auroc.splice_3_10.pangolin_score.median	0.8840359246692227	0.88	AUROC against the functional calls at splice_3_10, the three splice predictors: pangolin_score, median	deposit_call_auroc_v1.tsv	figure_2; table_2
+auroc.splice_3_10.alphagenome.median	0.8899176271271231	0.89	AUROC against the functional calls at splice_3_10, the three splice predictors: alphagenome, median	deposit_call_auroc_v1.tsv	figure_2; table_2
+auroc.splice_3_10.genes	8	8	AUROC against the functional calls at splice_3_10, the three splice predictors: genes with both classes of at least 10 variants	deposit_call_auroc_v1.tsv	results_5; table_2
+auroc.splice_3_10.medians.min	0.8668729085344713	0.87	AUROC against the functional calls at splice_3_10, the three splice predictors: the medians, the lowest	deposit_call_auroc_v1.tsv	results_5
+auroc.splice_3_10.medians.max	0.8899176271271231	0.89	AUROC against the functional calls at splice_3_10, the three splice predictors: the medians, the highest	deposit_call_auroc_v1.tsv	results_5
+auroc.splice_3_10.rho_medians.min	0.32161267508596525	0.32	AUROC against the functional calls at splice_3_10, the three splice predictors: the median rho on the same rows (rho_all of within_class_rho_v1), the lowest	deposit_call_auroc_v1.tsv	results_5
+auroc.splice_3_10.rho_medians.max	0.4058690003701278	0.41	AUROC against the functional calls at splice_3_10, the three splice predictors: the median rho on the same rows (rho_all of within_class_rho_v1), the highest	deposit_call_auroc_v1.tsv	results_5
+auroc.splice_11_50.spliceai_ds.median	0.7599763173475429	0.76	AUROC against the functional calls at splice_11_50, the three splice predictors: spliceai_ds, median	deposit_call_auroc_v1.tsv	figure_2; table_2
+auroc.splice_11_50.pangolin_score.median	0.7763842104417584	0.78	AUROC against the functional calls at splice_11_50, the three splice predictors: pangolin_score, median	deposit_call_auroc_v1.tsv	figure_2; table_2
+auroc.splice_11_50.alphagenome.median	0.7750740082889284	0.78	AUROC against the functional calls at splice_11_50, the three splice predictors: alphagenome, median	deposit_call_auroc_v1.tsv	figure_2; table_2
+auroc.splice_11_50.genes	7	7	AUROC against the functional calls at splice_11_50, the three splice predictors: genes with both classes of at least 10 variants	deposit_call_auroc_v1.tsv	abstract; results_5; table_2
+auroc.splice_11_50.medians.min	0.7599763173475429	0.76	AUROC against the functional calls at splice_11_50, the three splice predictors: the medians, the lowest	deposit_call_auroc_v1.tsv	abstract; results_5
+auroc.splice_11_50.medians.max	0.7763842104417584	0.78	AUROC against the functional calls at splice_11_50, the three splice predictors: the medians, the highest	deposit_call_auroc_v1.tsv	abstract; results_5
+auroc.splice_11_50.rho_medians.min	0.09444476546997009	0.09	AUROC against the functional calls at splice_11_50, the three splice predictors: the median rho on the same rows (rho_all of within_class_rho_v1), the lowest	deposit_call_auroc_v1.tsv	results_5
+auroc.splice_11_50.rho_medians.max	0.11924084253683936	0.12	AUROC against the functional calls at splice_11_50, the three splice predictors: the median rho on the same rows (rho_all of within_class_rho_v1), the highest	deposit_call_auroc_v1.tsv	results_5
+auroc.splice_1_2.spliceai_ds.median	0.5487510072522159	0.55	AUROC against the functional calls at splice_1_2, the three splice predictors: spliceai_ds, median	deposit_call_auroc_v1.tsv	results_6; table_2
+auroc.splice_1_2.pangolin_score.median	0.507029053420806	0.51	AUROC against the functional calls at splice_1_2, the three splice predictors: pangolin_score, median	deposit_call_auroc_v1.tsv	results_6; table_2
+auroc.splice_1_2.alphagenome.median	0.5551974214343272	0.56	AUROC against the functional calls at splice_1_2, the three splice predictors: alphagenome, median	deposit_call_auroc_v1.tsv	results_6; table_2
+auroc.splice_1_2.genes	3	3	AUROC against the functional calls at splice_1_2, the three splice predictors: genes with both classes of at least 10 variants	deposit_call_auroc_v1.tsv	results_6; table_2
+auroc.splice_1_2.medians.min	0.507029053420806	0.51	AUROC against the functional calls at splice_1_2, the three splice predictors: the medians, the lowest	deposit_call_auroc_v1.tsv	results_6
+auroc.splice_1_2.medians.max	0.5551974214343272	0.56	AUROC against the functional calls at splice_1_2, the three splice predictors: the medians, the highest	deposit_call_auroc_v1.tsv	results_6
+auroc.splice_11_50.CTCF.spliceai_ds	0.3819850552306693	0.38	AUROC at splice_11_50, CTCF, spliceai_ds	deposit_call_auroc_v1.tsv	results_5
+auroc.splice_11_50.CTCF.pangolin_score	0.468783842321854	0.47	AUROC at splice_11_50, CTCF, pangolin_score	deposit_call_auroc_v1.tsv	results_5
+auroc.splice_11_50.CTCF.alphagenome	0.4357537361923327	0.44	AUROC at splice_11_50, CTCF, alphagenome	deposit_call_auroc_v1.tsv	results_5
+auroc.splice_11_50.CTCF.max	0.468783842321854	below 0.5	AUROC at splice_11_50, CTCF: the highest of the three splice predictors	deposit_call_auroc_v1.tsv	results_5
+auroc.splice_11_50.n_abnormal.min	23	23	splice_11_50, the genes with an AUROC: SNVs called abnormal, the fewest	deposit_call_auroc_v1.tsv	results_5
+auroc.splice_11_50.n_abnormal.max	137	137	splice_11_50, the genes with an AUROC: SNVs called abnormal, the most	deposit_call_auroc_v1.tsv	results_5
+canonical.rho.min	-0.4246191660236074	−0.42	rho at splice_1_2 (matched_ceilings_v4), the three splice predictors x the genes with a value: the lowest	matched_ceilings_v4.tsv	results_6
+canonical.rho.max	0.5174405355362485	0.52	rho at splice_1_2 (matched_ceilings_v4), the three splice predictors x the genes with a value: the highest	matched_ceilings_v4.tsv	results_6
+canonical.rho.genes	10	10	rho at splice_1_2 (matched_ceilings_v4), the three splice predictors x the genes with a value: genes	matched_ceilings_v4.tsv	results_6
+canonical.rho.cells	30	30	rho at splice_1_2 (matched_ceilings_v4), the three splice predictors x the genes with a value: cells	matched_ceilings_v4.tsv	results_6
+canonical.rho.negative	8	8	rho at splice_1_2 (matched_ceilings_v4), the three splice predictors x the genes with a value: cells below 0	matched_ceilings_v4.tsv	results_6
+canonical.lof_share.genes	10	10	splice_1_2, genes with at least 30 SNVs: the share at the loss-of-function level (lof_share): genes	lof_level_by_stratum_v1.tsv	results_6
+canonical.lof_share.min	0.6888888888888889	69%	splice_1_2, genes with at least 30 SNVs: the share at the loss-of-function level (lof_share): the lowest	lof_level_by_stratum_v1.tsv	results_6
+canonical.lof_share.max	0.9747899159663865	97%	splice_1_2, genes with at least 30 SNVs: the share at the loss-of-function level (lof_share): the highest	lof_level_by_stratum_v1.tsv	results_6
+canonical.lof_spread.genes	10	10	splice_1_2, genes with sd_lof_level_over_gap: the spread of the SNVs at the loss-of-function level over the gap between the neutral and nonsense medians: genes	lof_level_by_stratum_v1.tsv	results_6
+canonical.lof_spread.min	0.11291074236241821	11%	splice_1_2, genes with sd_lof_level_over_gap: the spread of the SNVs at the loss-of-function level over the gap between the neutral and nonsense medians: the lowest	lof_level_by_stratum_v1.tsv	results_6
+canonical.lof_spread.max	0.45695898898090753	46%	splice_1_2, genes with sd_lof_level_over_gap: the spread of the SNVs at the loss-of-function level over the gap between the neutral and nonsense medians: the highest	lof_level_by_stratum_v1.tsv	results_6
+canonical.spliceai_median.min	0.9244385361671448	0.92	splice_1_2: the median SpliceAI delta score of each gene, the lowest of 12	canonical_site_saturation_v1.tsv	results_6
+canonical.pangolin_median.min	0.8018064498901367	0.80	splice_1_2: the median Pangolin score of each gene, the lowest	canonical_site_saturation_v1.tsv	s7_table
+canonical.pangolin_median.max	0.8943271636962891	0.89	splice_1_2: the median Pangolin score of each gene, the highest	canonical_site_saturation_v1.tsv	s7_table
+canonical.sensitivity.genes	8	8	sensitivity at splice_1_2 (the genes with error information and at least 30 SNVs): genes	rank_ceiling_sensitivity_v1.tsv	results_6
+canonical.sensitivity.lof_share_above_half	8	all	sensitivity at splice_1_2 (the genes with error information and at least 30 SNVs): genes with lof_share above 0.5	rank_ceiling_sensitivity_v1.tsv	results_6
+canonical.sensitivity.lof_share.min	0.6888888888888889	more than half	sensitivity at splice_1_2 (the genes with error information and at least 30 SNVs): lof_share, the lowest gene	rank_ceiling_sensitivity_v1.tsv	results_6
+canonical.sensitivity.base.min	0.8226286422535452	0.82	sensitivity at splice_1_2 (the genes with error information and at least 30 SNVs): base, the lowest	rank_ceiling_sensitivity_v1.tsv	results_6
+canonical.sensitivity.base.max	0.9808664649454759	0.98	sensitivity at splice_1_2 (the genes with error information and at least 30 SNVs): base, the highest	rank_ceiling_sensitivity_v1.tsv	results_6
+canonical.sensitivity.lof_end.min	0.4501157093248756	0.45	sensitivity at splice_1_2 (the genes with error information and at least 30 SNVs): lof_end, the lowest	rank_ceiling_sensitivity_v1.tsv	results_6
+canonical.sensitivity.lof_end.max	0.79714734018294	0.80	sensitivity at splice_1_2 (the genes with error information and at least 30 SNVs): lof_end, the highest	rank_ceiling_sensitivity_v1.tsv	results_6
+controls.genes	12	12	genes of control_classes_v1.tsv	control_classes_v1.tsv	results_6; discussion
+controls.genes_nonuniform	10	10	the 10 genes whose nonsense class scatters at least 2 times as widely as the neutral class (spread_ratio; all but BRCA1, BRCA2): genes	control_classes_v1.tsv	results_6; discussion
+controls.spread_ratio.min	3.010800473376196	3.0	the 10 genes whose nonsense class scatters at least 2 times as widely as the neutral class (spread_ratio; all but BRCA1, BRCA2): spread_ratio, the lowest	control_classes_v1.tsv	results_6
+controls.spread_ratio.max	9.753588958592527	9.8	the 10 genes whose nonsense class scatters at least 2 times as widely as the neutral class (spread_ratio; all but BRCA1, BRCA2): spread_ratio, the highest	control_classes_v1.tsv	results_6
+controls.spread_ratio.BRCA1	1.106087106840821	1.1	BRCA1: spread_ratio	control_classes_v1.tsv	results_6
+controls.spread_ratio.BRCA2	1.5168743912217564	1.5	BRCA2: spread_ratio	control_classes_v1.tsv	results_6
+controls.n_nonsense.RAD51D	86	86	RAD51D: SNVs of the nonsense class (n_nonsense; the SNVs Fig 5B draws)	control_classes_v1.tsv	figure_5
+controls.n_nonsense.BRCA1	138	138	BRCA1: SNVs of the nonsense class (n_nonsense; the SNVs Fig 5B draws)	control_classes_v1.tsv	figure_5
+controls.sd_nonsense_over_gap.min	0.1513222338902701	15%	the 10 genes whose nonsense class scatters at least 2 times as widely as the neutral class (spread_ratio; all but BRCA1, BRCA2): sd_nonsense_over_gap, the lowest	control_classes_v1.tsv	results_6
+controls.sd_nonsense_over_gap.max	0.5568318855991273	56%	the 10 genes whose nonsense class scatters at least 2 times as widely as the neutral class (spread_ratio; all but BRCA1, BRCA2): sd_nonsense_over_gap, the highest	control_classes_v1.tsv	results_6
+controls.local_corr_nonsense.min	0.45649925110929795	0.46	the 10 genes whose nonsense class scatters at least 2 times as widely as the neutral class (spread_ratio; all but BRCA1, BRCA2): local_corr_nonsense, the lowest	control_classes_v1.tsv	s7_table
+controls.local_corr_nonsense.max	0.8830715720237462	0.88	the 10 genes whose nonsense class scatters at least 2 times as widely as the neutral class (spread_ratio; all but BRCA1, BRCA2): local_corr_nonsense, the highest	control_classes_v1.tsv	s7_table
+pairs.splice3.splice_3_10.genes	7	7	paired tests at splice_3_10, SpliceAI, Pangolin and AlphaGenome against each other: genes (k_genes)	head_to_head_v2.tsv	results_7
+pairs.splice3.splice_3_10.max_abs_delta	0.01599173268514642	0.016	paired tests at splice_3_10, SpliceAI, Pangolin and AlphaGenome against each other: the largest absolute difference of the pooled rho (delta_rho)	head_to_head_v2.tsv	results_7
+pairs.splice3.splice_3_10.ci_include_0	3	3	paired tests at splice_3_10, SpliceAI, Pangolin and AlphaGenome against each other: intervals of the difference that include 0	head_to_head_v2.tsv	results_7
+pairs.splice7.scores	7	7	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: scores	head_to_head_v2.tsv	results_7; methods
+pairs.splice7.pairs	63	63	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: pairs	head_to_head_v2.tsv	results_7; methods
+pairs.splice7.ci_excludes_0	14	14	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: pairs whose interval excludes 0	head_to_head_v2.tsv	results_7
+pairs.splice7.ci_excludes_0.splice_3_10	2	2	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: pairs whose interval excludes 0, at splice_3_10	head_to_head_v2.tsv	s10_table
+pairs.splice7.ci_excludes_0.splice_11_50	7	7	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: pairs whose interval excludes 0, at splice_11_50	head_to_head_v2.tsv	s10_table
+pairs.splice7.ci_excludes_0.splice_region	5	5	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: pairs whose interval excludes 0, at splice_region	head_to_head_v2.tsv	s10_table
+pairs.splice7.ci_excludes_0.with_atlas	14	each	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: of those, pairs with a score of AlphaGenome Atlas	head_to_head_v2.tsv	results_7
+pairs.splice7.ci_excludes_0.splice3	0	none	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: of those, pairs between SpliceAI, Pangolin and AlphaGenome	head_to_head_v2.tsv	results_7
+readout.genes	4	4	atlas genes with an RNA readout (BARD1, BRCA1, PALB2, VHL)	rna_readout_v2.json	results_7; methods
+mavedb.published	2803	2,803	published MaveDB score sets: the rows of the survey	mavedb_survey_v2.tsv	results_8; figure_6
+mavedb.permit	2452	2,452	score sets with a per-variant error column or replicates that reproduce the score (permits errors or replicates)	mavedb_survey_v2.tsv	results_8; figure_6
+mavedb.permit_share	0.8747770246164823	87%	the same over all published	mavedb_survey_v2.tsv	results_8
+mavedb.human	1281	1,281	score sets with a human target (human), in every group: the human targets of the stability platform included	mavedb_survey_v2.tsv	s12_table
+mavedb.human_permit	1027	1,027	of these, score sets with error information (the platform's human targets included)	mavedb_survey_v2.tsv	s12_table
+mavedb.human_permit_share	0.8017174082747853	80%	the same over all score sets with a human target (the platform's included)	mavedb_survey_v2.tsv	s12_table
+mavedb.groups	3	3	groups the score sets are summarised in: the stability platform (platform designed_stability, whatever the target), human score sets (otherwise a human target), score sets of other natural targets (the rest); the strata of mavedb_ceilings_v2.tsv	mavedb_survey_v2.tsv; mavedb_ceilings_v2.tsv	methods
+mavedb.published.human	1020	1,020	published human score sets (a human target, outside the stability platform)	mavedb_survey_v2.tsv	results_8; figure_6; s12_table
+mavedb.published.other_natural	160	160	published score sets of other natural targets (outside the platform)	mavedb_survey_v2.tsv	figure_6; s12_table
+mavedb.published.designed_stability	1623	1,623	published score sets of the stability platform	mavedb_survey_v2.tsv	results_8; figure_6; s12_table
+mavedb.published.designed_stability_share	0.5790224759186586	more than half	published score sets of the stability platform over all published	mavedb_survey_v2.tsv	results_8
+mavedb.ceilings.candidates.human_share	0.7519607843137255	75%	human score sets with error information (the ceiling candidates of the group human) over the published human score sets	mavedb_survey_v2.tsv; mavedb_ceilings_v2.tsv	results_8
+mavedb.latest_published	2026-07-29	29 July 2026	the latest published_date of the survey's score sets	mavedb_metadata_v2.tsv	methods
+mavedb.audit.weighted	0.9937448559670782	99.4%	the audit: the share of sampled score sets with an error column judged correctly classified, weighted by stratum size	mavedb_survey_reaudit_v2.json	results_8
+mavedb.audit.implied	2436.8	2,437	the audit: score sets implied to permit a ceiling	mavedb_survey_reaudit_v2.json	results_8
+mavedb.audit.implied_lo	2151.878255802352	2,152	the same: the lower end (the strata's Wilson 95% bounds, weighted)	mavedb_survey_reaudit_v2.json	results_8
+mavedb.audit.implied_hi	2447.787238575652	2,448	the same: the upper end	mavedb_survey_reaudit_v2.json	results_8
+mavedb.audit.none_sampled	40	40	the audit: sampled score sets the survey classed as carrying neither	mavedb_survey_reaudit_v2.json	results_8; methods
+mavedb.audit.none_missed	10	10	of these, score sets with usable information	mavedb_survey_reaudit_v2.json	results_8
+mavedb.audit.draw_large	30	30	the audit: score sets drawn from each of the larger strata	mavedb_survey_reaudit_v2.json	methods
+mavedb.audit.large_strata	3	3	the audit: strata with that draw	mavedb_survey_reaudit_v2.json	methods
+mavedb.audit.draw_small	12	12	the audit: the smallest stratum, drawn whole (12)	mavedb_survey_reaudit_v2.json	methods
+mavedb.ceilings.degenerate.designed_stability	0	0	ceiling candidates with status degenerate in the group designed_stability	mavedb_ceilings_v2.tsv	s12_table
+mavedb.ceilings.degenerate.human	29	29	ceiling candidates with status degenerate in the group human	mavedb_ceilings_v2.tsv	s12_table
+mavedb.ceilings.degenerate.other_natural	10	10	ceiling candidates with status degenerate in the group other_natural	mavedb_ceilings_v2.tsv	s12_table
+mavedb.ceilings.insufficient.designed_stability	2	2	ceiling candidates with status insufficient in the group designed_stability	mavedb_ceilings_v2.tsv	s12_table
+mavedb.ceilings.insufficient.human	10	10	ceiling candidates with status insufficient in the group human	mavedb_ceilings_v2.tsv	s12_table
+mavedb.ceilings.insufficient.other_natural	17	17	ceiling candidates with status insufficient in the group other_natural	mavedb_ceilings_v2.tsv	s12_table
+mavedb.ceilings.no_score_scale_error.designed_stability	0	0	ceiling candidates with status no_score_scale_error in the group designed_stability	mavedb_ceilings_v2.tsv	s12_table
+mavedb.ceilings.no_score_scale_error.human	11	11	ceiling candidates with status no_score_scale_error in the group human	mavedb_ceilings_v2.tsv	s12_table
+mavedb.ceilings.no_score_scale_error.other_natural	0	0	ceiling candidates with status no_score_scale_error in the group other_natural	mavedb_ceilings_v2.tsv	s12_table
+mavedb.ceilings.ok.designed_stability	80	80	ceiling candidates with status ok in the group designed_stability	mavedb_ceilings_v2.tsv	results_8; figure_6; s12_table
+mavedb.ceilings.ok.human	690	690	ceiling candidates with status ok in the group human	mavedb_ceilings_v2.tsv	results_8; figure_6; s12_table
+mavedb.ceilings.ok.other_natural	50	50	ceiling candidates with status ok in the group other_natural	mavedb_ceilings_v2.tsv	results_8; figure_6; s12_table
+mavedb.ceilings.suspicious.designed_stability	1526	1,526	ceiling candidates with status suspicious in the group designed_stability	mavedb_ceilings_v2.tsv	results_8; s12_table
+mavedb.ceilings.suspicious.human	27	27	ceiling candidates with status suspicious in the group human	mavedb_ceilings_v2.tsv	s12_table
+mavedb.ceilings.suspicious.other_natural	0	0	ceiling candidates with status suspicious in the group other_natural	mavedb_ceilings_v2.tsv	s12_table
+mavedb.ceilings.candidates.designed_stability	1608	1,608	ceiling candidates in the group designed_stability: its score sets with error information	mavedb_ceilings_v2.tsv	results_8; figure_6; s12_table
+mavedb.ceilings.candidates.human	767	767	ceiling candidates in the group human: its score sets with error information	mavedb_ceilings_v2.tsv	results_8; figure_6; s12_table
+mavedb.ceilings.candidates.other_natural	77	77	ceiling candidates in the group other_natural: its score sets with error information	mavedb_ceilings_v2.tsv	figure_6; s12_table
+mavedb.ceilings.ok	820	820	score sets with a usable ceiling (status ok)	mavedb_ceilings_v2.tsv	results_8; figure_6
+mavedb.ceilings.sd_as_se	570	570	of these, score sets whose standard error is a deposited standard deviation (method sd_as_se)	mavedb_ceilings_v2.tsv	results_8
+mavedb.rank.not_above_floor	10	10	score sets whose rank-scale ceiling does not exceed its no-signal floor	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.not_above_floor.one_experiment	7	7	of these, the most from one experiment (00001214)	mavedb_rank_ceilings_v1.tsv	s12_table
+mavedb.rank.error_column	798	798	score sets estimated from an error column	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.error_column_lower	706	706	of these, the rank-scale ceiling below the variance-scale one (difference < 0)	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.replicates	22	22	score sets estimated from replicates	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.replicates_lower	22	22	of these, the rank-scale ceiling below the variance-scale one (all)	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.human.n	673	673	human score sets estimated from an error column	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.human.variance_median	0.8951012699391547	0.90	human score sets estimated from an error column: the variance-scale ceiling, median	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.human.rank_median	0.8036430360326595	0.80	human score sets estimated from an error column: the rank-scale ceiling, median	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.human.variance_below_0_90	0.5170876671619614	52%	human score sets estimated from an error column: share with a variance-scale ceiling below 0.90	mavedb_rank_ceilings_v1.tsv	abstract; results_8
+mavedb.rank.human.rank_below_0_90	0.7949479940564635	79%	human score sets estimated from an error column: share with a rank-scale ceiling below 0.90	mavedb_rank_ceilings_v1.tsv	abstract; results_8
+mavedb.rank.human.rank_lower	584	most	human score sets estimated from an error column: the rank-scale ceiling the lower of the two (584 of 673)	mavedb_rank_ceilings_v1.tsv	discussion
+mavedb.rank.sge.n	13	13	score sets whose title names saturation genome editing (SGE)	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.sge.variance_min	0.7221282939625412	0.72	score sets whose title names saturation genome editing (SGE): ceiling_v2, the lowest	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.sge.variance_max	0.9943156559485506	0.99	score sets whose title names saturation genome editing (SGE): ceiling_v2, the highest	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.sge.rank_min	0.5140222682686232	0.51	score sets whose title names saturation genome editing (SGE): ceiling_rank_own, the lowest	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.sge.rank_max	0.8145261805377755	0.81	score sets whose title names saturation genome editing (SGE): ceiling_rank_own, the highest	mavedb_rank_ceilings_v1.tsv	results_8

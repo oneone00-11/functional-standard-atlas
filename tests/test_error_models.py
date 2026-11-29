@@ -26,8 +26,16 @@ SUMMARY_V2 = paths.RESULTS / "rank_ceiling_selftest_v2.json"
 needs = pytest.mark.skipif(not RECORD.exists(), reason="run `python -m atlas.error_models` first")
 needs_v1 = pytest.mark.skipif(not TABLE_V1.exists(), reason="error_models_v1.tsv not built")
 needs_v2 = pytest.mark.skipif(not SUMMARY_V2.exists(), reason="rank_ceiling_selftest_v2 not built")
+# the variant tables the neutral class and BRCA1's replicates are read from
+needs_data = pytest.mark.skipif(
+    not (paths.path("score_matrix").exists() and paths.path("assay_aux").exists()),
+    reason="score_matrix_atlas_v3.parquet and assay_aux_v2.parquet not in this checkout")
+needs_check = pytest.mark.skipif(not paths.path("reliability_neutral_check").exists(),
+                                 reason="reliability_neutral_check_v1.tsv not in this checkout")
 
 
+@needs_data
+@needs_check
 def test_the_core_neutral_variants_are_the_neutral_checks_second_batch():
     nc = pd.read_csv(paths.path("reliability_neutral_check"), sep="\t")
     second = nc[nc["batch"] == "synonymous_spliceai_below_0.1"].set_index("gene")["n"]
@@ -35,6 +43,7 @@ def test_the_core_neutral_variants_are_the_neutral_checks_second_batch():
         assert len(em.neutral_variants(gene)) == n == int(second[gene])
 
 
+@needs_data
 def test_brca1s_score_is_the_mean_of_its_replicates():
     chk = em.brca1_mean_check()
     assert chk["rows"] == 3893 and chk["holds"]
@@ -45,6 +54,7 @@ def test_brca1s_half_difference_is_on_the_functional_scale():
     assert np.allclose(d, [-0.1, 0.2])        # (-(0.2) - -(0.0)) / 2, (0.1 - -0.3) / 2
 
 
+@needs_data
 def test_neutral_residuals_are_centred_on_the_batch_median():
     for gene in ("BARD1", "BRCA1"):
         nv = em.neutral_variants(gene)

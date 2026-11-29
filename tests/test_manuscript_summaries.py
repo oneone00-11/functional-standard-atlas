@@ -180,6 +180,8 @@ def test_the_variance_scale_takes_every_gene_with_error_information():
     """Each region's variance-scale summary, computed again from the two layer tables over
     every main SNV row (estimable or not)."""
     t = _table()
+    if not (paths.path("reliability").exists() and paths.path("external_reliability").exists()):
+        pytest.skip("the layer tables are not in this checkout")
     lay = pd.concat([pd.read_csv(paths.path(k), sep="\t", low_memory=False,
                                  float_precision="round_trip")
                      for k in ("reliability", "external_reliability")], ignore_index=True)
@@ -206,8 +208,8 @@ def test_the_groups_of_mavedb_add_up_and_the_human_rows_are_s12s():
 
 
 def test_computed_again_the_same_bytes(tmp_path):
-    if not TSV.exists() or not JSON.exists():
-        pytest.skip("manuscript_summaries_v1 not built in this checkout")
+    if not TSV.exists() or not JSON.exists() or not paths.built():
+        pytest.skip("the pipeline's outputs are not in this checkout")
     assert ms.main(["--out", str(tmp_path)]) == 0
     assert (tmp_path / TSV.name).read_bytes() == TSV.read_bytes()
     assert (tmp_path / JSON.name).read_bytes() == JSON.read_bytes()

@@ -45,6 +45,7 @@ def _task(ids, y, se, preds):
 # the module
 # --------------------------------------------------------------------------
 def test_the_models_inputs_follow_the_error_models():
+    _built("score_matrix", "assay_aux")
     se = np.array([0.01, 0.02, 0.05])
     neu = rank_cells.model_inputs("BARD1", "neutral", 3, se=se)
     assert np.array_equal(neu["s"], em.error_scale("BARD1")(se)) and neu["em"].name == "neutral"
