@@ -23,11 +23,8 @@ from matplotlib.patches import Patch
 import style as S
 from atlas import paths
 
-GENE_KEY = {"coding_or_utr": "ceiling.coding_or_utr.genes",
-            "splice_1_2": "canonical.sensitivity.genes",
-            "splice_3_10": "atlas.genes_error_information",
-            "splice_11_50": "ceiling.splice_11_50.genes",
-            "splice_deep": "ceiling.splice_deep.genes"}
+# the genes with error information in each region: the rows drawn
+GENE_KEY = {r: f"variance.{r}.genes" for r in S.REGIONS}
 OUT_BG = "#EDEDED"
 
 

@@ -66,25 +66,26 @@ def build(root: Path) -> str:
       "and, for the coding region, the SNVs with a score and a standard error. Source: "
       "`manuscript_summaries_v1.tsv` (snv_count.*), from `score_matrix_atlas_v3.parquet`, "
       "`external_scores_v2.parquet` and `external_reliability_v4.tsv`.")
-    lines = "; ".join(f"{S.REGION_LABEL[r]} {fmt(b.at[r, 'label'].split(';')[0].split()[1])}"
-                      for r in S.REGIONS)
+    for r in S.REGIONS:      # the numbers printed above the violins are the SNVs drawn
+        drawn = int(b.at[r, "label"].split(";")[0].split()[1])
+        if drawn != int(st(f"atlas.snvs_by_region.{r}").replace(",", "")):
+            raise ValueError(f"Fig 1B, {r}: {drawn} drawn against the summary")
+    lines = "; ".join(f"{S.REGION_LABEL[r]} {st(f'atlas.snvs_by_region.{r}')}" for r in S.REGIONS)
     outs = "; ".join(f"{S.REGION_LABEL[r]} {b.at[r, 'label'].split('outside the axis ')[1]}"
                      for r in S.REGIONS)
-    core_cds = int(a[(a["region"] == "coding_or_utr") & a["gene"].isin(S.ATLAS_GENES)]["y"].sum())
-    ext_cds = int(b.at["coding_or_utr", "label"].split(";")[0].split()[1]) - core_cds
-    ext_utr = int(a[(a["region"] == "coding_or_utr") & a["gene"].isin(S.ADDITIONAL_GENES)]["y"].sum()) - ext_cds
     w(f"- **B** Functional scores by region on one scale, (y − t_N) / (t_L − t_N), where t_N and "
       "t_L are the gene's median scores of the neutral class (synonymous SNVs with a SpliceAI "
       f"delta score below {SPLICEAI_NEUTRAL:g}) and of the nonsense class: 0 is the neutral median, 1 the nonsense "
       "median; the dashed line at 0.5 is the loss-of-function level; dotted lines at 0 and 1. "
-      f"The {st('atlas.genes')} genes pooled; SNVs per region (printed above each violin): "
-      f"{lines}. Coding and UTR: the atlas genes' {fmt(core_cds)} SNVs and the additional genes' "
-      f"{fmt(ext_cds)} coding-sequence SNVs (their {fmt(ext_utr)} UTR SNVs of panel A are in no "
-      "variant-level output and are not drawn). Violin: kernel density (Scott's bandwidth), cut "
-      "at the axis (−1 to 2.5); black bar: the interquartile range; white dot: the median. Values "
-      f"outside the axis, per region: {outs}. Sources: `score_matrix_atlas_v3.parquet`, "
-      "`external_scores_v2.parquet`, `external_coding_consequence_v1.parquet`, "
-      "`control_classes_v1.tsv`.")
+      f"The SNVs of the atlas, {st('atlas.snvs_all')} in all, pooled: the {st('atlas.genes_core')} "
+      f"atlas genes' SNVs in every region ({st('atlas.snvs_core')}) and the "
+      f"{st('atlas.genes_external')} additional genes' intronic SNVs ({st('atlas.snvs_external')}); "
+      "the hatched cells of A, the additional genes' coding and UTR SNVs, are not drawn. SNVs "
+      f"per region (printed above each violin): {lines}. Violin: kernel density (Scott's "
+      "bandwidth), cut at the axis (−1 to 2.5); black bar: the interquartile range; white dot: "
+      f"the median. Values outside the axis, per region: {outs}. Sources: "
+      "`score_matrix_atlas_v3.parquet`, `external_scores_v2.parquet`, `control_classes_v1.tsv`; "
+      "the numbers: `manuscript_summaries_v1.tsv` (atlas.snvs_by_region.*).")
     w("")
 
     # ---------------------------------------------------------------- Fig 2
@@ -102,12 +103,13 @@ def build(root: Path) -> str:
     cross = bb[bb["marker"] == "x"]
     w("- **B** ρ / ceiling, the ratio of a predictor's ρ to the neutral-variant model's ceiling of "
       "the same variants, per gene (points) with the median across genes (black bars); estimable "
-      "cells within the model's range only; the dashed line at 1. 3–10 bp: SpliceAI, Pangolin, "
+      "cells within the model's range only; the dashed line at 1. In the order of the regions: "
+      f"coding and UTR, BayesDel, CADD, AlphaMissense ({cnt[('coding_or_utr', 'cadd')]} atlas "
+      "genes); 3–10 bp, SpliceAI, Pangolin, "
       f"AlphaGenome ({cnt[('splice_3_10', 'spliceai_ds')]} genes each) and the merged score of "
-      f"AlphaGenome Atlas ({cnt[('splice_3_10', 'avi')]} points, of which "
+      f"AlphaGenome Atlas, its variant impact score ({cnt[('splice_3_10', 'avi')]} points, of which "
       f"{len(cross)} is {', '.join(cross['gene'])} drawn as a cross: that score was selected on a "
-      "validation set that includes BRCA1 and RAD51C, so it enters no median); coding and UTR: "
-      f"BayesDel, CADD, AlphaMissense ({cnt[('coding_or_utr', 'cadd')]} atlas genes); 11–50 bp: "
+      "validation set that includes BRCA1 and RAD51C, so it enters no median); 11–50 bp, "
       f"the three splice predictors ({cnt[('splice_11_50', 'spliceai_ds')]} genes). Gene counts "
       "printed above each group. Points of one predictor are spread horizontally by gene order "
       "only. Source: `matched_ceilings_v4.tsv` (population snv; realisation_neutral; "
@@ -220,23 +222,32 @@ def build(root: Path) -> str:
     w("## Fig 6. Reliability information across MaveDB")
     w("")
     parts = []
-    for stage, x in seg.groupby("region", sort=False):
+    stage_keys = [("mavedb.published", "mavedb.published.{}"),
+                  ("mavedb.permit", "mavedb.ceilings.candidates.{}"),
+                  ("mavedb.ceilings.ok", "mavedb.ceilings.ok.{}")]
+    for (stage, x), (total, each) in zip(seg.groupby("region", sort=False), stage_keys):
         c = x.set_index("group")["y"]
-        parts.append(f"{stage}: {fmt(c.sum())} (human {fmt(c['human'])}, other natural "
-                     f"{fmt(c['other_natural'])}, stability platform {fmt(c['designed_stability'])})")
+        if (int(st(total).replace(",", "")) != int(c.sum()) or any(
+                int(st(each.format(g)).replace(",", "")) != int(c[g]) for g in c.index)):
+            raise ValueError(f"Fig 6A, {stage}: the segments differ from the summary")
+        parts.append(f"{stage}: {st(total)} (human score sets {st(each.format('human'))}, other "
+                     f"natural targets {st(each.format('other_natural'))}, stability platform "
+                     f"{st(each.format('designed_stability'))})")
     consts = {(c["file"], c["meaning"].split(":")[0]): c["value"] for c in json.loads(
         paths.path("manuscript_summaries_summary").read_text())["constants"]["code"]}
     least = consts[("src/atlas/mavedb_ceilings.py", "the least scored variants for a MaveDB ceiling")]
     low = consts[("src/atlas/mavedb_ceilings.py", "a variance-scale reliability at or below 0")]
     high = consts[("src/atlas/mavedb_ceilings.py", "a variance-scale reliability at or above 0.99")]
     w("- **A** The accounting of MaveDB score sets, by group: " + "; ".join(parts) + ". Groups: "
-      "the protease-resistance stability platform; otherwise human targets; otherwise other "
-      "natural targets (the human score sets of the platform count with the platform). "
+      "the protease-resistance stability platform, whatever the target; otherwise human score "
+      "sets (a human target); otherwise score sets of other natural targets. "
       "Candidates are the score sets with a per-variant error column or replicates that "
       f"reproduce the score; a usable ceiling has at least {least} scored variants and a "
-      f"variance-scale reliability above {low} and below {high}. Colours: human blue, other natural "
-      "orange, stability platform grey (groups, not predictors). Sources: `mavedb_survey_v2.tsv`, "
-      "`mavedb_ceilings_v2.tsv`.")
+      f"variance-scale reliability above {low} and below {high}. Colours: human score sets blue, "
+      "other natural targets orange, stability platform grey (groups, not predictors). Sources: "
+      "`mavedb_survey_v2.tsv`, `mavedb_ceilings_v2.tsv`; the numbers: "
+      "`manuscript_summaries_v1.tsv` (mavedb.published.*, mavedb.ceilings.candidates.*, "
+      "mavedb.ceilings.ok.*).")
     w(f"- **B** The {st('mavedb.ceilings.ok')} score sets with a usable ceiling: the "
       "variance-scale ceiling against the rank-scale one (the point estimate under the "
       "deposited-error model, a pooled standard error; no bootstrap); the diagonal. Rings: the "

@@ -16,6 +16,9 @@ Colours. Predictors carry one colour throughout (Okabe-Ito): SpliceAI, Pangolin 
 AlphaGenome one each; the four scores of AlphaGenome Atlas shades of one hue; BayesDel,
 CADD and AlphaMissense one each. Points: filled where the ceiling is estimable, hollow
 where it is not; grey where a set lies outside the range of the neutral-variant model.
+
+Names. Predictors, regions and groups carry the manuscript's words, from
+atlas.manuscript_names (the predictors' short labels, PREDICTOR_SHORT).
 """
 from __future__ import annotations
 
@@ -34,6 +37,7 @@ from PIL import Image  # noqa: E402
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "src"))
 from atlas import paths  # noqa: E402
+from atlas.manuscript_names import PREDICTOR_SHORT, REGION  # noqa: E402
 
 RESULTS = paths.RESULTS
 FILES = {"tif": "Fig{n}.tif", "pdf": "Fig{n}.pdf", "png": "Fig{n}.png", "data": "fig{n}_data.tsv",
@@ -53,9 +57,7 @@ FONT = 8                      # pt, at the final size
 FONT_LABEL = 10               # panel letters
 
 REGIONS = ["coding_or_utr", "splice_1_2", "splice_3_10", "splice_11_50", "splice_deep"]
-REGION_LABEL = {"coding_or_utr": "Coding and UTR", "splice_1_2": "±1–2 bp",
-                "splice_3_10": "3–10 bp", "splice_11_50": "11–50 bp",
-                "splice_deep": ">50 bp"}
+REGION_LABEL = REGION
 ATLAS_GENES = ["BAP1", "BARD1", "BRCA1", "BRCA2", "PALB2", "RAD51C", "VHL"]
 ADDITIONAL_GENES = ["CTCF", "RAD51D", "SBDS", "SFPQ", "XRCC2"]
 GENES = ATLAS_GENES + ADDITIONAL_GENES
@@ -85,11 +87,7 @@ COLOUR = {
     "cadd": OKABE_ITO["sky_blue"],
     "alphamissense": OKABE_ITO["black"],
 }
-NAME = {"spliceai_ds": "SpliceAI", "pangolin_score": "Pangolin", "alphagenome": "AlphaGenome",
-        "avi": "AlphaGenome Atlas", "avi_splice_sites": "Atlas splice sites",
-        "avi_splice_site_usage": "Atlas splice-site usage",
-        "avi_splice_junctions": "Atlas splice junctions", "bayesdel_addaf": "BayesDel",
-        "cadd": "CADD", "alphamissense": "AlphaMissense"}
+NAME = PREDICTOR_SHORT
 SPLICE3 = ["spliceai_ds", "pangolin_score", "alphagenome"]
 OUT_OF_RANGE = "#BBBBBB"      # sets outside the neutral-variant model's range
 GREY = "#777777"

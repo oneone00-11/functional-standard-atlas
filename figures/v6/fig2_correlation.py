@@ -5,9 +5,9 @@ A  Pooled rho of SpliceAI, Pangolin and AlphaGenome with its 95% interval, by re
    (results/eval_ext_v3.tsv, SNVs: DerSimonian-Laird over the atlas genes; the number
    of genes from manuscript_summaries_v1).
 B  rho / ceiling (results/matched_ceilings_v4.tsv, neutral-variant model; estimable cells
-   within the model's range): 3-10 bp, the three splice predictors and the merged score of
-   AlphaGenome Atlas; coding and UTR, BayesDel, CADD and AlphaMissense; 11-50 bp, the three
-   splice predictors. One point per gene, a bar at the median; the dashed line at 1. The
+   within the model's range), in the order of the regions: coding and UTR, BayesDel, CADD
+   and AlphaMissense; 3-10 bp, the three splice predictors and the merged score of
+   AlphaGenome Atlas; 11-50 bp, the three splice predictors. One point per gene, a bar at the median; the dashed line at 1. The
    Atlas score in BRCA1 (selection_overlap) is drawn as a cross and enters no median.
 C  AUROC against the score sets' functional calls (left) and rho on the same rows (right),
    at 3-10 and 11-50 bp, the three splice predictors (results/deposit_call_auroc_v1.tsv):
@@ -26,8 +26,8 @@ import style as S
 from atlas import paths
 
 ATLAS = "avi"
-B_GROUPS = [("splice_3_10", S.SPLICE3 + [ATLAS], "share.splice_3_10.spliceai_ds.genes"),
-            ("coding_or_utr", ["bayesdel_addaf", "cadd", "alphamissense"], "share.coding_or_utr.genes"),
+B_GROUPS = [("coding_or_utr", ["bayesdel_addaf", "cadd", "alphamissense"], "share.coding_or_utr.genes"),
+            ("splice_3_10", S.SPLICE3 + [ATLAS], "share.splice_3_10.spliceai_ds.genes"),
             ("splice_11_50", S.SPLICE3, "share.splice_11_50.genes")]
 
 
@@ -124,7 +124,7 @@ def build():
         centres.append(((start + x0 - 1) / 2, r, gkey))
         x0 += 0.8
     for c, r, gkey in centres:
-        txt = f"{'Coding and UTR' if r == 'coding_or_utr' else S.REGION_LABEL[r]} ({S.summary_text(gkey)} genes)"
+        txt = f"{S.REGION_LABEL[r]} ({S.summary_text(gkey)} genes)"
         ax.text(c, 1.02, txt, ha="center", va="bottom", transform=ax.get_xaxis_transform())
         d.add(panel="B", element="label", region=r, x=c, label=txt,
               source=paths.name("manuscript_summaries"))

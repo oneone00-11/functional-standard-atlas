@@ -1,13 +1,14 @@
 """Fig 6: reliability information across MaveDB (Results, eighth section).
 
-Groups, as in results/mavedb_ceilings_v2.tsv: the protease-resistance stability platform;
-otherwise human targets; otherwise other natural targets (the survey's platform and human
-columns, results/mavedb_survey_v2.tsv).
+Groups, as in results/mavedb_ceilings_v2.tsv: the protease-resistance stability platform,
+whatever the target; otherwise human score sets (a human target); otherwise score sets of
+other natural targets (the survey's platform and human columns,
+results/mavedb_survey_v2.tsv). The legend's words: atlas.manuscript_names.
 
 A  The accounting: every published score set; those with a per-variant error column or
    replicates that reproduce the score, which are the ceiling candidates; those with a
-   usable ceiling (status ok). Each bar split by group; the totals carry
-   manuscript_summaries_v1's text.
+   usable ceiling (status ok). Each bar split by group, each segment checked against
+   manuscript_summaries_v1's row; the totals carry its text.
 B  The 820 score sets with a usable ceiling: the variance-scale ceiling (ceiling_v2)
    against the rank-scale one (ceiling_rank_own, the point estimate;
    results/mavedb_rank_ceilings_v1.tsv); the diagonal. Rings: score sets whose title names
@@ -29,10 +30,12 @@ from matplotlib.patches import Patch
 
 import style as S
 from atlas import paths
+from atlas.manuscript_names import MAVEDB_GROUP_LABEL
 
-GROUPS = [("human", "Human targets", S.OKABE_ITO["blue"]),
-          ("other_natural", "Other natural targets", S.OKABE_ITO["orange"]),
-          ("designed_stability", "Stability platform", "#9A9A9A")]
+GROUPS = [("human", MAVEDB_GROUP_LABEL["human"], S.OKABE_ITO["blue"]),
+          ("other_natural", MAVEDB_GROUP_LABEL["other_natural"], S.OKABE_ITO["orange"]),
+          ("designed_stability", MAVEDB_GROUP_LABEL["designed_stability"], "#9A9A9A")]
+SEGMENT_KEY = ["mavedb.published.{}", "mavedb.ceilings.candidates.{}", "mavedb.ceilings.ok.{}"]
 SGE = re.compile(r"SGE|saturation genome editing", re.I)
 THRESHOLD = 0.90
 
@@ -63,6 +66,9 @@ def build():
         counts = frame["grp"].value_counts()
         for g, gl, colour in GROUPS:
             n = int(counts.get(g, 0))
+            want = S.summary_text(SEGMENT_KEY[i].format(g))
+            if int(want.replace(",", "")) != n:
+                raise ValueError(f"A, {label}, {g}: {n} drawn, the summary says {want}")
             ax.barh(i, n, left=left, color=colour, edgecolor="white", lw=0.6, height=0.62)
             d.add(panel="A", element="segment", group=g, region=label.replace("\n", " "),
                   x=left, y=n, source=src)

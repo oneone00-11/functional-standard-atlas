@@ -7,9 +7,10 @@ A  SNVs of each gene in each region (results/manuscript_summaries_v1.tsv, snv_co
 B  Functional scores by region on one scale, (y - t_N) / (t_L - t_N) with t_N and t_L the
    gene's neutral and nonsense medians (results/control_classes_v1.tsv): 0 the neutral
    median, 1 the nonsense median, the dashed line at 0.5 the loss-of-function level. The
-   twelve genes pooled; the atlas genes' SNVs from the score matrix, the additional genes'
-   intronic SNVs from their score table and their coding-sequence SNVs from
-   external_coding_consequence_v1 (their UTR SNVs are in no variant-level output).
+   SNVs of the atlas, pooled: the atlas genes' SNVs in every region (the score matrix) and
+   the additional genes' intronic SNVs (their score table); the additional genes' coding
+   and UTR SNVs, A's hatched cells, are not drawn. The number above each violin is
+   manuscript_summaries_v1's text (atlas.snvs_by_region.*), checked against the SNVs drawn.
 
     PYTHONPATH=src python figures/v6/fig1_atlas.py [--out DIR]
 """
@@ -48,16 +49,11 @@ def scaled_scores() -> pd.DataFrame:
     e = pd.read_parquet(paths.path("external_scores"),
                         columns=["variant_urn", "gene", "stratum", "functional_pathogenicity"])
     e = e.rename(columns={"variant_urn": "id", "stratum": "region"})
-    x = pd.read_parquet(paths.path("external_coding_consequence"),
-                        columns=["variant_urn", "gene", "functional_pathogenicity"])
-    x = x.rename(columns={"variant_urn": "id"}).assign(region="coding_or_utr")
-    a = pd.concat([m, e, x], ignore_index=True)
+    a = pd.concat([m, e], ignore_index=True)
     a = a[a["functional_pathogenicity"].notna()].copy()
     a["z"] = (a["functional_pathogenicity"] - a["gene"].map(cc["t_N"])) / a["gene"].map(cc["gap"])
     a["source"] = np.where(a["gene"].isin(S.ATLAS_GENES), paths.name("score_matrix"),
-                           np.where(a["region"] == "coding_or_utr",
-                                    paths.name("external_coding_consequence"),
-                                    paths.name("external_scores")))
+                           paths.name("external_scores"))
     return a
 
 
@@ -132,8 +128,13 @@ def build():
         q1, med, q3 = np.quantile(v, [0.25, 0.5, 0.75])
         ax.plot([k, k], [q1, q3], color="black", lw=2.2, solid_capstyle="butt")
         ax.plot(k, med, "o", ms=3.2, mfc="white", mec="black", mew=0.6)
-        ax.text(k, 1.015, f"{len(v):,}", ha="center", va="bottom",
+        nt = S.summary_text(f"atlas.snvs_by_region.{r}")
+        if int(nt.replace(",", "")) != len(v):
+            raise ValueError(f"B, {r}: {len(v)} SNVs drawn, the summary says {nt}")
+        ax.text(k, 1.015, nt, ha="center", va="bottom",
                 transform=ax.get_xaxis_transform(), clip_on=False)
+        d.add(panel="B", element="label", region=r, x=k, label=nt,
+              source=paths.name("manuscript_summaries"))
         outside = int(((v < YLIM[0]) | (v > YLIM[1])).sum())
         d.add(panel="B", element="summary", region=r, x=k, y=med, y_lo=q1, y_hi=q3,
               label=f"n {len(v)}; outside the axis {outside}",
