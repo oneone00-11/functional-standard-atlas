@@ -158,9 +158,12 @@ class Sheet:
     rename: dict = field(default_factory=dict)     # overrides of COLUMN for this sheet
     keep: tuple = ()                               # the outputs' names and values kept
     origin: dict = field(init=False, default_factory=dict)   # reader's name -> the outputs'
+    reworded: bool = field(init=False, default=False)        # free text in TEXT's words
 
     def __post_init__(self) -> None:
+        before = sum(TEXT_USED.values())
         self.frame, self.origin = for_readers(self.frame, self.rename, self.keep)
+        self.reworded = sum(TEXT_USED.values()) > before
 
 
 @dataclass
@@ -792,6 +795,11 @@ def tsv_names(t: Table) -> list[str]:
             for s in t.sheets]
 
 
+FREE_TEXT = (". Free text is worded the same way: where a note or a description used a term of "
+             "the pipeline, it carries the manuscript's words, by the same table of words "
+             "(atlas.manuscript_names); quotations are as found")
+
+
 def description(t: Table) -> list[list]:
     rows = [[f"S{t.number} Table", t.title],
             ["Data sheets", "; ".join(s.name for s in t.sheets)],
@@ -800,7 +808,8 @@ def description(t: Table) -> list[list]:
             ["As text", "; ".join(tsv_names(t)) + " (full precision; the workbook's numbers "
                         "carry 16 significant digits)"],
             ["Names", "Columns and values carry the manuscript's words; where a column is "
-                      "renamed, its name in the source file is given below (Name in the outputs)"]]
+                      "renamed, its name in the source file is given below (Name in the outputs)"
+                      + (FREE_TEXT if any(s.reworded for s in t.sheets) else "")]]
     rows += [[k, v] for k, v in t.extra]
     rows += [[], list(HEADER)]
     for s in t.sheets:

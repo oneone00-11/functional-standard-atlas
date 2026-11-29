@@ -182,3 +182,12 @@ def test_s3_gives_the_expected_correlation_of_two_measurements():
     origin = {c: o for _, c, o in cols}
     assert origin["rank_reliability_deposited"] == "rank_reliability_own"
     assert not origin["rank_reliability_neutral"]
+
+
+def test_the_names_row_says_free_text_was_worded_where_it_was():
+    """S1, S5, S6 and S12, whose free text carried terms of the pipeline, say so in the
+    Description's Names row; the other tables do not."""
+    for n in range(1, 14):
+        top, _ = _description(n)
+        assert top["Names"].startswith("Columns and values carry the manuscript's words"), n
+        assert (st.FREE_TEXT in top["Names"]) == (n in (1, 5, 6, 12)), n
