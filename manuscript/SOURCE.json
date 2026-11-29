@@ -1,0 +1,22 @@
+{
+ "rule_version": 1,
+ "read": {
+  "manuscript": {
+   "file": "Manuscript.docx",
+   "sha256": "46c1025a2d0b757061e23bfe90c3b117cd55dc4df7c21103def48c442f5cc91f"
+  },
+  "s1_text_source": {
+   "file": "S1_Text_atlas_20261129.md",
+   "sha256": "efe482d10d19693435f0bcb97b98adb4a287c3b564ee0ee8dc0593cbe9f1bfe6"
+  },
+  "s1_text_pdf": {
+   "file": "S1_Text.pdf",
+   "sha256": "ae1d3a9a69e63be0e8e79b10423b872825db279dfbcdd0d2cd5b742a7c3a6a35"
+  }
+ },
+ "written": {
+  "manuscript.txt": "5d74a26f94a25b092a3c0927dacfca3c49b9dc9d067fab745771a25cb78fd899",
+  "s1_text.md": "71848dbf2087ef2595066a420d9681290c32e36b08431f99358f4a82d3bd3ce7"
+ },
+ "rules": "see the docstring of atlas.manuscript_text (rule version 1) and manuscript/README.md"
+}
