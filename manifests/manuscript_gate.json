@@ -1,0 +1,89 @@
+{
+ "note": "atlas.number_gate: what was read (sha256) and the counts of each class; rewritten with --write once a run is clean",
+ "read": {
+  "config/manuscript_contexts.yaml": "9a09c78c40e65918399a6039952c3b8dec7444720d202adb43be9ac740ce1a01",
+  "manuscript/manuscript.txt": "5d74a26f94a25b092a3c0927dacfca3c49b9dc9d067fab745771a25cb78fd899",
+  "manuscript/s1_text.md": "71848dbf2087ef2595066a420d9681290c32e36b08431f99358f4a82d3bd3ce7",
+  "results/manuscript_summaries_v1.json": "9df35827646e42fe3d17d8dcc3687eb5bd8f4d390ed07bccc86ae1190f814484",
+  "results/manuscript_summaries_v1.tsv": "15cd919fbf9c64fceac37c7678fadda27ce66c0c36c0366f9bf23ac095d6991b",
+  "results/rank_ceiling_selftest_v3.tsv": "ab5f286cd90191997082ab98ab967058d4931917326cca0b2651f014931a8bd9",
+  "results/table1_v6.tsv": "63216131860217a2644b3b076011d380530e8f9768096974e1cadfbc12a43459",
+  "results/table1_v6_keys.tsv": "3246f447174a2f2ae9a83b1538d01b0788fc340d81f2b5da5c2933f1e780d8a6",
+  "results/table2_v6.tsv": "7574792ae39b07740787aa5a76eb051fcd58ee8694aaccb0571543dd6b976deb",
+  "results/table2_v6_keys.tsv": "5ba2b492f7c52fb4b4321719e5f9a9bb4ec48121a854a12f37d94a49144c70a9"
+ },
+ "tokens": {
+  "manuscript": 799,
+  "s1_text": 381
+ },
+ "claimed_by": {
+  "manuscript": {
+   "row": 257,
+   "extra": 2,
+   "constant": 109,
+   "cell": 195,
+   "structure": 262
+  },
+  "s1_text": {
+   "row": 24,
+   "extra": 4,
+   "constant": 17,
+   "cell": 298,
+   "structure": 112
+  }
+ },
+ "structure": {
+  "citation": {
+   "manuscript": 98,
+   "s1_text": 0
+  },
+  "companion range": {
+   "manuscript": 2,
+   "s1_text": 0
+  },
+  "cross-reference": {
+   "manuscript": 17,
+   "s1_text": 0
+  },
+  "equation": {
+   "manuscript": 0,
+   "s1_text": 8
+  },
+  "formula": {
+   "manuscript": 3,
+   "s1_text": 23
+  },
+  "heading": {
+   "s1_text": 5
+  },
+  "list": {
+   "manuscript": 14
+  },
+  "name": {
+   "manuscript": 3
+  },
+  "references": {
+   "manuscript": 1
+  },
+  "region": {
+   "manuscript": 114,
+   "s1_text": 78
+  },
+  "table marker": {
+   "manuscript": 8
+  },
+  "zero of a difference": {
+   "manuscript": 2
+  }
+ },
+ "failures": {
+  "UNCLAIMED": 0,
+  "NOT_PRINTING": 0,
+  "MISSING_CONTEXT": 0,
+  "HITS": 0,
+  "STRUCTURE": 0,
+  "BOUND": 0,
+  "TABLE": 0,
+  "CONSTANT": 0
+ }
+}

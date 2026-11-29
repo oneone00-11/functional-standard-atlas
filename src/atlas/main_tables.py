@@ -11,8 +11,9 @@ AUROC against the functional calls, each median with its number of genes.
 
 The counts and statistics of both tables are texts of rows of
 results/manuscript_summaries_v1.tsv, as the manuscript prints them (two decimals, rounded
-once from the full value; counts with thousands separators); nothing is estimated again. results/table2_v6_keys.tsv names the
-rows behind every cell of Table 2. Names are atlas.manuscript_names'. A dash marks a cell
+once from the full value; counts with thousands separators); nothing is estimated again.
+results/table2_v6_keys.tsv names the rows behind every cell of Table 2, and
+results/table1_v6_keys.tsv those behind Table 1's counts (A6: the number gate reads both). Names are atlas.manuscript_names'. A dash marks a cell
 the manuscript does not report: rho / ceiling where the sets lie outside the model's
 range or none is estimable, and the splice predictors' AUROC in the coding and UTR region
 and beyond 50 bp. The only typed entries are labels: the working reference numbers of the
@@ -133,6 +134,31 @@ def table1(results: Path = paths.RESULTS) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=TABLE1)
 
 
+KEY_COLUMNS_1 = ["Gene", "Column", "Cell", "Keys"]
+
+
+def table1_keys(t1: pd.DataFrame, results: Path = paths.RESULTS) -> pd.DataFrame:
+    """The rows of manuscript_summaries_v1 behind Table 1's cells: the SNVs of each region
+    (snv_count.<gene>.<region>) and the predictors (atlas.predictors_core or _external);
+    the other cells are words or identifiers, with no row. Each cell is checked to be the
+    text of its row."""
+    S = Summaries(results)
+    out = []
+    for _, r in t1.iterrows():
+        g = r["Gene"]
+        for c in TABLE1:
+            if c in TABLE1[6:11]:
+                keys = [f"snv_count.{g}.{REGIONS[TABLE1[6:11].index(c)]}"]
+            elif c == "Predictors":
+                keys = ["atlas.predictors_core" if g in ATLAS_GENES else "atlas.predictors_external"]
+            else:
+                keys = []
+            if keys and r[c] != S.text(keys[0]):
+                raise ValueError(f"Table 1, {g}, {c}: {r[c]!r} is not the text of {keys[0]}")
+            out.append({"Gene": g, "Column": c, "Cell": r[c], "Keys": "; ".join(keys)})
+    return pd.DataFrame(out, columns=KEY_COLUMNS_1)
+
+
 # --------------------------------------------------------------------------------------
 # Table 2
 # --------------------------------------------------------------------------------------
@@ -235,6 +261,7 @@ def main(argv: list[str] | None = None) -> int:
     t2, keys = table2(a.results)
     a.out.mkdir(parents=True, exist_ok=True)
     t1.to_csv(a.out / paths.name("table1"), sep="\t", index=False)
+    table1_keys(t1, a.results).to_csv(a.out / paths.name("table1_keys"), sep="\t", index=False)
     t2.to_csv(a.out / paths.name("table2"), sep="\t", index=False)
     keys.to_csv(a.out / paths.name("table2_keys"), sep="\t", index=False)
     (a.out / paths.name("tables_preview")).write_text(preview(t1, t2), encoding="utf-8")

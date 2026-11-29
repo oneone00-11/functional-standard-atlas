@@ -1,10 +1,10 @@
 {
  "note": "SHA-256 of every delivered figure and table. Regenerate with `python -m atlas.artefact_manifest --write` after a rebuild; tests/test_artefact_manifest.py fails if a delivered artefact drifts from this record.",
- "n_files": 382,
+ "n_files": 383,
  "by_role": {
   "main_figure": 44,
   "supp_figure": 134,
-  "main_table": 8,
+  "main_table": 9,
   "supp_table": 189,
   "figure_data": 7
  },
@@ -1121,8 +1121,8 @@
   },
   "results/manuscript_summaries_v1.json": {
    "role": "supp_table",
-   "sha256": "c1c1519c91c060005a03b5c279211d50035ca988c678f46c647df733691974ce",
-   "bytes": 31431
+   "sha256": "9df35827646e42fe3d17d8dcc3687eb5bd8f4d390ed07bccc86ae1190f814484",
+   "bytes": 31624
   },
   "results/manuscript_summaries_v1.tsv": {
    "role": "supp_table",
@@ -1858,6 +1858,11 @@
    "role": "main_table",
    "sha256": "63216131860217a2644b3b076011d380530e8f9768096974e1cadfbc12a43459",
    "bytes": 2773
+  },
+  "results/table1_v6_keys.tsv": {
+   "role": "main_table",
+   "sha256": "3246f447174a2f2ae9a83b1538d01b0788fc340d81f2b5da5c2933f1e780d8a6",
+   "bytes": 7505
   },
   "results/table2_model_inventory.tsv": {
    "role": "main_table",

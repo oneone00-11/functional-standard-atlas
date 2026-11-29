@@ -79,6 +79,7 @@ NAMES: dict[str, str] = {
     "proteingym_rank_summary": "proteingym_rank_v1.json",
     # the two main tables, the rows behind Table 2's cells, and a Markdown preview (atlas.main_tables)
     "table1": "table1_v6.tsv",
+    "table1_keys": "table1_v6_keys.tsv",
     "table2": "table2_v6.tsv",
     "table2_keys": "table2_v6_keys.tsv",
     "tables_preview": "tables_v6_preview.md",

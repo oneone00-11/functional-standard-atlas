@@ -1,0 +1,2635 @@
+version: 1
+rows:
+- key: atlas.genes
+  doc: manuscript
+  context: saturation genome editing measurements of 12 genes
+  hits: 1
+- key: atlas.genes
+  doc: manuscript
+  context: We (1) assembled SGE measurements of 12 genes
+  hits: 1
+- key: atlas.genes
+  doc: manuscript
+  context: brings together SGE measurements of 12 genes
+  hits: 1
+- key: atlas.genes_core
+  doc: manuscript
+  context: For 7 genes, the atlas genes
+  hits: 1
+- key: atlas.genes_core
+  doc: manuscript
+  context: SGE score sets for 7 atlas genes
+  hits: 1
+- key: atlas.genes_core
+  doc: manuscript
+  context: The 7 atlas genes were scored by 23 predictors
+  hits: 1
+- key: atlas.genes_external
+  doc: manuscript
+  context: For 5 additional genes, 5,095 intronic SNVs
+  hits: 1
+- key: atlas.genes_external
+  doc: manuscript
+  context: 7 atlas genes and 5 additional genes
+  hits: 1
+- key: atlas.genes_external
+  doc: manuscript
+  context: the intronic SNVs of the 5 additional genes by 13 of them
+  hits: 1
+- key: atlas.predictors_core
+  doc: manuscript
+  context: scored by up to 23 predictors and divided
+  hits: 1
+- key: atlas.predictors_core
+  doc: manuscript
+  context: scored by up to 23 predictors, and estimated
+  hits: 1
+- key: atlas.predictors_core
+  doc: manuscript
+  context: carry scores from 23 predictors in every region
+  hits: 1
+- key: atlas.predictors_core
+  doc: manuscript
+  context: were scored by 23 predictors
+  hits: 2
+- key: atlas.predictors_external
+  doc: manuscript
+  context: carry scores from 13 predictors for intronic SNVs
+  hits: 1
+- key: atlas.predictors_external
+  doc: manuscript
+  context: by 13 of them
+  hits: 1
+- key: atlas.predictors_external
+  doc: manuscript
+  context: The 13 scored in the additional genes
+  hits: 1
+- key: atlas.genes_error_information
+  doc: manuscript
+  context: for the 9 genes with error information the rank correlation
+  hits: 1
+- key: atlas.genes_error_information
+  doc: manuscript
+  context: experiments on 9 human genes
+  hits: 1
+- key: atlas.genes_error_information
+  doc: manuscript
+  context: Error information is available for 9 genes
+  hits: 1
+- key: atlas.genes_error_information
+  doc: manuscript
+  context: In the 9 genes with error information, ceilings
+  hits: 1
+- key: atlas.genes_error_information
+  doc: manuscript
+  context: The 9 genes with error information all come from SGE
+  hits: 1
+- key: atlas.genes_error_information
+  doc: manuscript
+  context: Ceilings were therefore estimated for 9 genes
+  hits: 1
+- key: atlas.genes_error_information
+  doc: manuscript
+  context: estimated for the 9 genes with error information
+  hits: 2
+- key: atlas.genes_error_se
+  doc: manuscript
+  context: as standard errors in 8 genes
+  hits: 1
+- key: atlas.genes_error_se
+  doc: manuscript
+  context: per-variant standard errors for 8 further genes
+  hits: 1
+- key: atlas.genes_without_ceiling
+  doc: manuscript
+  context: only correlations are reported for the other 3
+  hits: 1
+- key: atlas.genes_functional_calls
+  doc: manuscript
+  context: are available for 9 genes, all except
+  hits: 1
+- key: atlas.genes_functional_calls
+  doc: manuscript
+  context: the functional calls that 9 score sets assign
+  hits: 1
+- key: atlas.variants_core
+  doc: manuscript
+  context: 64,178 in total
+  hits: 1
+- key: atlas.variants_core
+  doc: manuscript
+  context: All 64,178 variants were mapped
+  hits: 1
+- key: atlas.variants_core
+  doc: manuscript
+  context: 46,392 of the 64,178 variants
+  hits: 1
+- key: atlas.snvs_core
+  doc: manuscript
+  context: of which 46,392 are single-nucleotide variants
+  hits: 1
+- key: atlas.snvs_core
+  doc: manuscript
+  context: 46,392 of the 64,178 variants
+  hits: 1
+- key: atlas.snvs_external
+  doc: manuscript
+  context: For 5 additional genes, 5,095 intronic SNVs
+  hits: 1
+- key: atlas.snvs_external
+  doc: manuscript
+  context: the 5,095 intronic SNVs of the additional genes
+  hits: 1
+- key: atlas.intronic_within_50bp.core
+  doc: manuscript
+  context: most intronic SNVs lie within 50 bp of a splice site
+  hits: 1
+- key: atlas.intronic_within_50bp.external
+  doc: manuscript
+  context: most intronic SNVs lie within 50 bp of a splice site
+  hits: 1
+- key: rho.pooled.splice3.splice_3_10.min
+  doc: manuscript
+  context: was 0.44–0.46 at 3–10 bp (7 genes)
+  hits: 1
+- key: rho.pooled.splice3.splice_3_10.max
+  doc: manuscript
+  context: was 0.44–0.46 at 3–10 bp (7 genes)
+  hits: 1
+- key: rho.pooled.splice3.splice_3_10.k_genes
+  doc: manuscript
+  context: was 0.44–0.46 at 3–10 bp (7 genes)
+  hits: 1
+- key: rho.pooled.splice3.splice_11_50.min
+  doc: manuscript
+  context: It was 0.15–0.17 at 11–50 bp
+  hits: 1
+- key: rho.pooled.splice3.splice_11_50.max
+  doc: manuscript
+  context: It was 0.15–0.17 at 11–50 bp
+  hits: 1
+- key: rho.pooled.splice3.splice_11_50.k_genes
+  doc: manuscript
+  context: 0.13–0.20 at canonical splice sites (6 genes each)
+  hits: 1
+- key: rho.pooled.splice3.splice_1_2.min
+  doc: manuscript
+  context: 0.13–0.20 at canonical splice sites (6 genes each)
+  hits: 1
+- key: rho.pooled.splice3.splice_1_2.max
+  doc: manuscript
+  context: 0.13–0.20 at canonical splice sites (6 genes each)
+  hits: 1
+- key: rho.pooled.splice3.splice_1_2.k_genes
+  doc: manuscript
+  context: 0.13–0.20 at canonical splice sites (6 genes each)
+  hits: 1
+- key: rho.pooled.splice3.splice_deep.max_abs
+  doc: manuscript
+  context: close to 0 beyond 50 bp (2 genes)
+  hits: 1
+- key: rho.pooled.splice3.splice_deep.k_genes
+  doc: manuscript
+  context: close to 0 beyond 50 bp (2 genes)
+  hits: 1
+- key: concept.sqrt_1_minus_q3.q_0_85
+  doc: manuscript
+  context: which is 0.62 for q = 0.85
+  hits: 1
+- key: calls.share_abnormal.coding_or_utr.min
+  doc: manuscript
+  context: only 12–23% of SNVs in the coding and UTR region were abnormal (9 genes)
+  hits: 1
+- key: calls.share_abnormal.coding_or_utr.max
+  doc: manuscript
+  context: only 12–23% of SNVs in the coding and UTR region were abnormal (9 genes)
+  hits: 1
+- key: calls.share_abnormal.coding_or_utr.genes
+  doc: manuscript
+  context: only 12–23% of SNVs in the coding and UTR region were abnormal (9 genes)
+  hits: 1
+- key: calls.share_abnormal.splice_11_50.max
+  doc: manuscript
+  context: at 11–50 bp no more than 10%
+  hits: 1
+- key: calls.BARD1.splice_11_50.n_abnormal
+  doc: manuscript
+  context: 25 of 1,458 SNVs at 11–50 bp in BARD1 were abnormal
+  hits: 1
+- key: calls.BARD1.splice_11_50.n
+  doc: manuscript
+  context: 25 of 1,458 SNVs at 11–50 bp in BARD1 were abnormal
+  hits: 1
+- key: selftest.no_effect.estimate_mean.min
+  doc: manuscript
+  context: it averaged 0.12–0.22
+  hits: 1
+- key: selftest.no_effect.estimate_mean.max
+  doc: manuscript
+  context: it averaged 0.12–0.22
+  hits: 1
+- key: selftest.signal.cases
+  doc: manuscript
+  context: In the 6 simulated settings with signal
+  hits: 1
+- key: selftest.signal.cases
+  doc: manuscript
+  context: so that 6 settings carried signal
+  hits: 1
+- key: selftest.no_signal.cases
+  doc: manuscript
+  context: and 4 did not
+  hits: 1
+- key: selftest.settings
+  doc: manuscript
+  context: with known true values in 10 settings
+  hits: 1
+- key: selftest.patterns
+  doc: manuscript
+  context: '10 settings: 5 patterns of true values'
+  hits: 1
+- key: selftest.patterns.sparse
+  doc: manuscript
+  context: Effects were sparse in 2 patterns
+  hits: 1
+- key: selftest.patterns.continuous
+  doc: manuscript
+  context: continuous in 1 and
+  hits: 1
+- key: selftest.patterns.absent
+  doc: manuscript
+  context: and absent in 2, so that
+  hits: 1
+- key: selftest.signal.mean_bias.max_abs
+  doc: manuscript
+  context: the mean bias was at most 0.03 in absolute value
+  hits: 1
+- key: validation.rows
+  doc: manuscript
+  context: In 15 sets with replicate measurements
+  hits: 1
+- key: validation.replicate.diff_min
+  doc: manuscript
+  context: differed from the observed one by −0.06 to +0.01
+  hits: 1
+- key: validation.replicate.diff_max
+  doc: manuscript
+  context: differed from the observed one by −0.06 to +0.01
+  hits: 1
+- key: validation.r_obs.min
+  doc: manuscript
+  context: across observed correlations from 0.04 to 0.91
+  hits: 1
+- key: validation.r_obs.max
+  doc: manuscript
+  context: across observed correlations from 0.04 to 0.91
+  hits: 1
+- key: validation.per_variant.second
+  doc: manuscript
+  context: too high by 0.10 and 0.15
+  hits: 1
+- key: validation.per_variant.largest
+  doc: manuscript
+  context: too high by 0.10 and 0.15
+  hits: 1
+- key: validation.neutral.rows
+  doc: manuscript
+  context: by 0.04–0.13 in 10 of 11 sets
+  hits: 1
+- key: validation.neutral.negative
+  doc: manuscript
+  context: by 0.04–0.13 in 10 of 11 sets
+  hits: 1
+- key: validation.neutral.negative_abs_min
+  doc: manuscript
+  context: by 0.04–0.13 in 10 of 11 sets
+  hits: 1
+- key: validation.neutral.negative_abs_max
+  doc: manuscript
+  context: by 0.04–0.13 in 10 of 11 sets
+  hits: 1
+- key: validation.score_sets
+  doc: manuscript
+  context: validated against replicate measurements in 9 MaveDB score sets
+  hits: 1
+- key: error_scale.genes
+  doc: manuscript
+  context: 0.65–1.40 times (8 genes)
+  hits: 1
+- key: error_scale.bin1.min
+  doc: manuscript
+  context: these variants scattered 1.26–2.45 times
+  hits: 1
+- key: error_scale.bin1.max
+  doc: manuscript
+  context: these variants scattered 1.26–2.45 times
+  hits: 1
+- key: error_scale.bin5.min
+  doc: manuscript
+  context: 0.65–1.40 times (8 genes)
+  hits: 1
+- key: error_scale.bin5.max
+  doc: manuscript
+  context: 0.65–1.40 times (8 genes)
+  hits: 1
+- key: error_models.neutral_class.min
+  doc: manuscript
+  context: the neutral class held 372–1,807 SNVs
+  hits: 1
+- key: error_models.neutral_class.max
+  doc: manuscript
+  context: the neutral class held 372–1,807 SNVs
+  hits: 1
+- key: ceiling.coding_or_utr.genes
+  doc: manuscript
+  context: In the 9 genes with error information, ceilings in the coding and UTR region
+  hits: 1
+- key: ceiling.coding_or_utr.median
+  doc: manuscript
+  context: had medians of 0.63 and 0.67
+  hits: 1
+- key: ceiling.splice_3_10.median
+  doc: manuscript
+  context: had medians of 0.63 and 0.67
+  hits: 1
+- key: ceiling.splice_3_10.genes
+  doc: manuscript
+  context: and in 8 genes at 3–10 bp, the exception being SBDS
+  hits: 1
+- key: ceiling.coding_and_3_10.min
+  doc: manuscript
+  context: the ceilings ranged from 0.47 to 0.76
+  hits: 1
+- key: ceiling.coding_and_3_10.max
+  doc: manuscript
+  context: the ceilings ranged from 0.47 to 0.76
+  hits: 1
+- key: ceiling.coding_and_3_10.max
+  doc: manuscript
+  context: The highest ceiling in either region was 0.76
+  hits: 1
+- key: ceiling.coding_and_3_10.min_about
+  doc: manuscript
+  context: support rank correlations of about 0.5–0.8
+  hits: 1
+- key: ceiling.coding_and_3_10.max_about
+  doc: manuscript
+  context: support rank correlations of about 0.5–0.8
+  hits: 1
+- key: variance.coding_or_utr.median
+  doc: manuscript
+  context: against 0.95 and 0.93 on the variance scale
+  hits: 1
+- key: variance.splice_3_10.median
+  doc: manuscript
+  context: against 0.95 and 0.93 on the variance scale
+  hits: 1
+- key: variance.coding_and_3_10.min
+  doc: manuscript
+  context: against 0.88 to 0.99 on the variance scale
+  hits: 1
+- key: variance.coding_and_3_10.min
+  doc: manuscript
+  context: the lowest variance-scale value was 0.88
+  hits: 1
+- key: variance.coding_and_3_10.max
+  doc: manuscript
+  context: against 0.88 to 0.99 on the variance scale
+  hits: 1
+- key: ceiling.splice_11_50.genes
+  doc: manuscript
+  context: could be estimated in 3 of 9 genes
+  hits: 1
+- key: ceiling.splice_11_50.genes
+  doc: manuscript
+  context: estimable in 3 of 9 genes
+  hits: 1
+- key: ceiling.splice_11_50.estimable
+  doc: manuscript
+  context: could be estimated in 3 of 9 genes
+  hits: 1
+- key: ceiling.splice_11_50.estimable
+  doc: manuscript
+  context: estimable in 3 of 9 genes
+  hits: 1
+- key: ceiling.splice_11_50.not_estimable
+  doc: manuscript
+  context: 6 of these sets could not be told apart
+  hits: 1
+- key: ceiling.splice_11_50.min
+  doc: manuscript
+  context: The estimable ceilings were 0.45–0.52
+  hits: 1
+- key: ceiling.splice_11_50.max
+  doc: manuscript
+  context: The estimable ceilings were 0.45–0.52
+  hits: 1
+- key: variance.splice_11_50.median
+  doc: manuscript
+  context: had a median of 0.81 across the 9 genes at 11–50 bp
+  hits: 1
+- key: variance.splice_11_50.genes
+  doc: manuscript
+  context: had a median of 0.81 across the 9 genes at 11–50 bp
+  hits: 1
+- key: ceiling.splice_deep.genes
+  doc: manuscript
+  context: and beyond 50 bp in none of 4
+  hits: 1
+- key: ceiling.splice_deep.estimable
+  doc: manuscript
+  context: and beyond 50 bp in none.
+  hits: 1
+- key: ceiling.splice_deep.estimable
+  doc: manuscript
+  context: and beyond 50 bp in none of 4
+  hits: 1
+- key: sensitivity.sets
+  doc: manuscript
+  context: assessed on the 39 gene-by-region SNV sets
+  hits: 1
+- key: sensitivity.cells
+  doc: manuscript
+  context: Across the 20 sets with an estimable ceiling
+  hits: 1
+- key: sensitivity.bins.max_abs
+  doc: manuscript
+  context: moved the ceiling by no more than 0.03
+  hits: 1
+- key: sensitivity.threshold.max_abs
+  doc: manuscript
+  context: moved it by up to 0.09
+  hits: 1
+- key: sensitivity.threshold.genes_beyond_0_05
+  doc: manuscript
+  context: changes beyond 0.05 confined to BAP1 and RAD51D
+  hits: 1
+- key: sensitivity.lof_end.median_fall
+  doc: manuscript
+  context: lowered every ceiling, by a median of 0.03
+  hits: 1
+- key: sensitivity.lof_end.cells_lower
+  doc: manuscript
+  context: lowered every ceiling, by a median of 0.03
+  hits: 1
+- key: sensitivity.own.splice_11_50.estimable
+  doc: manuscript
+  context: 5 genes had an estimable ceiling at 11–50 bp
+  hits: 1
+- key: sensitivity.own.splice_11_50.shared_with_main
+  doc: manuscript
+  context: and 2 of them were among the 3 of the main model
+  hits: 1
+- key: sensitivity.main.splice_11_50.estimable
+  doc: manuscript
+  context: and 2 of them were among the 3 of the main model
+  hits: 1
+- key: share.splice_3_10.spliceai_ds.median
+  doc: manuscript
+  context: SpliceAI reached a median of 0.46 of the ceiling
+  hits: 1
+- key: share.splice_3_10.spliceai_ds.genes
+  doc: manuscript
+  context: Across the 8 genes with an estimable ceiling, SpliceAI
+  hits: 1
+- key: share.splice_3_10.pangolin_score.median
+  doc: manuscript
+  context: Pangolin 0.58 and AlphaGenome 0.57
+  hits: 1
+- key: share.splice_3_10.alphagenome.median
+  doc: manuscript
+  context: Pangolin 0.58 and AlphaGenome 0.57
+  hits: 1
+- key: share.splice_3_10.pangolin_score.genes
+  doc: manuscript
+  context: Across the 8 genes with an estimable ceiling, SpliceAI
+  hits: 1
+- key: share.splice_3_10.alphagenome.genes
+  doc: manuscript
+  context: Across the 8 genes with an estimable ceiling, SpliceAI
+  hits: 1
+- key: share.splice_3_10.splice3_medians.min
+  doc: manuscript
+  context: splice predictors reached about half of the ceiling
+  hits: 1
+- key: share.splice_3_10.splice3_medians.min
+  doc: manuscript
+  context: reached about half of what the experiments can show
+  hits: 1
+- key: share.splice_3_10.splice3_medians.min
+  doc: manuscript
+  context: splice predictors reach about half of what the data support
+  hits: 1
+- key: share.splice_3_10.splice3_medians.max
+  doc: manuscript
+  context: splice predictors reached about half of the ceiling
+  hits: 1
+- key: share.splice_3_10.splice3_medians.max
+  doc: manuscript
+  context: reached about half of what the experiments can show
+  hits: 1
+- key: share.splice_3_10.splice3_medians.max
+  doc: manuscript
+  context: splice predictors reach about half of what the data support
+  hits: 1
+- key: share.splice_3_10.BARD1_BRCA1.min
+  doc: manuscript
+  context: from 0.74–0.81 in BARD1 and BRCA1
+  hits: 1
+- key: share.splice_3_10.BARD1_BRCA1.max
+  doc: manuscript
+  context: from 0.74–0.81 in BARD1 and BRCA1
+  hits: 1
+- key: share.splice_3_10.XRCC2.min
+  doc: manuscript
+  context: to 0.26–0.46 in XRCC2
+  hits: 1
+- key: share.splice_3_10.XRCC2.max
+  doc: manuscript
+  context: to 0.26–0.46 in XRCC2
+  hits: 1
+- key: share.coding_or_utr.genes
+  doc: manuscript
+  context: In the 4 atlas genes with error information
+  hits: 1
+- key: share.coding_or_utr.genes
+  doc: manuscript
+  context: The comparison rests on 4 genes
+  hits: 1
+- key: share.coding_or_utr.bayesdel_addaf.median
+  doc: manuscript
+  context: the highest medians were 0.58 for BayesDel
+  hits: 1
+- key: share.coding_or_utr.cadd.median
+  doc: manuscript
+  context: and 0.57 for CADD
+  hits: 1
+- key: share.coding_or_utr.alphamissense.median
+  doc: manuscript
+  context: with AlphaMissense at 0.54
+  hits: 1
+- key: share.coding_or_utr.highest
+  doc: manuscript
+  context: the highest medians were 0.58 for BayesDel
+  hits: 1
+- key: share.coding_or_utr.second
+  doc: manuscript
+  context: and 0.57 for CADD
+  hits: 1
+- key: share.splice_3_10.coding_genes.min
+  doc: manuscript
+  context: reached 0.67–0.71 of the ceiling at 3–10 bp
+  hits: 1
+- key: share.splice_3_10.coding_genes.max
+  doc: manuscript
+  context: reached 0.67–0.71 of the ceiling at 3–10 bp
+  hits: 1
+- key: share.splice_11_50.genes
+  doc: manuscript
+  context: where the ceiling was estimable in 3 genes
+  hits: 1
+- key: share.splice_11_50.splice3.min
+  doc: manuscript
+  context: reached between 0.05 and 0.61 of the ceiling
+  hits: 1
+- key: share.splice_11_50.splice3.max
+  doc: manuscript
+  context: reached between 0.05 and 0.61 of the ceiling
+  hits: 1
+- key: share.splice_11_50.pangolin_score.min
+  doc: manuscript
+  context: Pangolin was the highest in each gene (0.37–0.61)
+  hits: 1
+- key: share.splice_11_50.pangolin_score.max
+  doc: manuscript
+  context: Pangolin was the highest in each gene (0.37–0.61)
+  hits: 1
+- key: share.splice_11_50.pangolin_highest
+  doc: manuscript
+  context: Pangolin was the highest in each gene (0.37–0.61)
+  hits: 1
+- key: auroc.splice_3_10.genes
+  doc: manuscript
+  context: was 0.87–0.89 at 3–10 bp (8 genes)
+  hits: 1
+- key: auroc.splice_3_10.medians.min
+  doc: manuscript
+  context: was 0.87–0.89 at 3–10 bp (8 genes)
+  hits: 1
+- key: auroc.splice_3_10.medians.max
+  doc: manuscript
+  context: was 0.87–0.89 at 3–10 bp (8 genes)
+  hits: 1
+- key: auroc.splice_11_50.genes
+  doc: manuscript
+  context: 0.76–0.78 at 11–50 bp (7 genes)
+  hits: 1
+- key: auroc.splice_11_50.genes
+  doc: manuscript
+  context: curve 0.76–0.78, 7 genes
+  hits: 1
+- key: auroc.splice_11_50.medians.min
+  doc: manuscript
+  context: 0.76–0.78 at 11–50 bp (7 genes)
+  hits: 1
+- key: auroc.splice_11_50.medians.min
+  doc: manuscript
+  context: curve 0.76–0.78, 7 genes
+  hits: 1
+- key: auroc.splice_11_50.medians.max
+  doc: manuscript
+  context: 0.76–0.78 at 11–50 bp (7 genes)
+  hits: 1
+- key: auroc.splice_11_50.medians.max
+  doc: manuscript
+  context: curve 0.76–0.78, 7 genes
+  hits: 1
+- key: auroc.splice_3_10.rho_medians.min
+  doc: manuscript
+  context: fell from 0.32–0.41 to 0.09–0.12
+  hits: 1
+- key: auroc.splice_3_10.rho_medians.max
+  doc: manuscript
+  context: fell from 0.32–0.41 to 0.09–0.12
+  hits: 1
+- key: auroc.splice_11_50.rho_medians.min
+  doc: manuscript
+  context: fell from 0.32–0.41 to 0.09–0.12
+  hits: 1
+- key: auroc.splice_11_50.rho_medians.max
+  doc: manuscript
+  context: fell from 0.32–0.41 to 0.09–0.12
+  hits: 1
+- key: auroc.splice_11_50.CTCF.max
+  doc: manuscript
+  context: with AUROCs below 0.5 at 11–50 bp
+  hits: 1
+- key: auroc.splice_11_50.n_abnormal.min
+  doc: manuscript
+  context: the calls include only 23–137 abnormal variants per gene
+  hits: 1
+- key: auroc.splice_11_50.n_abnormal.max
+  doc: manuscript
+  context: the calls include only 23–137 abnormal variants per gene
+  hits: 1
+- key: auroc.splice_1_2.genes
+  doc: manuscript
+  context: Only 3 genes had at least 10 canonical-site SNVs called normal
+  hits: 1
+- key: auroc.splice_1_2.medians.min
+  doc: manuscript
+  context: the median AUROC of the splice predictors was 0.51–0.56
+  hits: 1
+- key: auroc.splice_1_2.medians.max
+  doc: manuscript
+  context: the median AUROC of the splice predictors was 0.51–0.56
+  hits: 1
+- key: canonical.rho.min
+  doc: manuscript
+  context: ranged from −0.42 to 0.52 across 10 genes
+  hits: 1
+- key: canonical.rho.max
+  doc: manuscript
+  context: ranged from −0.42 to 0.52 across 10 genes
+  hits: 1
+- key: canonical.rho.genes
+  doc: manuscript
+  context: ranged from −0.42 to 0.52 across 10 genes
+  hits: 1
+- key: canonical.rho.negative
+  doc: manuscript
+  context: was negative in 8 of the 30 combinations
+  hits: 1
+- key: canonical.rho.cells
+  doc: manuscript
+  context: was negative in 8 of the 30 combinations
+  hits: 1
+- key: canonical.lof_share.min
+  doc: manuscript
+  context: In these genes, 69–97% of the SNVs at canonical sites
+  hits: 1
+- key: canonical.lof_share.max
+  doc: manuscript
+  context: In these genes, 69–97% of the SNVs at canonical sites
+  hits: 1
+- key: canonical.lof_spread.min
+  doc: manuscript
+  context: 11–46% of the same distance
+  hits: 1
+- key: canonical.lof_spread.max
+  doc: manuscript
+  context: 11–46% of the same distance
+  hits: 1
+- key: canonical.spliceai_median.min
+  doc: manuscript
+  context: was at least 0.92 in every gene
+  hits: 1
+- key: canonical.sensitivity.genes
+  doc: manuscript
+  context: In all 8 genes with error information and at least 30 canonical-site SNVs
+  hits: 1
+- key: canonical.sensitivity.lof_share_above_half
+  doc: manuscript
+  context: In all 8 genes with error information and at least 30 canonical-site SNVs
+  hits: 1
+- key: canonical.sensitivity.base.min
+  doc: manuscript
+  context: dropped from 0.82–0.98 to 0.45–0.80
+  hits: 1
+- key: canonical.sensitivity.base.max
+  doc: manuscript
+  context: dropped from 0.82–0.98 to 0.45–0.80
+  hits: 1
+- key: canonical.sensitivity.lof_end.min
+  doc: manuscript
+  context: dropped from 0.82–0.98 to 0.45–0.80
+  hits: 1
+- key: canonical.sensitivity.lof_end.max
+  doc: manuscript
+  context: dropped from 0.82–0.98 to 0.45–0.80
+  hits: 1
+- key: controls.genes
+  doc: manuscript
+  context: which in 10 of the 12 genes did not form a uniform class
+  hits: 1
+- key: controls.genes
+  doc: manuscript
+  context: in 10 of 12 genes they scattered
+  hits: 1
+- key: controls.genes_nonuniform
+  doc: manuscript
+  context: which in 10 of the 12 genes did not form a uniform class
+  hits: 1
+- key: controls.genes_nonuniform
+  doc: manuscript
+  context: in 10 of 12 genes they scattered
+  hits: 1
+- key: controls.spread_ratio.min
+  doc: manuscript
+  context: nonsense variants scattered 3.0–9.8 times as widely
+  hits: 1
+- key: controls.spread_ratio.max
+  doc: manuscript
+  context: nonsense variants scattered 3.0–9.8 times as widely
+  hits: 1
+- key: controls.spread_ratio.BRCA1
+  doc: manuscript
+  context: against 1.1 and 1.5 times in BRCA1 and BRCA2
+  hits: 1
+- key: controls.spread_ratio.BRCA2
+  doc: manuscript
+  context: against 1.1 and 1.5 times in BRCA1 and BRCA2
+  hits: 1
+- key: controls.sd_nonsense_over_gap.min
+  doc: manuscript
+  context: Their scatter amounted to 15–56% of the distance
+  hits: 1
+- key: controls.sd_nonsense_over_gap.max
+  doc: manuscript
+  context: Their scatter amounted to 15–56% of the distance
+  hits: 1
+- key: pairs.splice3.splice_3_10.genes
+  doc: manuscript
+  context: Across the 7 atlas genes, no difference
+  hits: 1
+- key: pairs.splice3.splice_3_10.max_abs_delta
+  doc: manuscript
+  context: at 3–10 bp exceeded 0.016
+  hits: 1
+- key: pairs.splice3.splice_3_10.ci_include_0
+  doc: manuscript
+  context: and all 3 intervals for the differences included 0
+  hits: 1
+- key: pairs.splice7.scores
+  doc: manuscript
+  context: Of the 63 comparisons among the 7 splice scores
+  hits: 1
+- key: pairs.splice7.scores
+  doc: manuscript
+  context: all pairs among the 7 splice scores
+  hits: 1
+- key: pairs.splice7.pairs
+  doc: manuscript
+  context: Of the 63 comparisons among the 7 splice scores
+  hits: 1
+- key: pairs.splice7.ci_excludes_0
+  doc: manuscript
+  context: 14 had an interval that excluded 0
+  hits: 1
+- key: pairs.splice7.ci_excludes_0.with_atlas
+  doc: manuscript
+  context: Each of these involved a score of AlphaGenome Atlas
+  hits: 1
+- key: pairs.splice7.ci_excludes_0.splice3
+  doc: manuscript
+  context: and none separated SpliceAI, Pangolin and AlphaGenome
+  hits: 1
+- key: readout.genes
+  doc: manuscript
+  context: For the 4 genes with an RNA readout
+  hits: 1
+- key: readout.genes
+  doc: manuscript
+  context: For the 4 atlas genes that deposit an RNA-level score
+  hits: 1
+- key: mavedb.published
+  doc: manuscript
+  context: Of 2,803 published score sets
+  hits: 1
+- key: mavedb.permit
+  doc: manuscript
+  context: 2,452 (87%) carried a per-variant error column
+  hits: 1
+- key: mavedb.permit_share
+  doc: manuscript
+  context: 2,452 (87%) carried a per-variant error column
+  hits: 1
+- key: mavedb.audit.weighted
+  doc: manuscript
+  context: a weighted 99.4% of the sampled score sets
+  hits: 1
+- key: mavedb.audit.implied
+  doc: manuscript
+  context: which implies 2,437 score sets that permit a ceiling
+  hits: 1
+- key: mavedb.audit.implied_lo
+  doc: manuscript
+  context: (95% interval 2,152–2,448)
+  hits: 1
+- key: mavedb.audit.implied_hi
+  doc: manuscript
+  context: (95% interval 2,152–2,448)
+  hits: 1
+- key: mavedb.audit.none_sampled
+  doc: manuscript
+  context: in 10 of 40 sampled score sets
+  hits: 1
+- key: mavedb.audit.none_sampled
+  doc: manuscript
+  context: A further 40 were sampled
+  hits: 1
+- key: mavedb.audit.none_missed
+  doc: manuscript
+  context: in 10 of 40 sampled score sets
+  hits: 1
+- key: mavedb.published.designed_stability
+  doc: manuscript
+  context: More than half of the published score sets, 1,623, came from a single protein-stability platform
+  hits: 1
+- key: mavedb.published.designed_stability_share
+  doc: manuscript
+  context: More than half of the published score sets, 1,623, came from a single protein-stability platform
+  hits: 1
+- key: mavedb.published.human
+  doc: manuscript
+  context: Outside this platform, 1,020 score sets had human targets
+  hits: 1
+- key: mavedb.ceilings.candidates.human_share
+  doc: manuscript
+  context: 767 of these human score sets (75%) carried the information
+  hits: 1
+- key: mavedb.groups
+  doc: manuscript
+  context: and the 3 groups were summarised separately
+  hits: 1
+- key: mavedb.latest_published
+  doc: manuscript
+  context: was published on 29 July 2026
+  hits: 1
+- key: mavedb.audit.draw_large
+  doc: manuscript
+  context: 30 were sampled from each of the 3 larger strata
+  hits: 1
+- key: mavedb.audit.large_strata
+  doc: manuscript
+  context: 30 were sampled from each of the 3 larger strata
+  hits: 1
+- key: mavedb.audit.draw_small
+  doc: manuscript
+  context: with all 12 of the smallest
+  hits: 1
+- key: mavedb.ceilings.ok
+  doc: manuscript
+  context: A usable ceiling could be computed for 820 score sets (Fig 6A)
+  hits: 1
+- key: mavedb.ceilings.ok
+  doc: manuscript
+  context: in 570 of the 820 score sets
+  hits: 1
+- key: mavedb.ceilings.ok.human
+  doc: manuscript
+  context: 690 of the 767 human score sets
+  hits: 1
+- key: mavedb.ceilings.candidates.human
+  doc: manuscript
+  context: 690 of the 767 human score sets
+  hits: 1
+- key: mavedb.ceilings.candidates.human
+  doc: manuscript
+  context: 767 of these human score sets (75%) carried the information
+  hits: 1
+- key: mavedb.ceilings.ok.other_natural
+  doc: manuscript
+  context: 50 score sets of other natural targets
+  hits: 1
+- key: mavedb.ceilings.ok.designed_stability
+  doc: manuscript
+  context: and 80 from the stability platform
+  hits: 1
+- key: mavedb.ceilings.suspicious.designed_stability
+  doc: manuscript
+  context: Of the 1,608 platform score sets with error information, 1,526 fell outside the usable range
+  hits: 1
+- key: mavedb.ceilings.candidates.designed_stability
+  doc: manuscript
+  context: Of the 1,608 platform score sets with error information, 1,526 fell outside the usable range
+  hits: 1
+- key: mavedb.ceilings.sd_as_se
+  doc: manuscript
+  context: in 570 of the 820 score sets
+  hits: 1
+- key: mavedb.rank.not_above_floor
+  doc: manuscript
+  context: In 10 score sets, the rank-scale ceiling did not exceed its no-signal floor
+  hits: 1
+- key: mavedb.rank.error_column_lower
+  doc: manuscript
+  context: lower of the two in 706 of the 798 score sets
+  hits: 1
+- key: mavedb.rank.error_column
+  doc: manuscript
+  context: lower of the two in 706 of the 798 score sets
+  hits: 1
+- key: mavedb.rank.replicates
+  doc: manuscript
+  context: and in all 22 estimated from replicates
+  hits: 1
+- key: mavedb.rank.replicates_lower
+  doc: manuscript
+  context: and in all 22 estimated from replicates
+  hits: 1
+- key: mavedb.rank.human.n
+  doc: manuscript
+  context: For the 673 human score sets estimated from an error column
+  hits: 1
+- key: mavedb.rank.human.variance_median
+  doc: manuscript
+  context: the median ceiling fell from 0.90 to 0.80
+  hits: 1
+- key: mavedb.rank.human.rank_median
+  doc: manuscript
+  context: the median ceiling fell from 0.90 to 0.80
+  hits: 1
+- key: mavedb.rank.human.variance_below_0_90
+  doc: manuscript
+  context: rose from 52% to 79%
+  hits: 1
+- key: mavedb.rank.human.variance_below_0_90
+  doc: manuscript
+  context: rose from 52% on the variance scale to 79% on the rank scale
+  hits: 1
+- key: mavedb.rank.human.rank_below_0_90
+  doc: manuscript
+  context: rose from 52% to 79%
+  hits: 1
+- key: mavedb.rank.human.rank_below_0_90
+  doc: manuscript
+  context: rose from 52% on the variance scale to 79% on the rank scale
+  hits: 1
+- key: mavedb.rank.human.rank_lower
+  doc: manuscript
+  context: is also the lower of the two for most human score sets in MaveDB
+  hits: 1
+- key: mavedb.rank.sge.n
+  doc: manuscript
+  context: The 13 SGE score sets moved from
+  hits: 1
+- key: mavedb.rank.sge.variance_min
+  doc: manuscript
+  context: moved from 0.72–0.99 on the variance scale
+  hits: 1
+- key: mavedb.rank.sge.variance_max
+  doc: manuscript
+  context: moved from 0.72–0.99 on the variance scale
+  hits: 1
+- key: mavedb.rank.sge.rank_min
+  doc: manuscript
+  context: to 0.51–0.81 on the rank scale
+  hits: 1
+- key: mavedb.rank.sge.rank_max
+  doc: manuscript
+  context: to 0.51–0.81 on the rank scale
+  hits: 1
+- key: canonical.sensitivity.lof_share.min
+  doc: manuscript
+  context: more than half of these SNVs scored at the loss-of-function level
+  hits: 1
+- key: atlas.genes
+  doc: manuscript
+  context: atlas of saturation genome editing in 12 genes
+  hits: 1
+- key: atlas.genes
+  doc: manuscript
+  context: Saturation genome editing score sets of the 12 genes.
+  hits: 1
+- key: atlas.genes
+  doc: manuscript
+  context: in each of the 12 genes, on the scale of Fig 1B
+  hits: 1
+- key: atlas.predictors_core
+  doc: manuscript
+  context: all variants of the score set were scored by 23 predictors
+  hits: 1
+- key: atlas.predictors_core
+  doc: manuscript
+  context: for each of the 23 predictors
+  hits: 1
+- key: atlas.predictors_external
+  doc: manuscript
+  context: intronic SNVs were scored by 13 predictors
+  hits: 1
+- key: atlas.genes_core
+  doc: manuscript
+  context: each region of the 7 atlas genes and the 5 additional genes
+  hits: 1
+- key: atlas.genes_external
+  doc: manuscript
+  context: each region of the 7 atlas genes and the 5 additional genes
+  hits: 1
+- key: atlas.snvs_all
+  doc: manuscript
+  context: for the 51,487 SNVs scored by predictors
+  hits: 1
+- key: atlas.genes_functional_calls
+  doc: manuscript
+  context: the range of q across the 9 genes with functional calls
+  hits: 1
+- key: selftest.settings
+  doc: manuscript
+  context: the mean of each of the 10 settings
+  hits: 1
+- key: selftest.signal.cases
+  doc: manuscript
+  context: Filled symbols are the 6 settings with signal
+  hits: 1
+- key: selftest.no_signal.cases
+  doc: manuscript
+  context: open symbols the 4 settings without effect
+  hits: 1
+- key: validation.rows
+  doc: manuscript
+  context: 'replicate measurements in 15 sets: Spearman'
+  hits: 1
+- key: validation.rows
+  doc: manuscript
+  context: between replicates in 15 sets, under 4 predictions
+  hits: 1
+- key: validation.score_sets
+  doc: manuscript
+  context: as known (9 score sets)
+  hits: 1
+- key: atlas.genes_error_information
+  doc: manuscript
+  context: neutral-variant model for the 9 genes with error information
+  hits: 1
+- key: share.coding_or_utr.genes
+  doc: manuscript
+  context: where these were scored in the 4 atlas genes with error information
+  hits: 1
+- key: share.coding_or_utr.genes
+  doc: manuscript
+  context: In the same 4 genes, the 3 splice predictors
+  hits: 1
+- key: share.splice_11_50.genes
+  doc: manuscript
+  context: but 3 genes do not allow the predictors to be ranked
+  hits: 1
+- key: mavedb.ceilings.ok
+  doc: manuscript
+  context: for the 820 score sets with a usable ceiling
+  hits: 1
+- key: mavedb.rank.sge.n
+  doc: manuscript
+  context: Rings mark the 13 score sets from saturation genome editing
+  hits: 1
+- key: mavedb.rank.replicates
+  doc: manuscript
+  context: crosses the 22 score sets estimated from replicates
+  hits: 1
+- key: mavedb.rank.human.n
+  doc: manuscript
+  context: Cumulative share of the 673 human score sets
+  hits: 1
+- key: pairs.splice7.scores
+  doc: manuscript
+  context: Paired comparisons among the 7 splice scores
+  hits: 1
+- key: readout.genes
+  doc: manuscript
+  context: with the RNA readout of 4 atlas genes
+  hits: 1
+- key: concept.sqrt_1_minus_q3.q_0_5
+  doc: s1_text
+  context: 'error: 0.94 for q = 0.5'
+  hits: 1
+- key: concept.sqrt_1_minus_q3.q_0_85
+  doc: s1_text
+  context: 0.62 for q = 0.85 and 0.30
+  hits: 1
+- key: concept.sqrt_1_minus_q3.q_0_85
+  doc: s1_text
+  context: against a ceiling of 0.62
+  hits: 1
+- key: concept.sqrt_1_minus_q3.q_0_97
+  doc: s1_text
+  context: 0.30 for q = 0.97
+  hits: 1
+- key: concept.one_minus_q3.q_0_85
+  doc: s1_text
+  context: which is 0.39 for q = 0.85
+  hits: 1
+- key: selftest.patterns
+  doc: s1_text
+  context: True values followed 5 patterns
+  hits: 1
+- key: selftest.settings
+  doc: s1_text
+  context: For each of the 10 settings
+  hits: 1
+- key: selftest.signal.cases
+  doc: s1_text
+  context: In the 6 settings with signal
+  hits: 1
+- key: selftest.signal.mean_bias.min
+  doc: s1_text
+  context: the mean bias was between −0.01 and 0.03
+  hits: 1
+- key: selftest.signal.mean_bias.max
+  doc: s1_text
+  context: the mean bias was between −0.01 and 0.03
+  hits: 1
+- key: selftest.signal.max_abs_error.max
+  doc: s1_text
+  context: no data set was off by more than 0.05
+  hits: 1
+- key: selftest.no_signal.cases
+  doc: s1_text
+  context: In the 4 settings without effect
+  hits: 1
+- key: selftest.no_effect.estimate_mean.min
+  doc: s1_text
+  context: the estimates averaged 0.12–0.22
+  hits: 1
+- key: selftest.no_effect.estimate_mean.max
+  doc: s1_text
+  context: the estimates averaged 0.12–0.22
+  hits: 1
+- key: selftest.real_cells.genes
+  doc: s1_text
+  context: estimated for the 9 genes with error information at 3–10 bp
+  hits: 1
+- key: selftest.real_cells.within_0_05
+  doc: s1_text
+  context: In 31 of the 36 combinations of gene, region and error model
+  hits: 1
+- key: selftest.real_cells.rows
+  doc: s1_text
+  context: In 31 of the 36 combinations of gene, region and error model
+  hits: 1
+- key: selftest.real_cells.beyond_0_05
+  doc: s1_text
+  context: The 5 exceptions were all at 11–50 bp
+  hits: 1
+- key: selftest.real_cells.beyond_0_05.regions
+  doc: s1_text
+  context: The 5 exceptions were all at 11–50 bp
+  hits: 1
+- key: selftest.real_cells.beyond_0_05.truth.min
+  doc: s1_text
+  context: with true ceilings of 0.05–0.30
+  hits: 1
+- key: selftest.real_cells.beyond_0_05.truth.max
+  doc: s1_text
+  context: with true ceilings of 0.05–0.30
+  hits: 1
+- key: selftest.real_cells.beyond_0_05.mean_bias.min
+  doc: s1_text
+  context: and mean biases of 0.06–0.11
+  hits: 1
+- key: selftest.real_cells.beyond_0_05.mean_bias.max
+  doc: s1_text
+  context: and mean biases of 0.06–0.11
+  hits: 1
+extra:
+- source: concept.sqrt_1_minus_q3.q_0_85
+  what: its q
+  doc: manuscript
+  context: which is 0.62 for q = 0.85 (S1 Text)
+  number: '0.85'
+  hits: 1
+- source: sensitivity.threshold.genes_beyond_0_05
+  what: its threshold, bound_statements
+  doc: manuscript
+  context: with changes beyond 0.05 confined to
+  number: '0.05'
+  hits: 1
+- source: concept.sqrt_1_minus_q3.q_0_5
+  what: its q
+  doc: s1_text
+  context: 'error: 0.94 for q = 0.5'
+  number: '0.5'
+  hits: 1
+- source: concept.sqrt_1_minus_q3.q_0_85
+  what: its q
+  doc: s1_text
+  context: 0.62 for q = 0.85 and 0.30
+  number: '0.85'
+  hits: 1
+- source: concept.sqrt_1_minus_q3.q_0_97
+  what: its q
+  doc: s1_text
+  context: 0.30 for q = 0.97
+  number: '0.97'
+  hits: 1
+- source: concept.one_minus_q3.q_0_85
+  what: its q
+  doc: s1_text
+  context: which is 0.39 for q = 0.85
+  number: '0.85'
+  hits: 1
+constants:
+- constant:
+    file: src/atlas/external_coding.py
+    name: module docstring
+    number: '112'
+  meaning: the Ensembl release whose MANE Select exons anchor the additional genes' transcript models
+  doc: manuscript
+  contexts:
+  - context: MANE Select transcript in Ensembl release 112
+    hits: 1
+- constant:
+    file: src/atlas/external_reliability.py
+    name: CI_Z
+    number: '1.96'
+  meaning: the deposited 95% interval equals the score +- 1.96 SE (additional genes)
+  doc: manuscript
+  contexts:
+  - context: the deposited 95% intervals equalled the score ± 1.96
+    hits: 1
+- constant:
+    file: src/atlas/assay_aux.py
+    name: literal in the interval check
+    number: '1.96'
+  meaning: the same check for BARD1 and PALB2
+  doc: manuscript
+  contexts:
+  - context: the deposited 95% intervals equalled the score ± 1.96
+    hits: 1
+- constant:
+    file: src/atlas/external_reliability.py
+    name: CI_Z
+    number: 95%
+  meaning: 'the deposited 95% interval: the two-sided coverage of z = 1.96 (CI_Z)'
+  doc: manuscript
+  contexts:
+  - context: the deposited 95% intervals equalled the score ± 1.96
+    hits: 1
+- constant:
+    file: src/atlas/control_classes.py
+    name: NEIGHBOURS
+    number: '5'
+  meaning: neighbours on each side for the local median of a control class
+  doc: manuscript
+  contexts:
+  - context: the 5 variants before it
+    hits: 1
+  - context: and the 5 after it in coding sequence
+    hits: 1
+  - context: the 5 nonsense SNVs before it
+    hits: 1
+  - context: and the 5 after it. The line
+    hits: 1
+- constant:
+    file: models/spliceai/score_fullprec.py
+    name: DISTANCE
+    number: '50'
+  meaning: SpliceAI's distance in bp (full-precision rescoring)
+  doc: manuscript
+  contexts:
+  - context: run locally at a distance of 50 bp
+    hits: 1
+- constant:
+    file: models/pangolin/score_fullprec.py
+    name: DISTANCE
+    number: '50'
+  meaning: Pangolin's distance in bp
+  doc: manuscript
+  contexts:
+  - context: run locally at a distance of 50 bp
+    hits: 1
+- constant:
+    file: models/spliceai/score_fullprec.py
+    name: module docstring
+    number: '2'
+  meaning: decimal places of the released delta scores
+  doc: manuscript
+  contexts:
+  - context: rounded to 2 decimal places
+    hits: 1
+- constant:
+    file: models/alphagenome/score.py
+    name: DEFAULT_WIDTH
+    number: '16'
+  meaning: the window of the older AlphaGenome definition, 2**14 bp (16 kb)
+  doc: manuscript
+  contexts:
+  - context: over a 16-kb window
+    hits: 1
+- constant:
+    file: src/atlas/evaluate_ext.py
+    name: MIN_N
+    number: '30'
+  meaning: the least SNVs scored for a rho
+  doc: manuscript
+  contexts:
+  - context: where at least 30 variants were scored
+    hits: 1
+- constant:
+    file: src/atlas/reliability.py
+    name: MIN_N
+    number: '30'
+  meaning: the least SNVs of a gene-by-region set for a ceiling
+  doc: manuscript
+  contexts:
+  - context: for each set of at least 30 SNVs under the classical model
+    hits: 1
+  - context: in every region in which a gene has at least 30 SNVs
+    hits: 1
+  - context: the genes with at least 30 SNVs and error information in the region
+    hits: 1
+  - context: and at least 30 canonical-site SNVs
+    hits: 1
+- constant:
+    file: src/atlas/external_reliability.py
+    name: MIN_N
+    number: '30'
+  meaning: 'the same for the additional genes: the constant imported from atlas.reliability'
+  doc: manuscript
+  contexts:
+  - context: for each set of at least 30 SNVs under the classical model
+    hits: 1
+  - context: in every region in which a gene has at least 30 SNVs
+    hits: 1
+  - context: the genes with at least 30 SNVs and error information in the region
+    hits: 1
+- constant:
+    file: reliability_v2.json
+    field: definition.min_n
+    number: '30'
+  meaning: 'a ceiling: at least 30 SNVs in the set (the fourth generation''s cells are the second''s main
+    rows)'
+  doc: manuscript
+  contexts:
+  - context: for each set of at least 30 SNVs under the classical model
+    hits: 1
+- constant:
+    file: src/atlas/evaluate_ext.py
+    name: literal in pooled_row
+    number: '2'
+  meaning: the least genes for a pooled rho
+  doc: manuscript
+  contexts:
+  - context: where at least 2 genes contributed
+    hits: 1
+- constant:
+    file: src/atlas/rank_ceiling.py
+    name: literal in estimate
+    number: '0'
+  meaning: a negative mean taken as 0 (the rank-scale ceiling)
+  doc: manuscript
+  contexts:
+  - context: taken as 0 where the average was negative
+    hits: 1
+  - context: This estimate does not fall to 0 in the absence of signal
+    hits: 1
+- constant:
+    file: src/atlas/rank_ceiling.py
+    name: literal in interval
+    number: 95%
+  meaning: 'the bootstrap interval of a ceiling: the 2.5% and 97.5% quantiles'
+  doc: manuscript
+  contexts:
+  - context: Each ceiling was given a 95% percentile interval
+    hits: 1
+  - context: the lower bound of its 95% interval exceeded that floor
+    hits: 1
+  - context: horizontal lines are 95% intervals from 1,000 bootstrap
+    hits: 1
+  - context: the lower bound of its 95% interval exceeds the no-signal floor
+    hits: 1
+- constant:
+    file: src/atlas/rank_ceiling.py
+    name: literal in realisation_interval
+    number: 95%
+  meaning: 'the interval of rho / ceiling: the same quantiles over the resamples'
+  doc: manuscript
+  contexts:
+  - context: with a 95% interval from the same bootstrap resamples
+    hits: 1
+- constant:
+    file: src/atlas/rank_ceiling.py
+    name: literal in realisation_interval
+    number: '0'
+  meaning: resamples with a ceiling of 0 left out of the interval of rho / ceiling
+  doc: manuscript
+  contexts:
+  - context: Resamples with a ceiling of 0 were left out
+    hits: 1
+- constant:
+    file: src/atlas/lof_end.py
+    name: literal in the task list
+    number: '1'
+  meaning: kappa* = max(1, kappa)
+  doc: manuscript
+  contexts:
+  - context: Here κ = max(1, κ)
+    hits: 1
+- constant:
+    file: src/atlas/reliability.py
+    name: literal
+    number: '0'
+  meaning: a negative reliability taken as 0 (the variance-scale ceiling)
+  doc: manuscript
+  contexts:
+  - context: taken as 0 where negative
+    hits: 1
+- constant:
+    file: src/atlas/robustness.py
+    name: MIN_N
+    number: '30'
+  meaning: the least variants a gene needs in a paired test
+  doc: manuscript
+  contexts:
+  - context: In each gene with at least 30 such variants
+    hits: 1
+- constant:
+    file: src/atlas/robustness.py
+    name: literal
+    number: 95%
+  meaning: 'the interval of a difference: the 2.5 and 97.5 percentiles of the gene resamples'
+  doc: manuscript
+  contexts:
+  - context: A 95% interval for the difference between the pooled correlations
+    hits: 1
+- constant:
+    file: src/atlas/mavedb_survey.py
+    name: literal in search_score_sets
+    number: '100'
+  meaning: the most records the MaveDB search endpoint returns
+  doc: manuscript
+  contexts:
+  - context: returns at most 100 records
+    hits: 1
+- constant:
+    file: src/atlas/mavedb_survey.py
+    name: literal in the replicate check
+    number: '2'
+  meaning: 'replicate columns: every subset of 2 or more is tried'
+  doc: manuscript
+  contexts:
+  - context: some subset of 2 or more of them
+    hits: 1
+- constant:
+    file: src/atlas/mavedb_ceilings.py
+    name: MIN_N
+    number: '50'
+  meaning: the least scored variants for a MaveDB ceiling
+  doc: manuscript
+  contexts:
+  - context: at least 50 scored variants
+    hits: 1
+- constant:
+    file: src/atlas/mavedb_ceilings.py
+    name: literal in classify_rel
+    number: '0'
+  meaning: 'a variance-scale reliability at or below 0: degenerate'
+  doc: manuscript
+  contexts:
+  - context: reliability above 0 and below 0.99
+    hits: 1
+- constant:
+    file: src/atlas/mavedb_ceilings.py
+    name: literal in classify_rel
+    number: '0.99'
+  meaning: 'a variance-scale reliability at or above 0.99: suspicious'
+  doc: manuscript
+  contexts:
+  - context: reliability above 0 and below 0.99
+    hits: 1
+- constant:
+    file: src/atlas/evaluate.py
+    name: literal in dl_pool
+    number: 95%
+  meaning: 'Fig 2A: the interval of a pooled rho, the pooled estimate +- 1.96 standard errors (DerSimonian-Laird
+    on Fisher''s z)'
+  doc: manuscript
+  contexts:
+  - context: bars are 95% intervals of the pooled estimates
+    hits: 1
+- constant:
+    file: src/atlas/rank_ceiling.py
+    name: REAL_BIAS_TOL
+    number: '0.05'
+  meaning: 'self-test on the atlas''s cells: a mean bias beyond 0.05 in absolute value is flagged (bias_above_0.05)'
+  doc: s1_text
+  contexts:
+  - context: the mean bias was within 0.05
+    hits: 1
+- constant:
+    file: src/atlas/rank_cells.py
+    name: MODELS
+    number: '2'
+  meaning: 'the error models: the neutral-variant and the deposited-error model'
+  doc: manuscript
+  contexts:
+  - context: and the 2 models used here
+    hits: 1
+- constant:
+    file: src/atlas/manuscript_summaries.py
+    name: SPLICE3
+    number: '3'
+  meaning: 'the splice predictors read against the ceiling: SpliceAI, Pangolin and AlphaGenome'
+  doc: manuscript
+  contexts:
+  - context: the 3 splice predictors reached 0.67–0.71
+    hits: 1
+  - context: the 3 splice predictors reached between 0.05 and 0.61
+    hits: 1
+  - context: The median AUROC of the 3 splice predictors
+    hits: 1
+  - context: Per-gene ρ of the 3 splice predictors
+    hits: 1
+  - context: at 3–10 bp the 3 splice predictors could not be separated
+    hits: 1
+- constant:
+    file: src/atlas/main_tables.py
+    name: SPLICE3
+    number: '3'
+  meaning: 'Table 2: the splice predictors of the intronic regions'
+  doc: manuscript
+  contexts:
+  - context: and for the 3 splice predictors in the intronic regions
+    hits: 1
+- constant:
+    file: src/atlas/main_tables.py
+    name: CODING3
+    number: '3'
+  meaning: 'Table 2: the predictors of coding variants in the coding and UTR region'
+  doc: manuscript
+  contexts:
+  - context: It is given for 3 predictors of coding variants
+    hits: 1
+- constant:
+    file: figures/v6/style.py
+    name: SPLICE3
+    number: '3'
+  meaning: 'Fig 2C: the splice predictors'
+  doc: manuscript
+  contexts:
+  - context: for the 3 splice predictors at 3–10 bp and 11–50 bp
+    hits: 1
+- constant:
+    file: src/atlas/manuscript_summaries.py
+    name: CEILING_LOW
+    number: '0.90'
+  meaning: the ceiling below which human score sets are counted (mavedb.rank.human.*_below_0_90)
+  doc: manuscript
+  contexts:
+  - context: the share with a ceiling below 0.90 rose
+    hits: 1
+  - context: the share of score sets with a ceiling below 0.90 rose
+    hits: 1
+- constant:
+    file: figures/v6/fig6_mavedb.py
+    name: THRESHOLD
+    number: '0.90'
+  meaning: 'Fig 6C: the dotted line, with the shares below it'
+  doc: manuscript
+  contexts:
+  - context: The dotted line marks a ceiling of 0.90
+    hits: 1
+- constant:
+    file: figures/v6/fig3_ceiling.py
+    name: q85
+    number: '0.85'
+  meaning: 'Fig 3A: the point at q = 0.85'
+  doc: manuscript
+  contexts:
+  - context: The point marks q = 0.85
+    hits: 1
+- constant:
+    file: figures/v6/fig3_ceiling.py
+    name: BAND
+    number: '0.10'
+  meaning: 'Fig 3C: the band of differences within 0.10'
+  doc: manuscript
+  contexts:
+  - context: The band marks differences within 0.10
+    hits: 1
+- constant:
+    file: figures/v6/fig1_atlas.py
+    name: YLIM
+    number: −1
+  meaning: 'Fig 1B: the vertical axis from -1'
+  doc: manuscript
+  contexts:
+  - context: the vertical axis is cut at −1 and 2.5
+    hits: 1
+- constant:
+    file: figures/v6/fig1_atlas.py
+    name: YLIM
+    number: '2.5'
+  meaning: 'Fig 1B: the vertical axis to 2.5'
+  doc: manuscript
+  contexts:
+  - context: the vertical axis is cut at −1 and 2.5
+    hits: 1
+- constant:
+    file: figures/v6/fig5_canonical.py
+    name: GAP
+    number: '250'
+  meaning: 'Fig 5B: the local-median line is not drawn across more than 250 positions'
+  doc: manuscript
+  contexts:
+  - context: more than 250 positions apart
+    hits: 1
+- constant:
+    file: figures/v6/fig1_atlas.py
+    name: literal (the dashed line)
+    number: '0.5'
+  meaning: 'Fig 1B: the dashed line at the loss-of-function level, midway between the class medians at
+    0 and 1'
+  doc: manuscript
+  contexts:
+  - context: The dashed line at 0.5 marks the loss-of-function level
+    hits: 1
+- constant:
+    file: figures/v6/fig1_atlas.py
+    name: literal (the dotted lines)
+    number: '0'
+  meaning: 'Fig 1B: the dotted line at the median of the neutral class'
+  doc: manuscript
+  contexts:
+  - context: the median of the neutral class is 0 and the median of the nonsense class is 1 (dotted lines)
+    hits: 1
+- constant:
+    file: figures/v6/fig1_atlas.py
+    name: literal (the dotted lines)
+    number: '1'
+  meaning: 'Fig 1B: the dotted line at the median of the nonsense class'
+  doc: manuscript
+  contexts:
+  - context: the median of the neutral class is 0 and the median of the nonsense class is 1 (dotted lines)
+    hits: 1
+- constant:
+    file: figures/v6/fig5_canonical.py
+    name: literal (the dotted lines)
+    number: '0'
+  meaning: 'Fig 5A: the dotted line at the median of the neutral class'
+  doc: manuscript
+  contexts:
+  - context: which are 0 and 1 on this scale
+    hits: 1
+- constant:
+    file: figures/v6/fig5_canonical.py
+    name: literal (the dotted lines)
+    number: '1'
+  meaning: 'Fig 5A: the dotted line at the median of the nonsense class'
+  doc: manuscript
+  contexts:
+  - context: which are 0 and 1 on this scale
+    hits: 1
+- constant:
+    file: figures/v6/fig2_correlation.py
+    name: literal (the reference lines)
+    number: '0.5'
+  meaning: 'Fig 2C: the dashed line at an AUROC of 0.5'
+  doc: manuscript
+  contexts:
+  - context: The dashed line marks an AUROC of 0.5
+    hits: 1
+- constant:
+    file: figures/v6/fig2_correlation.py
+    name: literal (the reference lines)
+    number: '0'
+  meaning: 'Fig 2C: the dotted line at a rho of 0'
+  doc: manuscript
+  contexts:
+  - context: the dotted line a ρ of 0
+    hits: 1
+- constant:
+    file: error_models_v2.json
+    field: definition.neutral.variants
+    number: '0.1'
+  meaning: 'the neutral class: synonymous SNVs with a SpliceAI delta score below 0.1'
+  doc: manuscript
+  contexts:
+  - context: the neutral class, synonymous SNVs with a SpliceAI delta score below 0.1
+    hits: 1
+  - context: a SpliceAI delta score below 0.1. In the bin
+    hits: 1
+- constant:
+    file: error_models_v2.json
+    field: definition.neutral.sigma.sigma_b
+    number: '1.4826'
+  meaning: 'the robust standard deviation: 1.4826 x the median absolute deviation'
+  doc: manuscript
+  contexts:
+  - context: a robust standard deviation, 1.4826 times the median absolute deviation
+    hits: 1
+  - context: the scale of each bin was 1.4826 times
+    hits: 1
+- constant:
+    file: error_models_v2.json
+    field: definition.neutral.sigma.bins
+    number: '5'
+  meaning: bins of standard error
+  doc: manuscript
+  contexts:
+  - context: cut into 5 bins of equal size
+    hits: 1
+- constant:
+    file: error_models_v2.json
+    field: definition.neutral.BRCA1
+    number: '1'
+  meaning: 'BRCA1, neutral-variant model: the scale'
+  doc: manuscript
+  contexts:
+  - context: its neutral residuals were used directly, at a scale of 1
+    hits: 1
+- constant:
+    file: error_models_v2.json
+    field: definition.own.BRCA1
+    number: '1'
+  meaning: 'BRCA1, deposited-error model: the scale'
+  doc: manuscript
+  contexts:
+  - context: between the replicates within the set, at a scale of 1
+    hits: 1
+- constant:
+    file: reliability_v4.json
+    field: definition.rank_ceiling.grid
+    number: '200'
+  meaning: 'the grid: quantiles of the scores'
+  doc: manuscript
+  contexts:
+  - context: a grid that combined 200 quantiles
+    hits: 1
+- constant:
+    file: reliability_v4.json
+    field: definition.rank_ceiling.grid
+    number: '120'
+  meaning: 'the grid: evenly spaced points'
+  doc: manuscript
+  contexts:
+  - context: with 120 evenly spaced points
+    hits: 1
+- constant:
+    file: reliability_v4.json
+    field: definition.rank_ceiling.grid
+    number: '3'
+  meaning: 'the grid: median error scales beyond the scores'
+  doc: manuscript
+  contexts:
+  - context: extended 3 median error scales
+    hits: 1
+- constant:
+    file: reliability_v4.json
+    field: definition.rank_ceiling.em_iterations.point
+    number: 1,000
+  meaning: EM iterations, point estimate
+  doc: manuscript
+  contexts:
+  - context: over 1,000 iterations
+    hits: 1
+- constant:
+    file: reliability_v4.json
+    field: definition.rank_ceiling.remeasure_repeats.point
+    number: '20'
+  meaning: simulated remeasurements, point estimate
+  doc: manuscript
+  contexts:
+  - context: averaged over 20 repeats
+    hits: 1
+- constant:
+    file: reliability_v4.json
+    field: definition.rank_ceiling.bootstrap_B
+    number: 1,000
+  meaning: bootstrap resamples
+  doc: manuscript
+  contexts:
+  - context: a 95% percentile interval from 1,000 bootstrap resamples of the variants
+    hits: 1
+  - context: 95% intervals from 1,000 bootstrap resamples
+    hits: 1
+- constant:
+    file: reliability_v4.json
+    field: definition.rank_ceiling.floor_quantile
+    number: '95'
+  meaning: 'the floor: the 95th percentile'
+  doc: manuscript
+  contexts:
+  - context: at the 95th percentile of the estimates from 500
+    hits: 1
+  - context: the 95th percentile of estimates from 500 simulated
+    hits: 1
+- constant:
+    file: reliability_v4.json
+    field: definition.rank_ceiling.nulls
+    number: '500'
+  meaning: null data sets
+  doc: manuscript
+  contexts:
+  - context: at the 95th percentile of the estimates from 500
+    hits: 1
+  - context: the 95th percentile of estimates from 500 simulated
+    hits: 1
+- constant:
+    file: reliability_v4.json
+    field: definition.rank_ceiling.em_iterations.resample
+    number: '300'
+  meaning: EM iterations, resamples and null data sets
+  doc: manuscript
+  contexts:
+  - context: estimated with 300 EM iterations and 10
+    hits: 1
+- constant:
+    file: reliability_v4.json
+    field: definition.rank_ceiling.remeasure_repeats.resample
+    number: '10'
+  meaning: simulated remeasurements, resamples and null data sets
+  doc: manuscript
+  contexts:
+  - context: 300 EM iterations and 10 simulated remeasurements
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.data_sets
+    number: '8'
+  meaning: self-test data sets per setting
+  doc: manuscript
+  contexts:
+  - context: and 8 data sets per setting. Effects
+    hits: 1
+  - context: with 8 data sets per setting
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.data_sets
+    number: '8'
+  meaning: self-test data sets per setting
+  doc: s1_text
+  contexts:
+  - context: 8 data sets were simulated, and the true ceiling
+    hits: 1
+  - context: means over the 8 data sets of a setting
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.acceptance
+    number: '0.25'
+  meaning: 'self-test: settings with signal have a true ceiling of at least 0.25'
+  doc: manuscript
+  contexts:
+  - context: a true ceiling of at least 0.25
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.acceptance
+    number: '0.05'
+  meaning: 'self-test: the mean bias within +-0.05'
+  doc: manuscript
+  contexts:
+  - context: a mean bias within ±0.05
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.acceptance
+    number: '0.10'
+  meaning: 'self-test: no data set off by more than 0.10'
+  doc: manuscript
+  contexts:
+  - context: off by more than 0.10
+    hits: 1
+- constant:
+    file: rank_ceiling_validation_v1.json
+    field: acceptance.rule
+    number: '0.10'
+  meaning: 'validation: agreement within 0.10'
+  doc: manuscript
+  contexts:
+  - context: agreement within 0.10 of the observed correlation
+    hits: 1
+- constant:
+    file: rank_ceiling_validation_v1.json
+    field: acceptance.rule
+    number: '300'
+  meaning: 'validation: score sets with at least 300 variants'
+  doc: manuscript
+  contexts:
+  - context: at least 300 variants and a clear error scale
+    hits: 1
+- constant:
+    file: rank_ceiling_validation_v1.json
+    field: acceptance.rule
+    number: '100'
+  meaning: 'validation: BRCA1 regions with at least 100 variants'
+  doc: manuscript
+  contexts:
+  - context: regions with at least 100 variants
+    hits: 1
+- constant:
+    file: rank_ceiling_sensitivity_v1.json
+    field: definition.estimates.bins_3.se_bins
+    number: '3'
+  meaning: 'sensitivity: 3 bins'
+  doc: manuscript
+  contexts:
+  - context: cut into 3 or 8 bins
+    hits: 1
+  - context: Point estimates with 3 or 8 bins
+    hits: 1
+- constant:
+    file: rank_ceiling_sensitivity_v1.json
+    field: definition.estimates.bins_8.se_bins
+    number: '8'
+  meaning: 'sensitivity: 8 bins'
+  doc: manuscript
+  contexts:
+  - context: cut into 3 or 8 bins
+    hits: 1
+  - context: Point estimates with 3 or 8 bins
+    hits: 1
+- constant:
+    file: rank_ceiling_sensitivity_v1.json
+    field: definition.estimates.ds_lt_0_2.spliceai_below
+    number: '0.2'
+  meaning: 'sensitivity: SpliceAI below 0.2'
+  doc: manuscript
+  contexts:
+  - context: with a threshold of 0.2, 0.05 or 0.02
+    hits: 1
+- constant:
+    file: rank_ceiling_sensitivity_v1.json
+    field: definition.estimates.ds_lt_0_05.spliceai_below
+    number: '0.05'
+  meaning: 'sensitivity: SpliceAI below 0.05'
+  doc: manuscript
+  contexts:
+  - context: with a threshold of 0.2, 0.05 or 0.02
+    hits: 1
+- constant:
+    file: rank_ceiling_sensitivity_v1.json
+    field: definition.estimates.ds_lt_0_02.spliceai_below
+    number: '0.02'
+  meaning: 'sensitivity: SpliceAI below 0.02'
+  doc: manuscript
+  contexts:
+  - context: with a threshold of 0.2, 0.05 or 0.02
+    hits: 1
+- constant:
+    file: matched_ceilings_v4.json
+    field: definition.predictors_core
+    number: '3'
+  meaning: the splicing scores of AlphaGenome Atlas
+  doc: manuscript
+  contexts:
+  - context: the variant impact score and 3 splicing scores
+    hits: 1
+- constant:
+    file: deposit_call_auroc_v1.json
+    field: definition.selection_overlap.avi
+    number: '2'
+  meaning: the genes of the Atlas's validation set (selection_overlap)
+  doc: manuscript
+  contexts:
+  - context: Its values for these 2 genes
+    hits: 1
+- constant:
+    file: robustness_v2.json
+    field: n_boot
+    number: 4,000
+  meaning: resamples of genes in the paired tests
+  doc: manuscript
+  contexts:
+  - context: from 4,000 resamples of genes
+    hits: 1
+- constant:
+    file: deposit_call_auroc_v1.json
+    field: definition.calls.BARD1
+    number: '0.5'
+  meaning: 'functional calls: probability of abnormal function above 0.5'
+  doc: manuscript
+  contexts:
+  - context: probability of abnormal function exceeded 0.5
+    hits: 1
+- constant:
+    file: deposit_call_auroc_v1.json
+    field: definition.calls.BAP1
+    number: '0.01'
+  meaning: 'functional calls: BAP1''s false discovery rate below 0.01'
+  doc: manuscript
+  contexts:
+  - context: false discovery rate was below 0.01
+    hits: 1
+- constant:
+    file: deposit_call_auroc_v1.json
+    field: definition.auroc
+    number: '10'
+  meaning: 'AUROC: each class at least 10 variants'
+  doc: manuscript
+  contexts:
+  - context: where each class held at least 10 variants
+    hits: 1
+  - context: the genes with at least 10 variants in each class
+    hits: 1
+  - context: Only 3 genes had at least 10 canonical-site SNVs
+    hits: 1
+- constant:
+    file: deposit_call_auroc_v1.json
+    field: definition.interval
+    number: 95%
+  meaning: 'AUROC: the interval, 1.96 x the Hanley-McNeil standard error on the logit scale'
+  doc: manuscript
+  contexts:
+  - context: Its 95% interval used the Hanley–McNeil
+    hits: 1
+- constant:
+    file: mavedb_survey_reaudit_v2.json
+    field: weighted.interval_method
+    number: 95%
+  meaning: 'the audit: Wilson 95% intervals'
+  doc: manuscript
+  contexts:
+  - context: a Wilson 95% interval
+    hits: 1
+  - context: (95% interval 2,152–2,448)
+    hits: 1
+- constant:
+    file: mavedb_rank_ceilings_v1.json
+    field: definition.se.ci
+    number: 95%
+  meaning: 'MaveDB: the SE from a 95% interval'
+  doc: manuscript
+  contexts:
+  - context: from a 95% interval, from a standard deviation
+    hits: 1
+- constant:
+    file: mavedb_rank_ceilings_v1.json
+    field: definition.floor
+    number: '100'
+  meaning: 'MaveDB: null data sets for the floor'
+  doc: manuscript
+  contexts:
+  - context: a no-signal floor from 100 null data sets
+    hits: 1
+- constant:
+    file: predictor_resources_v2.tsv
+    field: 'predictor AlphaGenome: version_or_resource'
+    number: '1'
+  meaning: 'AlphaGenome: a 1-Mb interval centred on the variant'
+  doc: manuscript
+  contexts:
+  - context: over a 1-Mb interval centred
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.cases.sparse_15pct.n
+    number: 1,500
+  meaning: 'self-test: variants of the pattern with effects in 15%'
+  doc: s1_text
+  contexts:
+  - context: or in 3% of 1,500 variants
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.cases.sparse_3pct.n
+    number: 1,500
+  meaning: 'self-test: variants of the pattern with effects in 3%'
+  doc: s1_text
+  contexts:
+  - context: or in 3% of 1,500 variants
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.cases.continuous.n
+    number: '500'
+  meaning: 'self-test: variants of the pattern with continuous effects'
+  doc: s1_text
+  contexts:
+  - context: continuous effects in 500 variants
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.cases.no_effect.n
+    number: 1,500
+  meaning: 'self-test: variants of the larger pattern without effect'
+  doc: s1_text
+  contexts:
+  - context: no effect in 1,500 or in 300 variants
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.cases.no_effect_n300.n
+    number: '300'
+  meaning: 'self-test: variants of the smaller pattern without effect'
+  doc: s1_text
+  contexts:
+  - context: no effect in 1,500 or in 300 variants
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.case_text.sparse_15pct
+    number: 15%
+  meaning: 'self-test: effects in 15% of the variants'
+  doc: s1_text
+  contexts:
+  - context: effects in 15% or in 3%
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.case_text.sparse_3pct
+    number: 3%
+  meaning: 'self-test: effects in 3% of the variants'
+  doc: s1_text
+  contexts:
+  - context: effects in 15% or in 3%
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.case_text.no_effect
+    number: '0'
+  meaning: 'self-test: the true values of the patterns without effect are all 0, so is their ceiling'
+  doc: s1_text
+  contexts:
+  - context: the true ceiling is 0 apart from sampling variation
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.errors.heavy_tailed
+    number: 95%
+  meaning: 'self-test, heavy-tailed errors: 95% standard normal'
+  doc: s1_text
+  contexts:
+  - context: (95% standard normal and 5% normal
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.errors.heavy_tailed
+    number: 5%
+  meaning: 'self-test, heavy-tailed errors: 5% normal with a larger standard deviation'
+  doc: s1_text
+  contexts:
+  - context: (95% standard normal and 5% normal
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.errors.heavy_tailed
+    number: '3.5'
+  meaning: 'self-test, heavy-tailed errors: that standard deviation'
+  doc: s1_text
+  contexts:
+  - context: with a standard deviation of 3.5)
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.errors.heavy_tailed
+    number: 1,300
+  meaning: 'self-test, heavy-tailed errors: the further draws of noise alone behind the empirical model'
+  doc: s1_text
+  contexts:
+  - context: built from 1,300 further draws of noise alone
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.known_truth.truth
+    number: '40'
+  meaning: 'self-test: the true ceiling over 40 repeats of two simulated measurements'
+  doc: s1_text
+  contexts:
+  - context: over 40 repeats
+    hits: 1
+- constant:
+    file: rank_ceiling_selftest_v3.json
+    field: selftest.real_cells.procedure
+    number: '8'
+  meaning: 'self-test on the atlas''s cells: data sets per combination'
+  doc: s1_text
+  contexts:
+  - context: and 8 data sets were simulated from each distribution
+    hits: 1
+  - context: means over the 8 data sets of each combination
+    hits: 1
+- constant:
+    file: rank_ceiling_validation_v1.json
+    field: definition.predictions
+    number: '4'
+  meaning: 'validation: the predictions'
+  doc: manuscript
+  contexts:
+  - context: in 15 sets, under 4 predictions
+    hits: 1
+- constant:
+    file: alphagenome_definition_change_v1.tsv
+    field: rho_older, rho_official
+    number: '2'
+  meaning: 'S13 Table: the two definitions of the AlphaGenome score (older and official)'
+  doc: manuscript
+  contexts:
+  - context: AlphaGenome correlations under 2 definitions of its score
+    hits: 1
+bounds:
+- key: selftest.signal.mean_bias.max_abs
+  doc: manuscript
+  phrase: the mean bias was at most 0.03 in absolute value
+- key: sensitivity.bins.max_abs
+  doc: manuscript
+  phrase: moved the ceiling by no more than 0.03
+- key: sensitivity.threshold.max_abs
+  doc: manuscript
+  phrase: moved it by up to 0.09
+- key: pairs.splice3.splice_3_10.max_abs_delta
+  doc: manuscript
+  phrase: at 3–10 bp exceeded 0.016
+- key: calls.share_abnormal.splice_11_50.max
+  doc: manuscript
+  phrase: at 11–50 bp no more than 10%
+- key: canonical.spliceai_median.min
+  doc: manuscript
+  phrase: was at least 0.92 in every gene
+- key: auroc.splice_11_50.CTCF.max
+  doc: manuscript
+  phrase: with AUROCs below 0.5 at 11–50 bp
+- key: sensitivity.threshold.genes_beyond_0_05
+  doc: manuscript
+  phrase: with changes beyond 0.05 confined to BAP1 and RAD51D
+- key: canonical.sensitivity.lof_share.min
+  doc: manuscript
+  phrase: more than half of these SNVs scored at the loss-of-function level
+- key: mavedb.published.designed_stability_share
+  doc: manuscript
+  phrase: More than half of the published score sets, 1,623, came from a single protein-stability platform
+- key: selftest.signal.max_abs_error.max
+  doc: s1_text
+  phrase: no data set was off by more than 0.05
+- key: ties.splice_3_10.spliceai_ds.max
+  doc: s1_text
+  phrase: give nearly every variant a score of its own
+- key: ties.splice_3_10.pangolin_score.max
+  doc: s1_text
+  phrase: give nearly every variant a score of its own
+- key: ties.splice_3_10.alphagenome.max
+  doc: s1_text
+  phrase: give nearly every variant a score of its own
+- key: ties.splice_3_10.spliceai_ds.max
+  doc: manuscript
+  phrase: give nearly every variant a score of its own
+- key: ties.splice_3_10.pangolin_score.max
+  doc: manuscript
+  phrase: give nearly every variant a score of its own
+- key: ties.splice_3_10.alphagenome.max
+  doc: manuscript
+  phrase: give nearly every variant a score of its own
+s1_headings:
+- The ceiling bounds the correlation of any predictor
+- Variants that share one true value
+- Predictors that score every variant differently
+- Tests on simulated data with known true values
+- Tests on data simulated from the atlas
+s1_formulas:
+- ties have probability 0
+- permutation of 1, …, n
+- R̄ = (n + 1) / 2
+- σ_R² = (n² − 1) / 12
+- ρ(Y, Y′) = (1 / n) Σ_i
+- E ρ(x, Y) = (1 / n) Σ_i
+- r(a, μ) cannot exceed 1
+- a rank variance of (k² − 1) / 12
+- σ_μ² = σ_R² − (k / n)(k² − 1) / 12
+- C² = 1 − k(k² − 1) / (n(n² − 1)), which tends to 1 − q³
+- The ceiling is therefore √(1 − q³)
+- because it tends to 1 as the errors vanish
+- are a permutation of 1, …, n
+- has an expected correlation of 1 − q³
+tables:
+  table1:
+    number: 1
+    header_rows: 2
+    header:
+    - - ''
+      - ''
+      - ''
+      - ''
+      - ''
+      - ''
+      - SNVs by region
+      - ''
+      - ''
+      - ''
+      - ''
+      - ''
+      - ''
+    - - Gene
+      - Group
+      - MaveDB score set
+      - Reference
+      - Transcript
+      - Error information
+      - Coding and UTR
+      - ±1–2 bp
+      - 3–10 bp
+      - 11–50 bp
+      - '>50 bp'
+      - Predictors
+      - Functional calls
+    not_printed:
+    - Note
+    citations:
+    - Reference
+    marks:
+      Coding and UTR:
+        when: Note
+        write: ^a
+  table2:
+    number: 2
+    header_rows: 2
+    header:
+    - - ''
+      - ''
+      - ''
+      - ''
+      - ''
+      - ρ / ceiling, median (genes)
+      - ''
+      - ''
+      - AUROC, median (genes)
+      - ''
+      - ''
+    - - Region
+      - Genes with error information
+      - Genes with an estimable ceiling
+      - Ceiling, median (range)
+      - Variance-scale ceiling, median (range)
+      - ''
+      - ''
+      - ''
+      - SpliceAI
+      - Pangolin
+      - AlphaGenome
+s1_tables:
+  case_words:
+    sparse_15pct: Effects in 15% of variants
+    sparse_3pct: Effects in 3% of variants
+    continuous: Continuous effects
+    no_effect: No effect
+    no_effect_n300: No effect
+  error_words:
+    gaussian: Gaussian
+    heavy_tailed: Heavy-tailed
+  region_words:
+    splice_3_10: 3–10 bp
+    splice_11_50: 11–50 bp
+  model_words:
+    neutral: Neutral-variant
+    own: Deposited-error
+  gene_order:
+  - BAP1
+  - BARD1
+  - BRCA1
+  - PALB2
+  - CTCF
+  - RAD51D
+  - SBDS
+  - SFPQ
+  - XRCC2
+unprinted:
+- key: ceiling.BARD1.splice_11_50.lower_bound
+  by:
+  - kind: statement
+    doc: manuscript
+    phrase: BARD1 fell just short of its floor
+    left: ceiling.BARD1.splice_11_50.lower_bound
+    relation: <
+    right: ceiling.BARD1.splice_11_50.floor
+  - kind: figure
+    what: Fig 4 draws BARD1's interval and floor at 11–50 bp
+- key: ceiling.BARD1.splice_11_50.floor
+  by:
+  - kind: statement
+    doc: manuscript
+    phrase: BARD1 fell just short of its floor
+    left: ceiling.BARD1.splice_11_50.lower_bound
+    relation: <
+    right: ceiling.BARD1.splice_11_50.floor
+  - kind: figure
+    what: Fig 4 draws BARD1's interval and floor at 11–50 bp
+- key: sensitivity.threshold.min
+  by:
+  - kind: component
+    of: sensitivity.threshold.max_abs
+    relation: max_abs
+    with:
+    - sensitivity.threshold.min
+    - sensitivity.threshold.max
+- key: sensitivity.threshold.max
+  by:
+  - kind: component
+    of: sensitivity.threshold.max_abs
+    relation: max_abs
+    with:
+    - sensitivity.threshold.min
+    - sensitivity.threshold.max
+- key: share.splice_3_10.avi.median
+  by:
+  - kind: phrase
+    doc: manuscript
+    phrase: The scores of AlphaGenome Atlas gave similar medians (S4 Table)
+  - kind: figure
+    what: Fig 2B draws the variant impact score at 3–10 bp
+- key: share.splice_3_10.avi.genes
+  by:
+  - kind: phrase
+    doc: manuscript
+    phrase: The scores of AlphaGenome Atlas gave similar medians (S4 Table)
+  - kind: figure
+    what: Fig 2B draws the variant impact score at 3–10 bp
+- key: share.splice_3_10.avi_splice_sites.median
+  by:
+  - kind: phrase
+    doc: manuscript
+    phrase: The scores of AlphaGenome Atlas gave similar medians (S4 Table)
+- key: share.splice_3_10.avi_splice_sites.genes
+  by:
+  - kind: phrase
+    doc: manuscript
+    phrase: The scores of AlphaGenome Atlas gave similar medians (S4 Table)
+- key: share.splice_3_10.avi_splice_site_usage.median
+  by:
+  - kind: phrase
+    doc: manuscript
+    phrase: The scores of AlphaGenome Atlas gave similar medians (S4 Table)
+- key: share.splice_3_10.avi_splice_site_usage.genes
+  by:
+  - kind: phrase
+    doc: manuscript
+    phrase: The scores of AlphaGenome Atlas gave similar medians (S4 Table)
+- key: share.splice_3_10.avi_splice_junctions.median
+  by:
+  - kind: phrase
+    doc: manuscript
+    phrase: The scores of AlphaGenome Atlas gave similar medians (S4 Table)
+- key: share.splice_3_10.avi_splice_junctions.genes
+  by:
+  - kind: phrase
+    doc: manuscript
+    phrase: The scores of AlphaGenome Atlas gave similar medians (S4 Table)
+- key: share.splice_11_50.pangolin_score.BAP1
+  by:
+  - kind: component
+    of: share.splice_11_50.pangolin_score.min
+    relation: min
+    with:
+    - share.splice_11_50.pangolin_score.BAP1
+    - share.splice_11_50.pangolin_score.PALB2
+    - share.splice_11_50.pangolin_score.SFPQ
+  - kind: component
+    of: share.splice_11_50.pangolin_score.max
+    relation: max
+    with:
+    - share.splice_11_50.pangolin_score.BAP1
+    - share.splice_11_50.pangolin_score.PALB2
+    - share.splice_11_50.pangolin_score.SFPQ
+- key: share.splice_11_50.pangolin_score.PALB2
+  by:
+  - kind: component
+    of: share.splice_11_50.pangolin_score.min
+    relation: min
+    with:
+    - share.splice_11_50.pangolin_score.BAP1
+    - share.splice_11_50.pangolin_score.PALB2
+    - share.splice_11_50.pangolin_score.SFPQ
+  - kind: component
+    of: share.splice_11_50.pangolin_score.max
+    relation: max
+    with:
+    - share.splice_11_50.pangolin_score.BAP1
+    - share.splice_11_50.pangolin_score.PALB2
+    - share.splice_11_50.pangolin_score.SFPQ
+- key: share.splice_11_50.pangolin_score.SFPQ
+  by:
+  - kind: component
+    of: share.splice_11_50.pangolin_score.min
+    relation: min
+    with:
+    - share.splice_11_50.pangolin_score.BAP1
+    - share.splice_11_50.pangolin_score.PALB2
+    - share.splice_11_50.pangolin_score.SFPQ
+  - kind: component
+    of: share.splice_11_50.pangolin_score.max
+    relation: max
+    with:
+    - share.splice_11_50.pangolin_score.BAP1
+    - share.splice_11_50.pangolin_score.PALB2
+    - share.splice_11_50.pangolin_score.SFPQ
+- key: ties.splice_3_10.spliceai_ds.max
+  by:
+  - kind: bound
+- key: ties.splice_3_10.pangolin_score.max
+  by:
+  - kind: bound
+- key: ties.splice_3_10.alphagenome.max
+  by:
+  - kind: bound
+- key: auroc.splice_1_2.spliceai_ds.median
+  by:
+  - kind: table
+- key: auroc.splice_1_2.pangolin_score.median
+  by:
+  - kind: table
+- key: auroc.splice_1_2.alphagenome.median
+  by:
+  - kind: table
+- key: auroc.splice_11_50.CTCF.spliceai_ds
+  by:
+  - kind: component
+    of: auroc.splice_11_50.CTCF.max
+    relation: max
+    with:
+    - auroc.splice_11_50.CTCF.spliceai_ds
+    - auroc.splice_11_50.CTCF.pangolin_score
+    - auroc.splice_11_50.CTCF.alphagenome
+- key: auroc.splice_11_50.CTCF.pangolin_score
+  by:
+  - kind: component
+    of: auroc.splice_11_50.CTCF.max
+    relation: max
+    with:
+    - auroc.splice_11_50.CTCF.spliceai_ds
+    - auroc.splice_11_50.CTCF.pangolin_score
+    - auroc.splice_11_50.CTCF.alphagenome
+- key: auroc.splice_11_50.CTCF.alphagenome
+  by:
+  - kind: component
+    of: auroc.splice_11_50.CTCF.max
+    relation: max
+    with:
+    - auroc.splice_11_50.CTCF.spliceai_ds
+    - auroc.splice_11_50.CTCF.pangolin_score
+    - auroc.splice_11_50.CTCF.alphagenome
+- key: canonical.lof_share.genes
+  by:
+  - kind: component
+    of: canonical.rho.genes
+    relation: equals
+    with:
+    - canonical.lof_share.genes
+  - kind: phrase
+    doc: manuscript
+    phrase: In these genes, 69–97% of the SNVs at canonical sites
+- key: canonical.lof_spread.genes
+  by:
+  - kind: component
+    of: canonical.rho.genes
+    relation: equals
+    with:
+    - canonical.lof_spread.genes
+  - kind: phrase
+    doc: manuscript
+    phrase: scattered to a similar extent, 11–46% of the same distance
+structure:
+  citation:
+    manuscript: 98
+  companion range:
+    manuscript: 2
+  cross-reference:
+    manuscript: 17
+  equation:
+    s1_text: 8
+  formula:
+    manuscript: 3
+    s1_text: 23
+  heading:
+    s1_text: 5
+  list:
+    manuscript: 14
+  name:
+    manuscript: 3
+  references:
+    manuscript: 1
+  region:
+    manuscript: 114
+    s1_text: 78
+  table marker:
+    manuscript: 8
+  zero of a difference:
+    manuscript: 2

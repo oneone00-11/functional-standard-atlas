@@ -12,9 +12,10 @@ One row per number:
   text        as the manuscript prints it (0.47, 52%, 1,458, none)
   definition  one sentence: the rows, the filter, what is computed
   sources     the files read, separated by "; "
-  section     where the manuscript uses it: abstract, author_summary, introduction,
-              results_1 ... results_8, discussion, methods, table_1, s1_text,
-              figure_N (several separated by "; ")
+  section     the part of the manuscript the row was first made for: abstract,
+              author_summary, introduction, results_1 ... results_8, discussion, methods,
+              table_1, s1_text, figure_N (several separated by "; "); where each number is
+              printed is given by config/manuscript_contexts.yaml (atlas.number_gate)
 
 Unless a row says otherwise: SNVs (population snv); the merged score of AlphaGenome
 Atlas (``avi``) in BRCA1 and RAD51C enters no quantity across genes
@@ -1593,6 +1594,9 @@ def summary(t: pd.DataFrame, chk: dict, bounds: dict, consts: dict, I: Inputs) -
         "definition": {
             "rows": "one per number the manuscript cites that no output holds as a value; "
                     "key, value (full precision), text (as printed), definition, sources, section",
+            "section": "the part of the manuscript the row was first made for; where each number "
+                       "is printed is given by config/manuscript_contexts.yaml, which the number "
+                       "gate (atlas.number_gate) reads",
             "filters": "SNVs; avi in BRCA1 and RAD51C in no quantity across genes; estimable = "
                        "estimable_neutral and neutral_in_range; medians and ranges across genes",
             "variance_scale": "a summary of the variance-scale ceiling (ceiling_v2) across genes "

@@ -10,7 +10,7 @@ export PYTHONPATH := src
 PYTHON ?= python3
 MIN_PY := 3.12
 
-.PHONY: setup fetch freeze test clean check-python artefacts check-numbers facts verify
+.PHONY: setup fetch freeze test clean check-python artefacts check-manuscript facts verify
 
 check-python:
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info[:2] >= (3, 12) else 1)' \
@@ -44,14 +44,12 @@ test:
 artefacts:
 	$(PY) -m atlas.artefact_manifest --write
 
-# Does every number in the manuscript come from pipeline output? Tokens with no
-# counterpart are reported and fail the run unless they are listed, with a
-# reason, in config/manuscript_number_whitelist.yaml.
-#     make check-numbers DOCX=path/to/manuscript.docx
-DOCX ?=
-check-numbers:
-	@test -n "$(DOCX)" || { echo "usage: make check-numbers DOCX=path/to/manuscript.docx"; exit 2; }
-	$(PY) -m atlas.check_manuscript_numbers "$(DOCX)" --verbose
+# Does every number of the manuscript and of S1 Text have its source? The gate
+# reads the text under manuscript/, the derived quantities, Tables 1 and 2 and
+# their keys tables, and the contexts in config/manuscript_contexts.yaml; it
+# reads no score matrix and calls no service.
+check-manuscript:
+	$(PY) -m atlas.number_gate
 
 # Counts the manuscript cites that live in no results/ file -- the guardrail
 # suite size above all. Without this a stale "102 guardrail tests" would match
@@ -62,6 +60,7 @@ facts:
 # Everything a delivered artefact has to satisfy.
 verify: test
 	$(PY) -m atlas.artefact_manifest --check
+	$(PY) -m atlas.number_gate
 	$(PY) -m atlas.pipeline_facts --check
 
 clean:

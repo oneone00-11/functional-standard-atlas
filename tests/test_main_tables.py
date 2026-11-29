@@ -15,6 +15,7 @@ from atlas import main_tables as mt  # noqa: E402
 from atlas import paths  # noqa: E402
 
 T1, T2, KEYS, MD = (paths.path(k) for k in ("table1", "table2", "table2_keys", "tables_preview"))
+KEYS1 = paths.path("table1_keys")
 
 
 def _tables():
@@ -102,5 +103,21 @@ def test_every_cell_of_table2_is_the_text_of_named_rows():
 def test_computed_again_the_same_bytes(tmp_path):
     _tables()
     assert mt.main(["--out", str(tmp_path)]) == 0
-    for p in (T1, T2, KEYS, MD):
+    for p in (T1, T2, KEYS, KEYS1, MD):
         assert (tmp_path / p.name).read_bytes() == p.read_bytes(), p.name
+
+
+def test_every_count_of_table1_is_the_text_of_its_row():
+    """table1_v6_keys.tsv names the row behind each of Table 1's counts (the SNVs of each
+    region, the predictors); its cell is the row's text and the table's cell."""
+    if not (KEYS1.exists() and T1.exists()):
+        pytest.skip(f"{KEYS1.name} not built in this checkout")
+    k = pd.read_csv(KEYS1, sep="\t", dtype=str, keep_default_na=False)
+    s = pd.read_csv(paths.path("manuscript_summaries"), sep="\t", dtype=str,
+                    keep_default_na=False).set_index("key")
+    t1, _ = _tables()
+    assert len(k) == t1.shape[0] * (t1.shape[1] + 1)
+    keyed = k[k["Keys"] != ""]
+    assert len(keyed) == 12 * 6
+    for r in keyed.itertuples(index=False):
+        assert r.Cell == s.at[r.Keys, "text"] == t1.at[r.Gene, r.Column], (r.Gene, r.Column)
