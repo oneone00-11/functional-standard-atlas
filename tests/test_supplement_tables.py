@@ -3,6 +3,7 @@ the workbook beside its text files, and the tables computed again give the deliv
 bytes."""
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -64,3 +65,75 @@ def test_computed_again_the_same_bytes(tmp_path):
     assert len(names) == 40 and names == sorted(p.name for p in tmp_path.iterdir())
     for name in names:
         assert (tmp_path / name).read_bytes() == (D / name).read_bytes(), name
+
+
+def _tsvs():
+    import pandas as pd
+    for f in sorted(_delivered().glob("S*_Table*.tsv")):
+        yield f, pd.read_csv(f, sep="\t", dtype=str, keep_default_na=False)
+
+
+def _description(n):
+    import openpyxl
+    wb = openpyxl.load_workbook(_delivered() / f"S{n}_Table.xlsx", read_only=True)
+    rows = [r for r in wb["Description"].iter_rows(values_only=True) if r and r[0]]
+    i = [k for k, r in enumerate(rows) if list(r[:4]) == st.HEADER][0]
+    return {r[0]: r[1] for r in rows[:i]}, [(r[0], r[1], r[3]) for r in rows[i + 1:]]
+
+
+def test_columns_and_values_carry_the_manuscripts_words():
+    from atlas import manuscript_names as mn
+    words = {"region": set(mn.VALUES["region"].values()),
+             "predictor": set(mn.VALUES["predictor"].values()),
+             "predictor_a": set(mn.PREDICTOR.values()), "predictor_b": set(mn.PREDICTOR.values()),
+             "gene_group": {"atlas", "additional"}, "error_model": {"neutral-variant", "deposited-error"},
+             "platform": {"stability platform", "other"}}
+    for f, t in _tsvs():
+        for c in t.columns:
+            assert not re.search(r"_v\d|_own|realisation", c), (f.name, c)
+            assert c not in ("model", "model_a", "model_b"), (f.name, c)
+            assert c != "stratum" or f.name == "S12_Table_audit.tsv", (f.name, c)
+            if c in words:
+                assert set(t[c]) - {""} <= words[c], (f.name, c, sorted(set(t[c]) - words[c])[:3])
+        if "group" in t.columns:
+            assert set(t["group"]) == {"human", "other natural targets", "stability platform"}, f.name
+
+
+def test_the_description_names_each_renamed_columns_source():
+    _, cols = _description(3)
+    origin = {c: o for _, c, o in cols}
+    assert origin["region"] == "stratum" and origin["gene_group"] == "group"
+    assert origin["ceiling_deposited"] == "ceiling_own" and origin["ceiling_variance"] == "ceiling_v2"
+    assert not origin["gene"]
+    _, cols = _description(12)
+    origin = {(sh, c): o for sh, c, o in cols}
+    assert origin[("rank_ceilings", "floor_rank")] == "floor_own"
+    assert origin[("ceilings", "group")] == "stratum" and not origin[("audit", "stratum")]
+
+
+def test_s1_names_the_predictors_as_the_manuscript_and_keeps_their_pipeline_ids():
+    from atlas.manuscript_names import PREDICTOR
+    from atlas.predictors import PREDICTORS
+    t = dict(_tsvs())[_delivered() / "S1_Table.tsv"]
+    assert list(t.columns[:2]) == ["predictor", "pipeline_id"]
+    assert sorted(t["pipeline_id"]) == sorted(PREDICTORS)
+    assert list(t["predictor"]) == [PREDICTOR[i] for i in t["pipeline_id"]]
+
+
+def test_s12_accounting_is_the_three_stages_by_group():
+    t = dict(_tsvs())[_delivered() / "S12_Table_accounting.tsv"].set_index("stage")
+    cols = ["human", "other_natural_targets", "stability_platform", "total"]
+    assert [list(t.loc[s, cols]) for s in ("Published", "With error information", "With a usable ceiling")] == [
+        ["1020", "160", "1623", "2803"], ["767", "77", "1608", "2452"], ["690", "50", "80", "820"]]
+    assert t.at["Published, a human target in any group", "total"] == "1281"
+    assert t.at["Of these, with error information", "total"] == "1027"
+
+
+def test_s14_is_gone_and_the_unions_sit_apart():
+    assert [fn.__name__ for fn in st.TABLES] == [f"s{n}" for n in range(1, 14)]
+    assert not list(_delivered().glob("S14_*"))
+    top3, _ = _description(3)
+    assert "TP53" not in top3["Rows"] and "the 9 genes with error information" in top3["Rows"]
+    top9, _ = _description(9)
+    assert "the additional genes" in top9["Rows"] and "external" not in top9["Rows"]
+

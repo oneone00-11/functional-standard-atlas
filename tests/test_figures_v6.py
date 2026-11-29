@@ -84,3 +84,48 @@ def test_the_legend_facts_name_every_figure():
     t = (_delivered() / "legend_facts.md").read_text(encoding="utf-8")
     for k in range(1, 7):
         assert f"## Fig {k}." in t
+
+
+def _summaries() -> pd.Series:
+    return pd.read_csv(paths.path("manuscript_summaries"), sep="\t", dtype=str,
+                       keep_default_na=False).set_index("key")
+
+
+def test_fig1b_draws_the_snvs_of_the_atlas_with_the_summaries_numbers():
+    """The coding and UTR violin holds the atlas genes' SNVs only (the additional genes'
+    coding SNVs, Fig 1A's hatched cells, are no part of the atlas); the numbers above the
+    violins are the derived quantities' texts and count the values drawn."""
+    s = _summaries()
+    f1 = pd.read_csv(_delivered() / "fig1_data.tsv", sep="\t", dtype=str, keep_default_na=False)
+    v = f1[(f1["panel"] == "B") & (f1["element"] == "value")]
+    atlas = {"BAP1", "BARD1", "BRCA1", "BRCA2", "PALB2", "RAD51C", "VHL"}
+    assert set(v[v["region"] == "coding_or_utr"]["gene"]) == atlas
+    lab = f1[(f1["panel"] == "B") & (f1["element"] == "label")].set_index("region")["label"]
+    n = v.groupby("region").size()
+    for r in ("coding_or_utr", "splice_1_2", "splice_3_10", "splice_11_50", "splice_deep"):
+        assert lab[r] == s.at[f"atlas.snvs_by_region.{r}", "text"], r
+        assert int(lab[r].replace(",", "")) == n[r], r
+    assert len(v) == int(s.at["atlas.snvs_all", "value"])
+
+
+def test_fig2b_follows_the_order_of_the_regions():
+    f2 = pd.read_csv(_delivered() / "fig2_data.tsv", sep="\t", low_memory=False)
+    b = f2[(f2["panel"] == "B") & (f2["element"] == "point")]
+    assert list(b.groupby("region")["x"].mean().sort_values().index) == [
+        "coding_or_utr", "splice_3_10", "splice_11_50"]
+    assert f2[(f2["panel"] == "B") & (f2["element"] == "label")]["label"].tolist() == [
+        "Coding and UTR (4 genes)", "3–10 bp (8 genes)", "11–50 bp (3 genes)"]
+
+
+def test_fig6a_segments_are_the_rows_of_the_derived_quantities():
+    s = _summaries()
+    f6 = pd.read_csv(_delivered() / "fig6_data.tsv", sep="\t", low_memory=False)
+    seg = f6[(f6["panel"] == "A") & (f6["element"] == "segment")]
+    keys = ["mavedb.published.{}", "mavedb.ceilings.candidates.{}", "mavedb.ceilings.ok.{}"]
+    for (stage, x), key in zip(seg.groupby("region", sort=False), keys):
+        for g, y in zip(x["group"], x["y"]):
+            assert int(y) == int(s.at[key.format(g), "value"]), (stage, g)
+    facts = (_delivered() / "legend_facts.md").read_text(encoding="utf-8")
+    assert "human score sets 1,020" in facts and "Human targets" not in facts
+    assert "51,487 in all" in facts
+
