@@ -77,9 +77,10 @@ NAMES: dict[str, str] = {
     "manuscript_summaries_summary": "manuscript_summaries_v1.json",
     "proteingym_rank": "proteingym_rank_v1.tsv",
     "proteingym_rank_summary": "proteingym_rank_v1.json",
-    # the two main tables and their Markdown preview (atlas.main_tables)
+    # the two main tables, the rows behind Table 2's cells, and a Markdown preview (atlas.main_tables)
     "table1": "table1_v6.tsv",
     "table2": "table2_v6.tsv",
+    "table2_keys": "table2_v6_keys.tsv",
     "tables_preview": "tables_v6_preview.md",
     # the six main figures (figures/v6/): a directory holding FigN.tif, FigN.pdf, FigN.png,
     # figN_data.tsv and legend_facts.md (the names inside: figures/v6/style.py)

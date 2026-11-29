@@ -20,19 +20,22 @@ Unless a row says otherwise: SNVs (population snv); the merged score of AlphaGen
 Atlas (``avi``) in BRCA1 and RAD51C enters no quantity across genes
 (``selection_overlap``, atlas.predictors.SELECTION_OVERLAP); a ceiling is estimable when
 ``estimable_neutral`` and ``neutral_in_range`` both hold; medians and ranges are across
-genes. Text is the full-precision value rounded once: decimal round-half-up on the exact
-decimal expansion of the stored value (a percentage multiplied by 100 first); negative
-numbers carry U+2212. Where the text states a bound ("at most 0.03", "at least 0.92"), the
-bound is the row's own text, and the statement must hold for the full-precision value
-(BOUNDS; checked on every run).
+genes; a summary of the variance-scale ceiling across genes takes every gene with error
+information in the region, whether or not the ceiling is estimable there. Text is the
+full-precision value rounded once: decimal round-half-up on the exact decimal expansion of
+the stored value (a percentage multiplied by 100 first); negative numbers carry U+2212;
+predictor names as atlas.manuscript_names writes them. Where the text states a bound ("at
+most 0.03", "at least 0.92"), the bound is the row's own text, and the statement must hold
+for the full-precision value (BOUNDS; checked on every run).
 
 The JSON beside the table records the definition, the checks, the bound statements and a
 section ``constants``: the source of every number of Materials and methods that is no row
 here, either a field of an output's record (named, not copied) or a constant of the code
 (its value read from the source file and checked against the number printed).
 
-Two further groups, for later steps: the SNVs of each gene in each region (Table 1),
-and sqrt(1 - q^3) at q = 0.5, 0.85 and 0.97 (S1 Text).
+Further groups, for the tables and figures: the SNVs of each gene in each region (Table
+1) and of the atlas in each region (Fig 1B); every number of Table 2 (section table_2);
+the counts the figures print; sqrt(1 - q^3) at q = 0.5, 0.85 and 0.97 (S1 Text).
 
 Usage (PYTHONPATH=src):
     python -m atlas.manuscript_summaries                # results/manuscript_summaries_v1.*
@@ -52,6 +55,7 @@ import pandas as pd
 
 from atlas import paths
 from atlas.evaluate import classify_region
+from atlas.manuscript_names import PREDICTOR as NAMES
 from atlas.predictors import SELECTION_OVERLAP
 
 COLUMNS = ["key", "value", "text", "definition", "sources", "section"]
@@ -63,8 +67,8 @@ ATLAS4 = ["avi", "avi_splice_sites", "avi_splice_site_usage", "avi_splice_juncti
 SPLICE7 = SPLICE3 + ATLAS4[1:] + ["avi"]       # the seven splice scores of the paired tests
 THRESHOLDS = ["d_syn_all", "d_ds_lt_0_2", "d_ds_lt_0_05", "d_ds_lt_0_02"]
 BINS = ["d_bins_3", "d_bins_8"]
-NAMES = {"spliceai_ds": "SpliceAI", "pangolin_score": "Pangolin", "alphagenome": "AlphaGenome",
-         "bayesdel_addaf": "BayesDel", "cadd": "CADD", "alphamissense": "AlphaMissense"}
+MAVEDB_GROUPS = ["human", "other_natural", "designed_stability"]
+FIG5_NONSENSE = ["RAD51D", "BRCA1"]     # the two genes whose nonsense SNVs Fig 5B draws
 SGE_TITLE = re.compile(r"SGE|saturation genome editing", re.I)
 NONUNIFORM_RATIO = 2.0    # nonsense scatter at least twice the neutral class's
 Q_VALUES = (0.5, 0.85, 0.97)
@@ -273,6 +277,26 @@ def composition(R: Rows, I: Inputs) -> None:
                   f"{g}, {r}: SNVs of the external score table", F("external_scores"),
                   "table_1; figure_1")
 
+    # the SNVs of the atlas in each region (Fig 1B): the atlas genes' SNVs, and in the
+    # intronic regions the additional genes' too (their coding and UTR SNVs serve the
+    # ceilings and the control classes only and are no part of the atlas)
+    if (e["stratum"] == "coding_or_utr").any():
+        raise ValueError("the external score table holds coding_or_utr SNVs")
+    for r in REGIONS:
+        n_core, n_ext = int((snv["region"] == r).sum()), int((e["stratum"] == r).sum())
+        if r == "coding_or_utr":
+            d = (f"SNVs of the atlas at {r}: the atlas genes' SNVs of the score matrix "
+                 f"({n_core:,}); the additional genes' coding and UTR SNVs are no part of it")
+            src = F("score_matrix")
+        else:
+            d = (f"SNVs of the atlas at {r}: the atlas genes' ({n_core:,}, score matrix) and "
+                 f"the additional genes' ({n_ext:,}, external score table)")
+            src = [F("score_matrix"), F("external_scores")]
+        R.add(f"atlas.snvs_by_region.{r}", n_core + n_ext, cnt(n_core + n_ext), d, src, "figure_1")
+    R.add("atlas.snvs_all", len(snv) + len(e), cnt(len(snv) + len(e)),
+          f"SNVs of the atlas: the atlas genes' {len(snv):,} SNVs and the additional genes' "
+          f"{len(e):,} intronic SNVs", [F("score_matrix"), F("external_scores")], "figure_1")
+
 
 # --------------------------------------------------------------------------------------
 # results 2: rank correlation by region
@@ -348,9 +372,37 @@ def selftest(R: Rows, I: Inputs) -> None:
           dec(z["estimate_mean"].min()), d + ", the lowest", src, "results_3")
     R.add("selftest.no_effect.estimate_mean.max", float(z["estimate_mean"].max()),
           dec(z["estimate_mean"].max()), d + ", the highest", src, "results_3")
+    # the settings: each pattern of true values (the record's cases) with each error
+    # distribution (its errors)
+    kt = I.json("rank_ceiling_selftest_summary")["selftest"]["known_truth"]
+    cases, errors = list(kt["cases"]), list(kt["errors"])
+    if (sorted(k["case"].unique()) != sorted(cases) or sorted(k["error"].unique()) != sorted(errors)
+            or len(k) != len(cases) * len(errors)):
+        raise ValueError("self-test: the table's settings are not the record's cases x errors")
+    src2 = [src, F("rank_ceiling_selftest_summary")]
+    R.add("selftest.settings", len(k), cnt(len(k)),
+          f"self-test with known truth: settings, the rows of part known_truth (each pattern of "
+          f"true values with each of the {len(errors)} error distributions, "
+          f"selftest.known_truth.errors: {', '.join(errors)})", src2, "methods")
+    R.add("selftest.patterns", len(cases), cnt(len(cases)),
+          "self-test with known truth: patterns of true values, selftest.known_truth.cases ("
+          + ", ".join(cases) + ")", src2, "methods")
+    kinds = {"sparse": [c for c in cases if c.startswith("sparse_")],
+             "continuous": [c for c in cases if c == "continuous"],
+             "absent": [c for c in cases if c.startswith("no_effect")]}
+    if sorted(c for v in kinds.values() for c in v) != sorted(cases):
+        raise ValueError(f"self-test: a pattern of no kind: {cases}")
+    for kind, cs in kinds.items():
+        R.add(f"selftest.patterns.{kind}", len(cs), cnt(len(cs)),
+              f"self-test with known truth: patterns whose effects are {kind} ("
+              + ", ".join(cs) + "; selftest.known_truth.case_text)", src2, "methods")
     w = k[_true(k["signal"])]
     d = "self-test with known truth, the settings with signal (truth >= 0.25)"
-    R.add("selftest.signal.cases", len(w), cnt(len(w)), d + ": rows", src, "results_3")
+    R.add("selftest.signal.cases", len(w), cnt(len(w)), d + ": rows", src, "results_3; methods")
+    n0 = int((~_true(k["signal"])).sum())
+    R.add("selftest.no_signal.cases", n0, cnt(n0),
+          "self-test with known truth, the settings without signal (truth below 0.25): rows", src,
+          "methods")
     R.add("selftest.signal.mean_bias.min", float(w["mean_bias"].min()), dec(w["mean_bias"].min()),
           d + ": mean_bias, the lowest", src, "s1_text")
     R.add("selftest.signal.mean_bias.max", float(w["mean_bias"].max()), dec(w["mean_bias"].max()),
@@ -433,11 +485,13 @@ def ceilings(R: Rows, I: Inputs) -> None:
         cells[s] = x
         c = x["ceiling_neutral"]
         d = f"ceiling (neutral model) at {s}, estimable genes"
-        sec = "results_4"
+        sec = "results_4; table_2"
         R.add(f"ceiling.{s}.genes", len(x), cnt(len(x)), d + ": genes", src, sec)
         R.add(f"ceiling.{s}.median", float(c.median()), dec(c.median()), d + ": median", src, sec)
-        R.add(f"ceiling.{s}.min", float(c.min()), dec(c.min()), d + ": the lowest", src, "figure_4")
-        R.add(f"ceiling.{s}.max", float(c.max()), dec(c.max()), d + ": the highest", src, "figure_4")
+        R.add(f"ceiling.{s}.min", float(c.min()), dec(c.min()), d + ": the lowest", src,
+              "figure_4; table_2")
+        R.add(f"ceiling.{s}.max", float(c.max()), dec(c.max()), d + ": the highest", src,
+              "figure_4; table_2")
     both = pd.concat(cells.values())["ceiling_neutral"]
     d = "ceiling (neutral model), coding_or_utr and splice_3_10 together, estimable cells"
     R.add("ceiling.coding_and_3_10.min", float(both.min()), dec(both.min()), d + ": the lowest",
@@ -449,23 +503,43 @@ def ceilings(R: Rows, I: Inputs) -> None:
     R.add("ceiling.coding_and_3_10.max_about", float(both.max()), dec(both.max(), 1),
           d + ": the highest, to one decimal", src, "discussion")
 
-    # the variance scale on the same genes
+    # the variance scale: in each region, every gene with error information there (its
+    # main SNV row), whether or not the ceiling is estimable
+    sections = {"coding_or_utr": ("table_2", "results_4; table_2", "figure_4; table_2"),
+                "splice_1_2": ("table_2", "table_2", "table_2"),
+                "splice_3_10": ("table_2", "results_4; table_2", "figure_4; table_2"),
+                "splice_11_50": ("results_4; table_2", "results_4; table_2", "table_2"),
+                "splice_deep": ("table_2", "table_2", "table_2")}
     var = {}
-    for s in ("coding_or_utr", "splice_3_10"):
-        g = set(cells[s]["gene"])
-        x = lay[(lay["stratum"] == s) & lay["gene"].isin(g)]["ceiling_v2"]
-        var[s] = x
-        d = f"variance-scale ceiling (ceiling_v2) at {s}, on the {len(g)} genes estimable there"
-        R.add(f"variance.{s}.median", float(x.median()), dec(x.median()), d + ": median", src,
-              "results_4")
-        R.add(f"variance.{s}.min", float(x.min()), dec(x.min()), d + ": the lowest", src, "figure_4")
-        R.add(f"variance.{s}.max", float(x.max()), dec(x.max()), d + ": the highest", src, "figure_4")
-    v = pd.concat(var.values())
-    d = "variance-scale ceiling, coding_or_utr and splice_3_10 together, the same cells"
+    for s in REGIONS:
+        x = lay[lay["stratum"] == s]
+        if x["ceiling_v2"].isna().any():
+            raise ValueError(f"a main row at {s} without a variance-scale ceiling")
+        v = x["ceiling_v2"]
+        var[s] = v
+        d = (f"variance-scale ceiling (ceiling_v2) at {s}, the {len(x)} genes with error "
+             f"information there, estimable or not")
+        sec_n, sec_med, sec_range = sections[s]
+        R.add(f"variance.{s}.genes", len(x), cnt(len(x)), d + ": genes", src, sec_n)
+        R.add(f"variance.{s}.median", float(v.median()), dec(v.median()), d + ": median", src,
+              sec_med)
+        R.add(f"variance.{s}.min", float(v.min()), dec(v.min()), d + ": the lowest", src, sec_range)
+        R.add(f"variance.{s}.max", float(v.max()), dec(v.max()), d + ": the highest", src, sec_range)
+    v = pd.concat([var["coding_or_utr"], var["splice_3_10"]])
+    d = ("variance-scale ceiling, coding_or_utr and splice_3_10 together, every gene with error "
+         "information in each")
     R.add("variance.coding_and_3_10.min", float(v.min()), dec(v.min()), d + ": the lowest", src,
           "abstract; results_4")
     R.add("variance.coding_and_3_10.max", float(v.max()), dec(v.max()), d + ": the highest", src,
           "abstract")
+
+    # the canonical splice sites: outside the neutral-variant model's range
+    x = lay[lay["stratum"] == "splice_1_2"]
+    n_in = int(_true(x["neutral_in_range"]).sum())
+    R.add("ceiling.splice_1_2.in_range", n_in,
+          "Outside the model's range" if n_in == 0 else cnt(n_in),
+          f"ceiling (neutral model) at splice_1_2: genes whose set lies within the model's range "
+          f"(neutral_in_range), of the {len(x)} with error information", src, "table_2")
 
     # further from the splice site
     x = lay[lay["stratum"] == "splice_11_50"]
@@ -474,30 +548,32 @@ def ceilings(R: Rows, I: Inputs) -> None:
     R.add("ceiling.splice_11_50.genes", len(x), cnt(len(x)), d + ": genes with error information",
           src, "abstract; results_4")
     R.add("ceiling.splice_11_50.estimable", len(e), cnt(len(e)),
-          d + ": estimable genes (" + ", ".join(sorted(e["gene"])) + ")", src, "abstract; results_4")
+          d + ": estimable genes (" + ", ".join(sorted(e["gene"])) + ")", src,
+          "abstract; results_4; table_2")
     R.add("ceiling.splice_11_50.not_estimable", len(x) - len(e), cnt(len(x) - len(e)),
           d + ": genes not estimable", src, "results_4")
+    R.add("ceiling.splice_11_50.median", float(e["ceiling_neutral"].median()),
+          dec(e["ceiling_neutral"].median()), d + ": estimable genes, median", src, "table_2")
     R.add("ceiling.splice_11_50.min", float(e["ceiling_neutral"].min()),
-          dec(e["ceiling_neutral"].min()), d + ": estimable genes, the lowest", src, "results_4")
+          dec(e["ceiling_neutral"].min()), d + ": estimable genes, the lowest", src,
+          "results_4; table_2")
     R.add("ceiling.splice_11_50.max", float(e["ceiling_neutral"].max()),
-          dec(e["ceiling_neutral"].max()), d + ": estimable genes, the highest", src, "results_4")
+          dec(e["ceiling_neutral"].max()), d + ": estimable genes, the highest", src,
+          "results_4; table_2")
     b = x[x["gene"] == "BARD1"].iloc[0]
     R.add("ceiling.BARD1.splice_11_50.lower_bound", float(b["ceiling_neutral_lo"]),
           dec(b["ceiling_neutral_lo"]), "BARD1, splice_11_50: the lower bound of the ceiling's "
           "95% interval", src, "results_4")
     R.add("ceiling.BARD1.splice_11_50.floor", float(b["floor_neutral"]), dec(b["floor_neutral"]),
           "BARD1, splice_11_50: the no-signal floor", src, "results_4")
-    v = x["ceiling_v2"]
-    R.add("variance.splice_11_50.median", float(v.median()), dec(v.median()),
-          f"variance-scale ceiling at splice_11_50 across the {v.notna().sum()} genes: median",
-          src, "results_4")
-    R.add("variance.splice_11_50.genes", int(v.notna().sum()), cnt(v.notna().sum()),
-          "variance-scale ceiling at splice_11_50: genes", src, "results_4")
     x = lay[lay["stratum"] == "splice_deep"]
     R.add("ceiling.splice_deep.genes", len(x), cnt(len(x)),
           "ceiling (neutral model) beyond 50 bp: genes with a row", src, "results_4")
     R.add("ceiling.splice_deep.estimable", int(x["entering"].sum()), word(int(x["entering"].sum())),
           "ceiling (neutral model) beyond 50 bp: estimable genes", src, "abstract; results_4")
+    R.add("ceiling.splice_deep.estimable_count", int(x["entering"].sum()),
+          cnt(int(x["entering"].sum())),
+          "the same as a count (Table 2 prints the number)", src, "table_2")
 
 
 def sensitivity(R: Rows, I: Inputs) -> None:
@@ -557,7 +633,7 @@ def shares(R: Rows, I: Inputs) -> None:
     for p in SPLICE3 + ATLAS4:
         y = s[s["model"] == p]["realisation_neutral"]
         d = f"rho / ceiling (realisation_neutral) at splice_3_10, {p}, estimable genes"
-        sec = "results_5" if p in SPLICE3 else "results_5; s4_table"
+        sec = "results_5; table_2" if p in SPLICE3 else "results_5; s4_table"
         R.add(f"share.splice_3_10.{p}.median", float(y.median()), dec(y.median()), d + ": median",
               src, sec)
         R.add(f"share.splice_3_10.{p}.genes", len(y), cnt(len(y)), d + ": genes", src, sec)
@@ -589,10 +665,11 @@ def shares(R: Rows, I: Inputs) -> None:
         "realisation_neutral"].median().sort_values(ascending=False)
     d = (f"rho / ceiling at coding_or_utr on the {len(g4)} atlas genes with error information "
          f"({', '.join(g4)})")
-    R.add("share.coding_or_utr.genes", len(g4), cnt(len(g4)), d + ": genes", src, "results_5")
+    R.add("share.coding_or_utr.genes", len(g4), cnt(len(g4)), d + ": genes", src,
+          "results_5; table_2")
     for p in ("bayesdel_addaf", "cadd", "alphamissense"):
         R.add(f"share.coding_or_utr.{p}.median", float(meds[p]), dec(meds[p]),
-              d + f": {p}, median", src, "results_5")
+              d + f": {p}, median", src, "results_5; table_2")
     R.add("share.coding_or_utr.highest", NAMES.get(meds.index[0], meds.index[0]),
           NAMES.get(meds.index[0], meds.index[0]),
           d + ": the predictor with the highest median, over predictors scored in all of them",
@@ -614,6 +691,12 @@ def shares(R: Rows, I: Inputs) -> None:
           dec(s["realisation_neutral"].min()), d + ": the lowest", src, "results_5")
     R.add("share.splice_11_50.splice3.max", float(s["realisation_neutral"].max()),
           dec(s["realisation_neutral"].max()), d + ": the highest", src, "results_5")
+    for p in SPLICE3:
+        y = s[s["model"] == p]["realisation_neutral"]
+        d = f"rho / ceiling (realisation_neutral) at splice_11_50, {p}, estimable genes"
+        R.add(f"share.splice_11_50.{p}.median", float(y.median()), dec(y.median()),
+              d + ": median", src, "table_2")
+        R.add(f"share.splice_11_50.{p}.genes", len(y), cnt(len(y)), d + ": genes", src, "table_2")
     pg = s[s["model"] == "pangolin_score"].set_index("gene")["realisation_neutral"]
     for g, v in pg.items():
         R.add(f"share.splice_11_50.pangolin_score.{g}", float(v), dec(v),
@@ -643,9 +726,9 @@ def aurocs(R: Rows, I: Inputs) -> None:
         d = f"AUROC against the functional calls at {s}, the three splice predictors"
         for p in SPLICE3:
             R.add(f"auroc.{s}.{p}.median", float(meds[p]), dec(meds[p]), d + f": {p}, median",
-                  src, "figure_2" if s != "splice_1_2" else "results_6")
+                  src, ("figure_2" if s != "splice_1_2" else "results_6") + "; table_2")
         R.add(f"auroc.{s}.genes", int(genes.iloc[0]), cnt(genes.iloc[0]),
-              d + ": genes with both classes of at least 10 variants", src, sec)
+              d + ": genes with both classes of at least 10 variants", src, sec + "; table_2")
         R.add(f"auroc.{s}.medians.min", float(meds.min()), dec(meds.min()),
               d + ": the medians, the lowest", src, sec)
         R.add(f"auroc.{s}.medians.max", float(meds.max()), dec(meds.max()),
@@ -757,6 +840,10 @@ def controls(R: Rows, I: Inputs) -> None:
     for g in ("BRCA1", "BRCA2"):
         v = float(cc[cc["gene"] == g]["spread_ratio"].iloc[0])
         R.add(f"controls.spread_ratio.{g}", v, dec(v, 1), f"{g}: spread_ratio", src, "results_6")
+    for g in FIG5_NONSENSE:
+        n = int(cc[cc["gene"] == g]["n_nonsense"].iloc[0])
+        R.add(f"controls.n_nonsense.{g}", n, cnt(n),
+              f"{g}: SNVs of the nonsense class (n_nonsense; the SNVs Fig 5B draws)", src, "figure_5")
     R.add("controls.sd_nonsense_over_gap.min", float(ten["sd_nonsense_over_gap"].min()),
           pct(ten["sd_nonsense_over_gap"].min()), d + ": sd_nonsense_over_gap, the lowest", src,
           "results_6")
@@ -824,19 +911,53 @@ def mavedb(R: Rows, I: Inputs) -> None:
     src = F("mavedb_survey")
     ok = sv["permits"].isin(["errors", "replicates"])
     R.add("mavedb.published", len(sv), cnt(len(sv)), "published MaveDB score sets: the rows of "
-          "the survey", src, "results_8")
+          "the survey", src, "results_8; figure_6")
     R.add("mavedb.permit", int(ok.sum()), cnt(ok.sum()),
           "score sets with a per-variant error column or replicates that reproduce the score "
-          "(permits errors or replicates)", src, "results_8")
+          "(permits errors or replicates)", src, "results_8; figure_6")
     R.add("mavedb.permit_share", float(ok.mean()), pct(ok.mean()), "the same over all published",
           src, "results_8")
     hu = _true(sv["human"])
-    R.add("mavedb.human", int(hu.sum()), cnt(hu.sum()), "human score sets (human)", src,
-          "results_8")
+    R.add("mavedb.human", int(hu.sum()), cnt(hu.sum()),
+          "score sets with a human target (human), in every group: the human targets of the "
+          "stability platform included", src, "s12_table")
     R.add("mavedb.human_permit", int((hu & ok).sum()), cnt((hu & ok).sum()),
-          "human score sets that permit an estimate", src, "results_8")
+          "of these, score sets with error information (the platform's human targets included)",
+          src, "s12_table")
     R.add("mavedb.human_permit_share", float((hu & ok).sum() / hu.sum()),
-          pct((hu & ok).sum() / hu.sum()), "the same over the human score sets", src, "results_8")
+          pct((hu & ok).sum() / hu.sum()),
+          "the same over all score sets with a human target (the platform's included)", src,
+          "s12_table")
+
+    # the three groups: the stability platform, whatever the target; otherwise human score
+    # sets (a human target); otherwise score sets of other natural targets
+    grp = pd.Series(np.where(sv["platform"].astype(str) == "designed_stability", "designed_stability",
+                             np.where(hu, "human", "other_natural")), index=sv.index)
+    cand = I.tsv("mavedb_ceilings")
+    if (len(cand) != int(ok.sum())
+            or dict(zip(sv.loc[ok, "urn"], grp[ok])) != dict(zip(cand["urn"], cand["stratum"]))):
+        raise ValueError("the survey's groups differ from mavedb_ceilings_v2's strata")
+    R.add("mavedb.groups", len(MAVEDB_GROUPS), cnt(len(MAVEDB_GROUPS)),
+          "groups the score sets are summarised in: the stability platform (platform "
+          "designed_stability, whatever the target), human score sets (otherwise a human target), "
+          "score sets of other natural targets (the rest); the strata of mavedb_ceilings_v2.tsv",
+          [src, F("mavedb_ceilings")], "methods")
+    pub = grp.value_counts()
+    words = {"human": "human score sets (a human target, outside the stability platform)",
+             "other_natural": "score sets of other natural targets (outside the platform)",
+             "designed_stability": "score sets of the stability platform"}
+    for g in MAVEDB_GROUPS:
+        R.add(f"mavedb.published.{g}", int(pub[g]), cnt(pub[g]), "published " + words[g], src,
+              ("results_8; " if g != "other_natural" else "") + "figure_6; s12_table")
+    share = float(pub["designed_stability"] / len(sv))
+    R.add("mavedb.published.designed_stability_share", share,
+          "more than half" if share > 0.5 else pct(share),
+          "published score sets of the stability platform over all published", src, "results_8")
+    n_hc = int((grp[ok] == "human").sum())
+    R.add("mavedb.ceilings.candidates.human_share", n_hc / int(pub["human"]),
+          pct(n_hc / int(pub["human"])),
+          "human score sets with error information (the ceiling candidates of the group human) "
+          "over the published human score sets", [src, F("mavedb_ceilings")], "results_8")
     md = I.tsv("mavedb_metadata")
     last = str(md["published_date"].max())
     y, mo, dd = (int(t) for t in last.split("-"))
@@ -876,19 +997,22 @@ def mavedb(R: Rows, I: Inputs) -> None:
     c = I.tsv("mavedb_ceilings")
     src = F("mavedb_ceilings")
     tab = pd.crosstab(c["status"], c["stratum"])
-    cited = {("ok", "human"), ("ok", "other_natural"), ("ok", "designed_stability"),
-             ("suspicious", "designed_stability")}
     for st in tab.index:
         for g in tab.columns:
+            if st == "ok":
+                sec = "results_8; figure_6; s12_table"
+            elif (st, g) == ("suspicious", "designed_stability"):
+                sec = "results_8; s12_table"
+            else:
+                sec = "s12_table"
             R.add(f"mavedb.ceilings.{st}.{g}", int(tab.loc[st, g]), cnt(tab.loc[st, g]),
-                  f"ceiling candidates with status {st} in the group {g}", src,
-                  "results_8; s12_table" if (st, g) in cited else "s12_table")
+                  f"ceiling candidates with status {st} in the group {g}", src, sec)
     for g in tab.columns:
         R.add(f"mavedb.ceilings.candidates.{g}", int(tab[g].sum()), cnt(tab[g].sum()),
-              f"ceiling candidates in the group {g}", src,
-              "results_8; s12_table" if g != "other_natural" else "s12_table")
+              f"ceiling candidates in the group {g}: its score sets with error information", src,
+              ("results_8; " if g != "other_natural" else "") + "figure_6; s12_table")
     R.add("mavedb.ceilings.ok", int(tab.loc["ok"].sum()), cnt(tab.loc["ok"].sum()),
-          "score sets with a usable ceiling (status ok)", src, "results_8")
+          "score sets with a usable ceiling (status ok)", src, "results_8; figure_6")
     okc = c[c["status"] == "ok"]
     R.add("mavedb.ceilings.sd_as_se", int((okc["method"] == "sd_as_se").sum()),
           cnt((okc["method"] == "sd_as_se").sum()),
@@ -960,6 +1084,7 @@ BOUNDS = {   # key: (relation, bound: "text" or a number, the statement)
     "canonical.spliceai_median.min": (">=", "text", "the median SpliceAI delta score was at least 0.92 in every gene"),
     "auroc.splice_11_50.CTCF.max": ("<", 0.5, "CTCF ... with AUROCs below 0.5 at 11-50 bp"),
     "canonical.sensitivity.lof_share.min": (">", 0.5, "more than half of these SNVs scored at the loss-of-function level"),
+    "mavedb.published.designed_stability_share": (">", 0.5, "More than half of the published score sets, 1,623, came from a single protein-stability platform"),
 }
 OPS = {"<=": lambda a, b: a <= b, "<": lambda a, b: a < b, ">=": lambda a, b: a >= b,
        ">": lambda a, b: a > b}
@@ -1019,6 +1144,11 @@ CODE = [
     ("16", "the window of the older AlphaGenome definition, 2**14 bp (16 kb)", "models/alphagenome/score.py",
      r"^DEFAULT_WIDTH = 2\*\*14  # (\d+) kb", "DEFAULT_WIDTH", None),
     ("30", "the least SNVs scored for a rho", "src/atlas/evaluate_ext.py", r"^MIN_N = (\d+)$", "MIN_N", None),
+    ("30", "the least SNVs of a gene-by-region set for a ceiling", "src/atlas/reliability.py",
+     r"^MIN_N = (\d+)$", "MIN_N", None),
+    ("30", "the same for the additional genes: the constant imported from atlas.reliability",
+     "src/atlas/external_reliability.py", r"^from atlas\.reliability import \((MIN_N),", "MIN_N",
+     "import:src/atlas/reliability.py"),
     ("2", "the least genes for a pooled rho", "src/atlas/evaluate_ext.py", r"if len\(use\) >= (\d+):",
      "literal in pooled_row", None),
     ("0", "a negative mean taken as 0 (the rank-scale ceiling)", "src/atlas/rank_ceiling.py",
@@ -1070,8 +1200,9 @@ OUTPUT = [
     ("10", "simulated remeasurements, resamples and null data sets", "reliability_summary", "definition.rank_ceiling.remeasure_repeats.resample", "value"),
     ("0.5", "the neutral-variant model's range: lof_share at most 0.5 (more than half: out of range)",
      "reliability_summary", "definition.neutral_range", "in_text"),
-    ("5", "self-test settings", "rank_ceiling_selftest_summary", "selftest.known_truth.cases", "count"),
     ("8", "self-test data sets per setting", "rank_ceiling_selftest_summary", "selftest.known_truth.data_sets", "value"),
+    ("30", "a ceiling: at least 30 SNVs in the set (the fourth generation's cells are the second's main rows)",
+     "reliability_v2.json", "definition.min_n", "value"),
     ("0.25", "self-test: settings with signal have a true ceiling of at least 0.25",
      "rank_ceiling_selftest_summary", "selftest.known_truth.acceptance", "in_text"),
     ("0.05", "self-test: the mean bias within +-0.05", "rank_ceiling_selftest_summary", "selftest.known_truth.acceptance", "in_text"),
@@ -1118,6 +1249,11 @@ def constants(I: Inputs) -> dict:
         src = (paths.REPO / rel).read_text(encoding="utf-8")
         m = re.search(pattern, src, flags=re.M)
         got = m.group(1) if m else None
+        if got is not None and how and how.startswith("import:"):
+            # the file imports the constant: its value is the defining file's
+            home = (paths.REPO / how.split(":", 1)[1]).read_text(encoding="utf-8")
+            d = re.search(rf"^{re.escape(name)} = (\d+)$", home, flags=re.M)
+            got = d.group(1) if d else None
         if got is not None and how == "two_sided":
             got = pct(1 - 2 * float(got))
         elif got is not None and how == "two_sided_percent":
@@ -1138,7 +1274,10 @@ def constants(I: Inputs) -> dict:
             pr = I.tsv(key).set_index("predictor")
             ok = "1-Mb" in str(pr.at["AlphaGenome", "version_or_resource"])
         else:
-            v = _field(I.json(key), field)
+            # a key of atlas.paths, or the file name of an earlier generation's record
+            rec = (json.loads((I.results / key).read_text()) if key.endswith(".json")
+                   else I.json(key))
+            v = _field(rec, field)
             if how == "value":
                 ok = float(v) == n
             elif how == "percent":
@@ -1151,7 +1290,8 @@ def constants(I: Inputs) -> dict:
                 ok = n in _numbers(str(v))
             elif how == "z_1.96":
                 ok = "1.96" in str(v)
-        out.append({"number": number, "meaning": meaning, "file": paths.name(key), "field": field,
+        out.append({"number": number, "meaning": meaning,
+                    "file": key if key.endswith(".json") else paths.name(key), "field": field,
                     "resolved": bool(ok)})
     return {"note": "the numbers of Materials and methods that are no row of the table; a code "
                     "constant carries its value as read from the source, an output field is "
@@ -1181,6 +1321,19 @@ def build(results: Path = paths.RESULTS) -> pd.DataFrame:
     return R.frame()
 
 
+def accounting_agrees(v: pd.Series, I: Inputs) -> bool:
+    """The counts mavedb_accounting_v2.tsv also holds: the human candidates and their usable
+    ceilings, all candidates and all usable ceilings."""
+    ac = I.tsv("mavedb_accounting").set_index("metric")["count"]
+    return (int(ac["paper counting class: human ceiling candidates"])
+            == int(v["mavedb.ceilings.candidates.human"])
+            and int(ac["ceilings computed (paper class)"]) == int(v["mavedb.ceilings.ok.human"])
+            and int(ac["ceiling candidates, all deposits"]) == int(v["mavedb.permit"])
+            and int(ac["ceilings computed, all deposits"]) == int(v["mavedb.ceilings.ok"])
+            and int(ac["human score sets"]) == int(v["mavedb.human"])
+            and int(ac["human permitting an estimate"]) == int(v["mavedb.human_permit"]))
+
+
 def checks(t: pd.DataFrame, I: Inputs) -> dict:
     """Consistency of the inputs the rows rest on, the bound statements, the constants."""
     v = t.set_index("key")["value"]
@@ -1196,6 +1349,18 @@ def checks(t: pd.DataFrame, I: Inputs) -> dict:
         == int(v["atlas.snvs_core"]),
         "snv_counts_external_intronic_sum": int(t[t["key"].str.match(ext)]["value"].astype(int).sum())
         == int(v["atlas.snvs_external"]),
+        "snvs_by_region_sum": int(t[t["key"].str.match(r"atlas\.snvs_by_region\.")]["value"]
+                                  .astype(int).sum()) == int(v["atlas.snvs_all"])
+        == int(v["atlas.snvs_core"]) + int(v["atlas.snvs_external"]),
+        "mavedb_groups_sum": (
+            sum(int(v[f"mavedb.published.{g}"]) for g in MAVEDB_GROUPS) == int(v["mavedb.published"])
+            and sum(int(v[f"mavedb.ceilings.candidates.{g}"]) for g in MAVEDB_GROUPS)
+            == int(v["mavedb.permit"])
+            and sum(int(v[f"mavedb.ceilings.ok.{g}"]) for g in MAVEDB_GROUPS)
+            == int(v["mavedb.ceilings.ok"])),
+        "mavedb_accounting_agrees": accounting_agrees(v, I),
+        "selftest_settings": int(v["selftest.settings"]) == int(v["selftest.signal.cases"])
+        + int(v["selftest.no_signal.cases"]),
     }
     b = bound_checks(t, I)
     c = constants(I)
@@ -1223,6 +1388,16 @@ def summary(t: pd.DataFrame, chk: dict, bounds: dict, consts: dict, I: Inputs) -
                     "key, value (full precision), text (as printed), definition, sources, section",
             "filters": "SNVs; avi in BRCA1 and RAD51C in no quantity across genes; estimable = "
                        "estimable_neutral and neutral_in_range; medians and ranges across genes",
+            "variance_scale": "a summary of the variance-scale ceiling (ceiling_v2) across genes "
+                              "takes every gene with error information in the region (its main "
+                              "SNV row), whether or not the ceiling is estimable there",
+            "names": "predictors as the manuscript names them (atlas.manuscript_names.PREDICTOR)",
+            "mavedb_groups": "the stability platform (the survey's platform designed_stability), "
+                             "whatever the target; otherwise human score sets (a human target); "
+                             "otherwise score sets of other natural targets. The same as "
+                             "mavedb_ceilings_v2's stratum for every candidate (checked). "
+                             "mavedb.human and its two companions count every human target, the "
+                             "platform's included (S12 Table only)",
             "text": "the full-precision value rounded once: decimal round-half-up "
                     "(decimal.ROUND_HALF_UP) on the exact decimal expansion of the stored value, "
                     "with no intermediate rounding; a percentage is the value multiplied by 100, "

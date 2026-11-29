@@ -14,7 +14,7 @@ sys.path.insert(0, str(REPO / "src"))
 from atlas import main_tables as mt  # noqa: E402
 from atlas import paths  # noqa: E402
 
-T1, T2, MD = (paths.path(k) for k in ("table1", "table2", "tables_preview"))
+T1, T2, KEYS, MD = (paths.path(k) for k in ("table1", "table2", "table2_keys", "tables_preview"))
 
 
 def _tables():
@@ -42,16 +42,20 @@ def test_table1():
 def test_table2():
     _, t2 = _tables()
     assert list(t2.index) == [mt.REGION_LABEL[r] for r in mt.REGIONS]
-    assert t2.at["3–10 bp", "Ceiling, median (range)"] == "0.674 (0.469–0.763)"
-    assert t2.at["Coding and UTR", "Variance-scale ceiling, median (range)"] == "0.948 (0.889–0.992)"
-    assert t2.at["±1–2 bp", "Ceiling, median (range)"] == "Outside the model's range (8 genes)"
-    assert t2.at[">50 bp", "Ceiling, median (range)"] == "0 / 4 estimable"
-    assert t2.at["11–50 bp", "AUROC, median (genes): Pangolin"] == "0.776 (7)"
-    assert t2.at["Coding and UTR", "ρ / ceiling, median (genes): 1"] == "BayesDel 0.579 (4)"
+    assert t2.at["3–10 bp", "Ceiling, median (range)"] == "0.67 (0.47–0.76)"
+    assert t2.at["3–10 bp", "Variance-scale ceiling, median (range)"] == "0.93 (0.88–0.99)"
+    assert t2.at["Coding and UTR", "Variance-scale ceiling, median (range)"] == "0.95 (0.89–0.99)"
+    assert t2.at["±1–2 bp", "Ceiling, median (range)"] == "Outside the model's range"
+    assert t2.at["±1–2 bp", "Genes with an estimable ceiling"] == "—"
+    assert t2.at[">50 bp", "Genes with an estimable ceiling"] == "0"
+    assert t2.at[">50 bp", "Ceiling, median (range)"] == "—"
+    assert t2.at["11–50 bp", "AUROC, median (genes): Pangolin"] == "0.78 (7)"
+    assert t2.at["Coding and UTR", "AUROC, median (genes): SpliceAI"] == "—"
+    assert t2.at["Coding and UTR", "ρ / ceiling, median (genes): 1"] == "BayesDel 0.58 (4)"
 
 
 def test_computed_again_the_same_bytes(tmp_path):
     _tables()
     assert mt.main(["--out", str(tmp_path)]) == 0
-    for p in (T1, T2, MD):
+    for p in (T1, T2, KEYS, MD):
         assert (tmp_path / p.name).read_bytes() == p.read_bytes(), p.name

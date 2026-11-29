@@ -6,15 +6,19 @@ working reference number, the transcript, the error information and how it was c
 the SNVs in each region, the number of predictors scored, and the rule by which the
 score set calls a variant abnormal. Table 2, one row per region: the genes with error
 information, the genes with an estimable ceiling, the ceiling's median (range), the
-variance-scale ceiling on the same genes, rho / ceiling and the AUROC against the
-functional calls, each median with its number of genes.
+variance-scale ceiling over every gene with error information, rho / ceiling and the
+AUROC against the functional calls, each median with its number of genes.
 
-Every number is read from results/manuscript_summaries_v1.tsv (its value, at the table's
-precision) or from the outputs that table reads; nothing is estimated again. Decimals
-carry three places, rounded once, half up (atlas.manuscript_summaries.dec); counts carry
-thousands separators. The only typed entries are labels: the working reference numbers of
-the manuscript draft's reference list (renumbered at assembly), and the wording of the
-error-information and call-rule categories, whose thresholds are read from the outputs.
+The counts and statistics of both tables are texts of rows of
+results/manuscript_summaries_v1.tsv, as the manuscript prints them (two decimals, rounded
+once from the full value; counts with thousands separators); nothing is estimated again. results/table2_v6_keys.tsv names the
+rows behind every cell of Table 2. Names are atlas.manuscript_names'. A dash marks a cell
+the manuscript does not report: rho / ceiling where the sets lie outside the model's
+range or none is estimable, and the splice predictors' AUROC in the coding and UTR region
+and beyond 50 bp. The only typed entries are labels: the working reference numbers of the
+manuscript draft's reference list (renumbered at assembly), and the wording of the
+error-information categories and of the call rules (atlas.manuscript_names.call_rule,
+the thresholds read from the rules).
 
     python -m atlas.main_tables [--out DIR]
 """
@@ -22,25 +26,19 @@ from __future__ import annotations
 
 import argparse
 import json
-import re
 from pathlib import Path
 
 import pandas as pd
 
 from atlas import paths
-from atlas.manuscript_summaries import cnt, dec
+from atlas.manuscript_names import GENE_GROUP, PREDICTOR as NAME, REGION as REGION_LABEL, call_rule
 
 REGIONS = ["coding_or_utr", "splice_1_2", "splice_3_10", "splice_11_50", "splice_deep"]
-REGION_LABEL = {"coding_or_utr": "Coding and UTR", "splice_1_2": "±1–2 bp",
-                "splice_3_10": "3–10 bp", "splice_11_50": "11–50 bp",
-                "splice_deep": ">50 bp"}
 ATLAS_GENES = ["BAP1", "BARD1", "BRCA1", "BRCA2", "PALB2", "RAD51C", "VHL"]
 ADDITIONAL_GENES = ["CTCF", "RAD51D", "SBDS", "SFPQ", "XRCC2"]
 GENES = ATLAS_GENES + ADDITIONAL_GENES
 SPLICE3 = ["spliceai_ds", "pangolin_score", "alphagenome"]
 CODING3 = ["bayesdel_addaf", "cadd", "alphamissense"]
-NAME = {"spliceai_ds": "SpliceAI", "pangolin_score": "Pangolin", "alphagenome": "AlphaGenome",
-        "bayesdel_addaf": "BayesDel", "cadd": "CADD", "alphamissense": "AlphaMissense"}
 # the manuscript draft's working reference numbers (v5's, and N for the new ones); the
 # score sets of CTCF, SFPQ and SBDS are cited themselves, having no publication
 REFERENCE = {"BRCA1": "19", "BRCA2": "38", "BARD1": "40", "PALB2": "39", "BAP1": "35",
@@ -59,15 +57,6 @@ TABLE2 = ["Region", "Genes with error information", "Genes with an estimable cei
           "ρ / ceiling, median (genes): 1", "ρ / ceiling, median (genes): 2",
           "ρ / ceiling, median (genes): 3", "AUROC, median (genes): SpliceAI",
           "AUROC, median (genes): Pangolin", "AUROC, median (genes): AlphaGenome"]
-
-
-def _true(s: pd.Series) -> pd.Series:
-    return s.astype(str).str.lower().isin(["true", "1", "1.0"])
-
-
-def _read(key: str, results: Path) -> pd.DataFrame:
-    return pd.read_csv(paths.path(key, results), sep="\t", low_memory=False,
-                       float_precision="round_trip")
 
 
 class Summaries:
@@ -115,22 +104,6 @@ def error_information(results: Path) -> dict[str, str]:
     return out
 
 
-def call_rule(rule: str) -> str:
-    """deposit_call_auroc_v1.json's rule in words; the thresholds read from the rule."""
-    m = re.fullmatch(r"(?:assay_aux label_abnormal|deposit gmm_density_abnormal) > ([\d.]+)", rule)
-    if m:
-        return f"Probability of abnormal function above {m.group(1)}"
-    m = re.fullmatch(r"deposit processed_BH_FDR_continuous < ([\d.]+) and "
-                     r"processed_LFC_continuous < ([\d.-]+)", rule)
-    if m:
-        return (f"False discovery rate below {m.group(1)} and log fold change below "
-                f"{m.group(2)}")
-    m = re.fullmatch(r"assay_aux label_class (.+)", rule)
-    if m:
-        return f"Deposited class {m.group(1)}"
-    raise ValueError(f"a call rule this table does not word: {rule}")
-
-
 def table1(results: Path = paths.RESULTS) -> pd.DataFrame:
     S = Summaries(results)
     m = pd.read_parquet(paths.path("score_matrix", results), columns=["gene", "urn", "transcript"])
@@ -147,7 +120,7 @@ def table1(results: Path = paths.RESULTS) -> pd.DataFrame:
     for g in GENES:
         atlas = g in ATLAS_GENES
         urn, tx = (core.at[g, "urn"], core.at[g, "transcript"]) if atlas else ext[g]
-        row = {"Gene": g, "Group": "Atlas" if atlas else "Additional",
+        row = {"Gene": g, "Group": GENE_GROUP["core" if atlas else "external"].capitalize(),
                "MaveDB score set": urn, "Reference": REFERENCE[g], "Transcript": tx,
                "Error information": err[g]}
         for r, col in zip(REGIONS, TABLE1[6:11]):
@@ -162,86 +135,67 @@ def table1(results: Path = paths.RESULTS) -> pd.DataFrame:
 # --------------------------------------------------------------------------------------
 # Table 2
 # --------------------------------------------------------------------------------------
-def _span(x: pd.Series) -> str:
-    return f"{dec(x.median(), 3)} ({dec(x.min(), 3)}{EN}{dec(x.max(), 3)})"
+ESTIMABLE = {"coding_or_utr": "ceiling.coding_or_utr.genes", "splice_3_10": "ceiling.splice_3_10.genes",
+             "splice_11_50": "ceiling.splice_11_50.estimable",
+             "splice_deep": "ceiling.splice_deep.estimable_count"}
+KEY_COLUMNS = ["Region", "Column", "Cell", "Keys"]
 
 
-def table2(results: Path = paths.RESULTS) -> pd.DataFrame:
-    S = Summaries(results)
-    lay = pd.concat([_read("reliability", results), _read("external_reliability", results)],
-                    ignore_index=True)
-    lay = lay[(lay["population"] == "snv") & (lay["gene"] != "TP53")
-              & (lay["role"].fillna("main") == "main")]
-    m = _read("matched_ceilings", results)
-    m = m[m["population"] == "snv"]
-    m = m[_true(m["estimable_neutral"]) & _true(m["neutral_in_range"])
-          & ~_true(m["selection_overlap"]) & m["realisation_neutral"].notna()]
-    a = _read("deposit_call_auroc", results)
-    a = a[a["model"].isin(SPLICE3) & a["auroc"].notna() & ~_true(a["selection_overlap"])]
+class Cells:
+    """Table 2's cells, each made of the texts of named rows of the derived quantities."""
+
+    def __init__(self, S: Summaries) -> None:
+        self.S, self.keys = S, []
+
+    def put(self, row: dict, column: str, template: str, *keys: str) -> None:
+        cell = template.format(*(self.S.text(k) for k in keys))
+        row[column] = cell
+        self.keys.append({"Region": row["Region"], "Column": column, "Cell": cell,
+                          "Keys": "; ".join(keys)})
+
+    def dash(self, row: dict, column: str) -> None:
+        row[column] = DASH
+        self.keys.append({"Region": row["Region"], "Column": column, "Cell": DASH, "Keys": ""})
+
+
+def table2(results: Path = paths.RESULTS) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Table 2, and the rows of manuscript_summaries_v1 behind each of its cells."""
+    C = Cells(Summaries(results))
+    span = "{} ({}" + EN + "{})"
     rows = []
     for r in REGIONS:
-        x = lay[lay["stratum"] == r]
-        in_range = _true(x["neutral_in_range"])
-        est = x[_true(x["estimable_neutral"]) & in_range]
-        row = {"Region": REGION_LABEL[r], "Genes with error information": cnt(len(x))}
-        if not in_range.any():
-            row["Genes with an estimable ceiling"] = DASH
-            row["Ceiling, median (range)"] = f"Outside the model's range ({cnt(len(x))} genes)"
-            row["Variance-scale ceiling, median (range)"] = DASH
-        elif len(est) == 0:
-            row["Genes with an estimable ceiling"] = cnt(0)
-            row["Ceiling, median (range)"] = f"0 / {cnt(len(x))} estimable"
-            row["Variance-scale ceiling, median (range)"] = DASH
+        row = {"Region": REGION_LABEL[r]}
+        C.put(row, "Genes with error information", "{}", f"variance.{r}.genes")
+        if r == "splice_1_2":            # every set outside the neutral-variant model's range
+            C.dash(row, "Genes with an estimable ceiling")
+            C.put(row, "Ceiling, median (range)", "{}", "ceiling.splice_1_2.in_range")
+        elif r == "splice_deep":         # no set estimable
+            C.put(row, "Genes with an estimable ceiling", "{}", ESTIMABLE[r])
+            C.dash(row, "Ceiling, median (range)")
         else:
-            row["Genes with an estimable ceiling"] = cnt(len(est))
-            row["Ceiling, median (range)"] = _span(est["ceiling_neutral"])
-            row["Variance-scale ceiling, median (range)"] = _span(est["ceiling_v2"])
-        preds = CODING3 if r == "coding_or_utr" else SPLICE3
-        for k, p in enumerate(preds, 1):
-            y = m[(m["stratum"] == r) & (m["model"] == p)]["realisation_neutral"]
-            if r == "splice_1_2" or not len(y):
-                row[f"ρ / ceiling, median (genes): {k}"] = DASH
+            C.put(row, "Genes with an estimable ceiling", "{}", ESTIMABLE[r])
+            C.put(row, "Ceiling, median (range)", span, f"ceiling.{r}.median", f"ceiling.{r}.min",
+                  f"ceiling.{r}.max")
+        C.put(row, "Variance-scale ceiling, median (range)", span, f"variance.{r}.median",
+              f"variance.{r}.min", f"variance.{r}.max")
+        for k, p in enumerate(CODING3 if r == "coding_or_utr" else SPLICE3, 1):
+            col = f"ρ / ceiling, median (genes): {k}"
+            if r == "coding_or_utr":
+                C.put(row, col, NAME[p] + " {} ({})", f"share.coding_or_utr.{p}.median",
+                      "share.coding_or_utr.genes")
+            elif r in ("splice_3_10", "splice_11_50"):
+                C.put(row, col, NAME[p] + " {} ({})", f"share.{r}.{p}.median",
+                      f"share.{r}.{p}.genes")
             else:
-                row[f"ρ / ceiling, median (genes): {k}"] = f"{NAME[p]} {dec(y.median(), 3)} ({cnt(len(y))})"
+                C.dash(row, col)
         for p in SPLICE3:
-            y = a[(a["stratum"] == r) & (a["model"] == p)]["auroc"]
-            row[f"AUROC, median (genes): {NAME[p]}"] = (f"{dec(y.median(), 3)} ({cnt(len(y))})"
-                                                        if len(y) else DASH)
+            col = f"AUROC, median (genes): {NAME[p]}"
+            if r in ("splice_1_2", "splice_3_10", "splice_11_50"):
+                C.put(row, col, "{} ({})", f"auroc.{r}.{p}.median", f"auroc.{r}.genes")
+            else:
+                C.dash(row, col)
         rows.append(row)
-    t = pd.DataFrame(rows, columns=TABLE2)
-    check_table2(t, S)
-    return t
-
-
-def check_table2(t: pd.DataFrame, S: Summaries) -> None:
-    """The cells the manuscript also prints agree with manuscript_summaries_v1's values."""
-    v = t.set_index("Region")
-    want = {("Coding and UTR", "Ceiling, median (range)"):
-            f"{dec(S.value('ceiling.coding_or_utr.median'), 3)} ({dec(S.value('ceiling.coding_or_utr.min'), 3)}"
-            f"{EN}{dec(S.value('ceiling.coding_or_utr.max'), 3)})",
-            ("3–10 bp", "Ceiling, median (range)"):
-            f"{dec(S.value('ceiling.splice_3_10.median'), 3)} ({dec(S.value('ceiling.splice_3_10.min'), 3)}"
-            f"{EN}{dec(S.value('ceiling.splice_3_10.max'), 3)})",
-            ("Coding and UTR", "Variance-scale ceiling, median (range)"):
-            f"{dec(S.value('variance.coding_or_utr.median'), 3)} ({dec(S.value('variance.coding_or_utr.min'), 3)}"
-            f"{EN}{dec(S.value('variance.coding_or_utr.max'), 3)})",
-            ("3–10 bp", "Variance-scale ceiling, median (range)"):
-            f"{dec(S.value('variance.splice_3_10.median'), 3)} ({dec(S.value('variance.splice_3_10.min'), 3)}"
-            f"{EN}{dec(S.value('variance.splice_3_10.max'), 3)})"}
-    for p, k in zip(SPLICE3, (1, 2, 3)):
-        want[("3–10 bp", f"ρ / ceiling, median (genes): {k}")] = (
-            f"{NAME[p]} {dec(S.value(f'share.splice_3_10.{p}.median'), 3)} "
-            f"({S.text(f'share.splice_3_10.{p}.genes')})")
-        for r in ("splice_3_10", "splice_11_50", "splice_1_2"):
-            want[(REGION_LABEL[r], f"AUROC, median (genes): {NAME[p]}")] = (
-                f"{dec(S.value(f'auroc.{r}.{p}.median'), 3)} ({S.text(f'auroc.{r}.genes')})")
-    for p, k in zip(CODING3, (1, 2, 3)):
-        want[("Coding and UTR", f"ρ / ceiling, median (genes): {k}")] = (
-            f"{NAME[p]} {dec(S.value(f'share.coding_or_utr.{p}.median'), 3)} "
-            f"({S.text('share.coding_or_utr.genes')})")
-    bad = {k: (v.at[k], w) for k, w in want.items() if v.at[k] != w}
-    if bad:
-        raise ValueError(f"table 2 differs from manuscript_summaries_v1: {bad}")
+    return pd.DataFrame(rows, columns=TABLE2), pd.DataFrame(C.keys, columns=KEY_COLUMNS)
 
 
 # --------------------------------------------------------------------------------------
@@ -276,10 +230,12 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--results", type=Path, default=paths.RESULTS)
     ap.add_argument("--out", type=Path, default=paths.RESULTS)
     a = ap.parse_args(argv)
-    t1, t2 = table1(a.results), table2(a.results)
+    t1 = table1(a.results)
+    t2, keys = table2(a.results)
     a.out.mkdir(parents=True, exist_ok=True)
     t1.to_csv(a.out / paths.name("table1"), sep="\t", index=False)
     t2.to_csv(a.out / paths.name("table2"), sep="\t", index=False)
+    keys.to_csv(a.out / paths.name("table2_keys"), sep="\t", index=False)
     (a.out / paths.name("tables_preview")).write_text(preview(t1, t2), encoding="utf-8")
     print(f"[tables] table 1 {t1.shape}, table 2 {t2.shape} -> {a.out}")
     return 0
