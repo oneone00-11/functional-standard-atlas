@@ -43,7 +43,9 @@ PATTERNS: dict[str, tuple[str, ...]] = {
     # any version, not only _v1: a table that moved to _v2 or _v3 dropped out of
     # the record in silence (attenuation_simulation_v2.*), and so did any name
     # carrying "summary" (mapping_summary_v1.json, table_s12_quoted_summary_v1.tsv)
-    "supp_table":   ("*_v[0-9]*.tsv", "*_v[0-9]*.json"),
+    "supp_table":   ("*_v[0-9]*.tsv", "*_v[0-9]*.json",
+                     # the supplementary tables of the current manuscript (atlas.supplement_tables)
+                     "supplement_v6/S*_Table.xlsx", "supplement_v6/S*_Table*.tsv"),
     # what those figures draw, value by value, and the facts their legends are written from
     "figure_data":  ("figures_v6/fig[0-9]_data.tsv", "figures_v6/legend_facts.md"),
 }

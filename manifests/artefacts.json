@@ -1,11 +1,11 @@
 {
  "note": "SHA-256 of every delivered figure and table. Regenerate with `python -m atlas.artefact_manifest --write` after a rebuild; tests/test_artefact_manifest.py fails if a delivered artefact drifts from this record.",
- "n_files": 341,
+ "n_files": 383,
  "by_role": {
   "main_figure": 44,
   "supp_figure": 134,
   "main_table": 7,
-  "supp_table": 149,
+  "supp_table": 191,
   "figure_data": 7
  },
  "files": {
@@ -1648,6 +1648,216 @@
    "role": "supp_figure",
    "sha256": "50400acd683d7ec2b053069735217e636fc8f052e5c60a224d32b705bdaaa156",
    "bytes": 469897
+  },
+  "results/supplement_v6/S10_Table.tsv": {
+   "role": "supp_table",
+   "sha256": "617de74e16d91b1b6199d7fcf399d72adb3420a74a4650a80bb4b94bccea8b23",
+   "bytes": 15966
+  },
+  "results/supplement_v6/S10_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "79067f208f108cf70cd737e62ec3a5aa77f1b0082182b6e00b3bad0fa155189b",
+   "bytes": 16272
+  },
+  "results/supplement_v6/S11_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "3150362ea3bd185274e088d5ecccd6c80b0e3a743f5608187e15500c70f17e8c",
+   "bytes": 21242
+  },
+  "results/supplement_v6/S11_Table_by_gene.tsv": {
+   "role": "supp_table",
+   "sha256": "802cad33aa70369426eaa831de38e184db7c79eabbf5e8cfaaee913bb9233d46",
+   "bytes": 19892
+  },
+  "results/supplement_v6/S11_Table_pooled.tsv": {
+   "role": "supp_table",
+   "sha256": "a79b7ed681f91eb12fffac4879c386f50b1247efdb60391f9e208e07e894470c",
+   "bytes": 4507
+  },
+  "results/supplement_v6/S12_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "f86cf2d417f3f1a9e2a4dcb2a7cd147e9c21cbd505bc09b82d73d149448da996",
+   "bytes": 638707
+  },
+  "results/supplement_v6/S12_Table_accounting.tsv": {
+   "role": "supp_table",
+   "sha256": "ec7eaf9c5606f8012d12ba0a03da509470c6f6e66f9864fc6bf3eb45eb1dab07",
+   "bytes": 1271
+  },
+  "results/supplement_v6/S12_Table_audit.tsv": {
+   "role": "supp_table",
+   "sha256": "776ab379130774398d99c3475865d0ecc6966d6e4c5bd69bd17e8897d21a5a55",
+   "bytes": 182580
+  },
+  "results/supplement_v6/S12_Table_ceilings.tsv": {
+   "role": "supp_table",
+   "sha256": "73d7c86593230ec2a54060771966f5d760147ca2e5b86f06df212dc096a0b610",
+   "bytes": 583600
+  },
+  "results/supplement_v6/S12_Table_rank_ceilings.tsv": {
+   "role": "supp_table",
+   "sha256": "48010f5bbdc215d6df910bae2d769976910a01e8f71a565f1bf296ef57963dfa",
+   "bytes": 328562
+  },
+  "results/supplement_v6/S12_Table_survey.tsv": {
+   "role": "supp_table",
+   "sha256": "cc006ab6b951e5987f9fa581118352ee5e269a328a32cc02bcb2007ceaca6a00",
+   "bytes": 754722
+  },
+  "results/supplement_v6/S13_Table.tsv": {
+   "role": "supp_table",
+   "sha256": "324cb5d376dfb3a67117a56d9effcfd94341520a9f66869f96f2e4a740976d8e",
+   "bytes": 5387
+  },
+  "results/supplement_v6/S13_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "8aa67f91ffa939669e0a1f574eff8a7064df3bb4f71161389e3649ba2c446e10",
+   "bytes": 10222
+  },
+  "results/supplement_v6/S14_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "a65664636619d193a99bf01a45ae498699b833de5484c92a774247a0c982cf10",
+   "bytes": 11194
+  },
+  "results/supplement_v6/S14_Table_experiments.tsv": {
+   "role": "supp_table",
+   "sha256": "c7f05a42be051a59890843dbbc0f9499a50c63dc6a6367e7afa78b414ada0ef3",
+   "bytes": 4809
+  },
+  "results/supplement_v6/S14_Table_summary.tsv": {
+   "role": "supp_table",
+   "sha256": "0910232e6c498e75c8ea3f5d0e9480d6451274d5d17014a8574b02c9f256d513",
+   "bytes": 1271
+  },
+  "results/supplement_v6/S1_Table.tsv": {
+   "role": "supp_table",
+   "sha256": "b1ed26a88773c929e3405254a7e988f3c3eaee232bc7dd2c2302382711951c25",
+   "bytes": 12094
+  },
+  "results/supplement_v6/S1_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "da1d16ef895c5e0f0f3a2c7952c2b5fe6bb1254355b47bd43dc931d3f72a1df3",
+   "bytes": 10874
+  },
+  "results/supplement_v6/S2_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "06bb419b3444b855d716d8eb095b01ffca102199a3a08fbca62e43d17ff1aac2",
+   "bytes": 34353
+  },
+  "results/supplement_v6/S2_Table_per_gene.tsv": {
+   "role": "supp_table",
+   "sha256": "808ce666931c74e52b93f1fc4a97d3e57fc22f88577061ba35fd04c67a0f9bfc",
+   "bytes": 30821
+  },
+  "results/supplement_v6/S2_Table_pooled.tsv": {
+   "role": "supp_table",
+   "sha256": "44832a010916539fb47dcd150ded73e3f1856dcb482b0ba8909be73db0c1c8f9",
+   "bytes": 10738
+  },
+  "results/supplement_v6/S3_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "019312c3ed7c874fafc0bdf8bf611db3c54b399d58496c7087d4eb9a10c167bc",
+   "bytes": 19868
+  },
+  "results/supplement_v6/S3_Table_regions.tsv": {
+   "role": "supp_table",
+   "sha256": "a6ebf0ff7bcfe0ee2a54acdaedd01a90e7880ba92e0e731c0a0d1487e4e551d3",
+   "bytes": 11569
+  },
+  "results/supplement_v6/S3_Table_unions.tsv": {
+   "role": "supp_table",
+   "sha256": "85131c92b247f596cb3b226dac3508f92bed7c3cbc7109d87d4378295f49b0a5",
+   "bytes": 5632
+  },
+  "results/supplement_v6/S4_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "743e7b5f053a0cbc1b27902a8aac0d46f8120a69b4e8b807a8a4d3c8af1d8cc9",
+   "bytes": 189355
+  },
+  "results/supplement_v6/S4_Table_regions.tsv": {
+   "role": "supp_table",
+   "sha256": "d65296cdc680b12da6a2fbe76f0de7638e523d5d0d3e431525bd02cd6e482dff",
+   "bytes": 231102
+  },
+  "results/supplement_v6/S4_Table_unions.tsv": {
+   "role": "supp_table",
+   "sha256": "e5e54d189d573713b40b75baba27f828797dd3ed42c4214750f0f5affed5d389",
+   "bytes": 109866
+  },
+  "results/supplement_v6/S5_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "bd1d970364638d44c6ea06afdc91e35b35efc8b8b4d4541fd208d08778b8f5a0",
+   "bytes": 14193
+  },
+  "results/supplement_v6/S5_Table_error_models.tsv": {
+   "role": "supp_table",
+   "sha256": "bcfedf528ed60e1087438e4eb636281ce4e4a064bcf24956846a4d6abb5d946d",
+   "bytes": 4408
+  },
+  "results/supplement_v6/S5_Table_error_scale.tsv": {
+   "role": "supp_table",
+   "sha256": "99d38726dc6daefa063b905942ae3f5a9661d96db7979f69532b6eac6389c712",
+   "bytes": 5724
+  },
+  "results/supplement_v6/S6_Table.tsv": {
+   "role": "supp_table",
+   "sha256": "a5a9d9c78b22690e61783f6c859731f10e3a276f1375e5a6d9ea2fd0f3d23808",
+   "bytes": 8377
+  },
+  "results/supplement_v6/S6_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "31d825064d92b9d33c87be876945bb516473ed3141088411088d663729f98c3a",
+   "bytes": 12136
+  },
+  "results/supplement_v6/S7_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "f0df9172db37818b01f1ecaa7402e56e98f171206f47ad75dd360de6682b10e8",
+   "bytes": 17922
+  },
+  "results/supplement_v6/S7_Table_canonical_sites.tsv": {
+   "role": "supp_table",
+   "sha256": "db5ee60f9080287ea256d8aa974a15af6f902bf95b646952c12f9d0ec6ddcbf3",
+   "bytes": 2548
+  },
+  "results/supplement_v6/S7_Table_control_classes.tsv": {
+   "role": "supp_table",
+   "sha256": "ab3b3c09fdca719a9f0e6fd6e1f4297d5011be825126752a5b5278c7617711cc",
+   "bytes": 3854
+  },
+  "results/supplement_v6/S7_Table_lof_level.tsv": {
+   "role": "supp_table",
+   "sha256": "58a31f42c298e948820786c8be779e3cab51e7e8a39931f916bc4fea7c974cf6",
+   "bytes": 7491
+  },
+  "results/supplement_v6/S8_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "82191c2d0f4f220e8eb5c2b5c44425e1099040a48a9e2a3bd3be997b40e8bf6f",
+   "bytes": 26134
+  },
+  "results/supplement_v6/S8_Table_regions.tsv": {
+   "role": "supp_table",
+   "sha256": "e0413ec7246cea78557a4885e5ea334b44e71de76f89c4a4e2b09408c06fc0e3",
+   "bytes": 18090
+  },
+  "results/supplement_v6/S8_Table_unions_all_all_intronic.tsv": {
+   "role": "supp_table",
+   "sha256": "609b02e55b1440e93315d245cea8fedf4e04fdaa2ab63f715b87a2179edd5656",
+   "bytes": 8603
+  },
+  "results/supplement_v6/S9_Table.xlsx": {
+   "role": "supp_table",
+   "sha256": "7c7d7fc5247965b391a3922a3436f3bd5d2cfd79d350ebdbb48eacd81497fdf5",
+   "bytes": 67148
+  },
+  "results/supplement_v6/S9_Table_abnormal_by_region.tsv": {
+   "role": "supp_table",
+   "sha256": "3cf4009abce8590f895476c688b357a5fba3d1ece89d7d3a2a42ddd82e926f8c",
+   "bytes": 6343
+  },
+  "results/supplement_v6/S9_Table_auroc.tsv": {
+   "role": "supp_table",
+   "sha256": "197237299e9fd5fa74ab6242207a91c3f4f6331088bb9472d440f6f8aec82f56",
+   "bytes": 85407
   },
   "results/table1_atlas_composition.tsv": {
    "role": "main_table",
