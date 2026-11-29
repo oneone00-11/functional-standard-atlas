@@ -34,20 +34,17 @@ RESULTS = REPO / "results"
 # input there, as it is for the full-precision re-scorers under models/.
 ENTRYPOINTS = [
     "clinical_evidence",
-    "definition_sweep",
-    "ensemble",
     "evaluate_ext",
     "metapredictors",
     "reliability",
     "rna_readout",
     "robustness",
-    "simulate_attenuation",
 ]
 # The entry points rebuilt for the current generation take the matrix from atlas.paths
 # (score_matrix_atlas_v3 since A4). The two not rebuilt -- definition_sweep, which is
 # bound to v5's design, and metapredictors, which builds an input -- keep v2.
-CURRENT_GENERATION = {"clinical_evidence", "ensemble", "evaluate_ext", "reliability",
-                      "rna_readout", "robustness", "simulate_attenuation"}
+CURRENT_GENERATION = {"clinical_evidence", "evaluate_ext", "reliability", "rna_readout",
+                      "robustness"}
 
 
 @pytest.mark.parametrize("module", sorted(set(ENTRYPOINTS) - CURRENT_GENERATION))

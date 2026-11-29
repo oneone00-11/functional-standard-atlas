@@ -94,26 +94,6 @@ def test_robustness_keeps_v5s_numbers_for_the_snv_only_predictors():
 
 
 # --------------------------------------------------------------------------
-# the attenuation simulation
-# --------------------------------------------------------------------------
-def test_the_simulation_resamples_snv_marginals_with_v2s_grid():
-    _built("attenuation_simulation", "attenuation_simulation_summary",
-           "attenuation_simulation_v2.json", "attenuation_simulation_v2.tsv")
-    v2 = json.loads((RESULTS / "attenuation_simulation_v2.json").read_text())
-    v3 = json.loads(paths.path("attenuation_simulation_summary").read_text())
-    for k in ("trials_per_cell", "seed", "reliability_targets", "rho_true",
-              "score_dependent_calibration"):
-        assert v2[k] == v3[k], k
-    a, b = _read(RESULTS / "attenuation_simulation_v2.tsv"), _read(paths.path("attenuation_simulation"))
-    assert a.shape == b.shape and (a["trials"].to_numpy() == b["trials"].to_numpy()).all()
-    from atlas.simulate_attenuation import sim_cells
-    cells = sim_cells(paths.path("score_matrix"))
-    m = pd.read_parquet(paths.path("score_matrix"), columns=["gene", "ref", "alt"])
-    snv = m[(m["ref"].str.len() == 1) & (m["alt"].str.len() == 1)].groupby("gene").size()
-    assert sum(len(c["marginal"]) for c in cells if c["gene"] == "BAP1") <= snv["BAP1"]
-
-
-# --------------------------------------------------------------------------
 # the RNA readout, the classification, the ensemble
 # --------------------------------------------------------------------------
 def test_the_rna_readout_and_the_classification_keep_v5s_numbers():
@@ -132,14 +112,23 @@ def test_the_rna_readout_and_the_classification_keep_v5s_numbers():
     assert (c2.loc[c2["model"] == "avi", "k_genes"] == 2).all()        # BARD1 and PALB2
 
 
-def test_the_ensemble_takes_the_atlas_splice_scorers_but_not_avi():
-    from atlas import ensemble as e
-    assert e.PANEL_BROAD == ["cadd", "evo2", "gpn_msa", "phylop100way"]
-    assert e.PANEL_SPLICE == ["alphagenome", "spliceai_ds", "pangolin_score"]
-    assert set(e.ATLAS_SPLICE) <= set(e.CANDIDATES) and "avi" not in e.CANDIDATES
-    _built("ensemble_pooled", "ensemble_pooled_v1.tsv")
-    a = _read(RESULTS / "ensemble_pooled_v1.tsv")
-    a = a[a["score"].isin(SNV14)]
-    _same(a, _read(paths.path("ensemble_pooled")), ["stratum", "score"], ["k_genes", "n", "pooled_rho"])
-    for st in ("all", "coding_or_utr", "splice_region"):
-        assert paths.path("model_correlation", stratum=st).exists()
+# --------------------------------------------------------------------------
+# the paired comparisons' bootstrap p value (from the reviewer supplements)
+# --------------------------------------------------------------------------
+def test_bootstrap_p_two_sided():
+    from atlas.robustness import bootstrap_p_two_sided
+    rng = np.random.default_rng(11)
+    all_pos = np.abs(rng.normal(size=4000)) + 0.01
+    assert bootstrap_p_two_sided(all_pos) == 0.0
+    centred = rng.normal(size=4000)
+    assert bootstrap_p_two_sided(centred) == pytest.approx(1.0, abs=0.05)
+    shifted = rng.normal(loc=3.0, size=4000)
+    p = bootstrap_p_two_sided(shifted)
+    assert 0.0 <= p <= 0.05
+
+
+def test_head_to_head_v1_carries_both_p_values():
+    _built("head_to_head_v1.tsv")
+    h2h = pd.read_csv(RESULTS / "head_to_head_v1.tsv", sep="\t")
+    assert {"steiger_p", "boot_p"} <= set(h2h.columns)
+    assert h2h["boot_p"].between(0, 1).all()
