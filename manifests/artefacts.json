@@ -1,10 +1,10 @@
 {
  "note": "SHA-256 of every delivered figure and table. Regenerate with `python -m atlas.artefact_manifest --write` after a rebuild; tests/test_artefact_manifest.py fails if a delivered artefact drifts from this record.",
- "n_files": 338,
+ "n_files": 341,
  "by_role": {
   "main_figure": 44,
   "supp_figure": 134,
-  "main_table": 4,
+  "main_table": 7,
   "supp_table": 149,
   "figure_data": 7
  },
@@ -1654,6 +1654,11 @@
    "sha256": "64a639175fc713ff5c2a9444b800a9552629cf90b4c66d5edb7044530b2efb1b",
    "bytes": 705
   },
+  "results/table1_v6.tsv": {
+   "role": "main_table",
+   "sha256": "92f785c712478d971b9508320dc2de873d0cd8f9447c58c3390f864634c90607",
+   "bytes": 2772
+  },
   "results/table2_model_inventory.tsv": {
    "role": "main_table",
    "sha256": "a22af0732da2d60d666f77fbd4519c46eb49c91c04e5ed6f5b2db3b4f87b23a8",
@@ -1663,6 +1668,11 @@
    "role": "main_table",
    "sha256": "9620ebee78fc21c7aada6bf4d614e8bb2271e6167144db1270b0196fa7786847",
    "bytes": 1209
+  },
+  "results/table2_v6.tsv": {
+   "role": "main_table",
+   "sha256": "e5fdf8e362019f3c64715476d8de903f83840e11a39217a2f05ba53842186099",
+   "bytes": 928
   },
   "results/tableS3_per_gene_rho.tsv": {
    "role": "main_table",
@@ -1678,6 +1688,11 @@
    "role": "supp_table",
    "sha256": "7bfa3277add1a6356eecbc22a20fefee155d7d52527c32770840ac0dd17a34fd",
    "bytes": 2942
+  },
+  "results/tables_v6_preview.md": {
+   "role": "main_table",
+   "sha256": "efa4b66cce163a9d827f898141ee09203095848e2f2c5908dee7cec204619edb",
+   "bytes": 4085
   },
   "results/tie_audit_rounded_vs_fullprec_v1.tsv": {
    "role": "supp_table",
