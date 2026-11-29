@@ -1,4 +1,4 @@
-"""The supplementary tables S1-S14 (A5.5), in results/supplement_v6/.
+"""The supplementary tables S1-S13 (A5.5, revised), in results/supplement_v6/.
 
 Each table is one workbook, Sn_Table.xlsx: the first sheet, Description, gives the
 title, the sources, the rows kept and every column's definition; the data follow, one
@@ -8,8 +8,14 @@ is the working one; it is set by first citation at assembly.
 
 Every table is a selection of rows and columns of existing outputs, values unchanged
 (no estimate is made again); S1 adds the input window of the five scorers that have one,
-read from the scorers' code. A workbook carries fixed dates (its properties and its
-archive members), so the same data give the same bytes.
+read from the scorers' code, and S12's accounting sheet counts the survey's and the
+ceilings' rows by group. A workbook carries fixed dates (its properties and its archive
+members), so the same data give the same bytes.
+
+The tables are written for the reader: columns and values carry the manuscript's words
+(atlas.manuscript_names: COLUMN, VALUES), and the Description sheet gives each renamed
+column's name in the source file, so that every row can be found again in the outputs,
+which keep the pipeline's names.
 
     python -m atlas.supplement_tables [--out DIR]
 """
@@ -23,9 +29,11 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 from atlas import paths
+from atlas.manuscript_names import (COLUMN, RESOURCE_ID, VALUES, VALUES_PARTIAL, call_rule)
 
 REGIONS = ["coding_or_utr", "splice_1_2", "splice_3_10", "splice_11_50", "splice_deep"]
 UNIONS = ["all", "splice_region"]
@@ -34,6 +42,7 @@ SPLICE7 = ["spliceai_ds", "pangolin_score", "alphagenome", "avi_splice_sites",
 FIXED_DATE = (2026, 11, 29, 0, 0, 0)
 FIXED_ISO = "2026-11-29T00:00:00Z"
 MAX_BYTES = 20 * 1024 * 1024
+HEADER = ["Sheet", "Column", "Definition", "Name in the outputs"]
 
 
 def _true(s: pd.Series) -> pd.Series:
@@ -41,25 +50,27 @@ def _true(s: pd.Series) -> pd.Series:
 
 
 # --------------------------------------------------------------------------------------
-# column definitions, shared; a table may override
+# column definitions, shared, by the reader's names; a table may override
 # --------------------------------------------------------------------------------------
-REGION_WORDS = ("coding_or_utr (coding sequence and UTR), splice_1_2 (canonical splice "
-                "sites, +-1-2 bp), splice_3_10, splice_11_50, splice_deep (beyond 50 bp); "
-                "all and splice_region (every intronic SNV) are unions")
+REGION_WORDS = ("Coding and UTR (coding sequence and UTR), ±1–2 bp (canonical splice sites), "
+                "3–10 bp, 11–50 bp, >50 bp; All intronic (every intronic SNV) and All SNVs are "
+                "unions (in the outputs coding_or_utr, splice_1_2, splice_3_10, splice_11_50, "
+                "splice_deep, splice_region, all)")
 DEF = {
     "gene": "Gene symbol",
-    "group": "core: one of the 7 atlas genes; external: one of the 5 additional genes",
+    "gene_group": "atlas: one of the 7 atlas genes; additional: one of the 5 additional genes "
+                  "(core and external in the outputs)",
     "population": "Variant population; snv throughout these tables",
-    "stratum": "Region by distance from the nearest splice site: " + REGION_WORDS,
-    "model": "Predictor column (atlas.predictors); avi is AlphaGenome Atlas's merged variant "
-             "impact score, avi_splice_* its three splicing scores",
-    "predictor": "Predictor",
+    "region": "Region by distance from the nearest splice site: " + REGION_WORDS,
+    "predictor": "Predictor, named as in S1 Table, whose pipeline_id column gives its name in "
+                 "the outputs; AlphaGenome Atlas, variant impact score is the Atlas's merged "
+                 "score, its other three scores are its splicing scores",
     "n": "SNVs in the set",
     "rho": "Spearman's rho between the predictor score and the functional score (higher = "
            "more damaging for both), average ranks for ties",
     "selection_overlap": "True where the score's selection set includes the gene's experiment "
-                         "(AlphaGenome Atlas's merged score in BRCA1 and RAD51C): reported, "
-                         "in no quantity across genes",
+                         "(AlphaGenome Atlas's variant impact score in BRCA1 and RAD51C): "
+                         "reported, in no quantity across genes",
     "urn": "MaveDB score set accession",
     "title": "Title of the MaveDB score set",
     "method": "Error information used: se (a standard error column), replicates, sd_as_se "
@@ -78,37 +89,69 @@ DEF = {
     "floor_neutral": "No-signal floor: the 95th percentile of the estimates from 500 "
                      "simulated data sets without effect",
     "estimable_neutral": "True when ceiling_neutral_lo exceeds floor_neutral",
-    "ceiling_own": "Rank-scale ceiling, deposited-error model (Gaussian, the standard error "
-                   "pooled within the set; BRCA1: half the difference of its two replicates)",
-    "ceiling_own_lo": "Lower bound of its 95% interval (2.5% quantile, 1,000 resamples)",
-    "ceiling_own_hi": "Upper bound of its 95% interval (97.5% quantile)",
-    "floor_own": "No-signal floor of the deposited-error model (95th percentile, 500 null data sets)",
-    "estimable_own": "True when ceiling_own_lo exceeds floor_own",
-    "ceiling_v2": "Variance-scale ceiling: sqrt(1 - mean SE^2 / var(score)), 0 when negative; "
-                  "BRCA1: the square root of the Spearman-Brown reliability of its replicate "
-                  "mean",
-    "ceiling_lo_v2": "Lower bound of the variance-scale ceiling's bootstrap interval",
-    "ceiling_hi_v2": "Upper bound of the variance-scale ceiling's bootstrap interval",
-    "estimable_v2": "The variance-scale ceiling's estimability flag of the earlier generation",
-    "realisation_neutral": "rho / ceiling, the ceiling of the same variants (neutral-variant model)",
-    "realisation_neutral_lo": "Lower bound of its 95% interval: 2.5% quantile over the "
-                              "resamples, each giving a rho and a ceiling; resamples with a "
-                              "ceiling of 0 left out",
-    "realisation_neutral_hi": "Upper bound of that interval (97.5% quantile)",
-    "realisation_own": "rho / ceiling under the deposited-error model",
-    "realisation_own_lo": "Lower bound of its 95% interval",
-    "realisation_own_hi": "Upper bound of its 95% interval",
-    "realisation_v2": "rho / variance-scale ceiling",
+    "ceiling_deposited": "Rank-scale ceiling, deposited-error model (Gaussian, the standard "
+                         "error pooled within the set; BRCA1: half the difference of its two "
+                         "replicates)",
+    "ceiling_deposited_lo": "Lower bound of its 95% interval (2.5% quantile, 1,000 resamples)",
+    "ceiling_deposited_hi": "Upper bound of its 95% interval (97.5% quantile)",
+    "floor_deposited": "No-signal floor of the deposited-error model (95th percentile, 500 "
+                       "null data sets)",
+    "estimable_deposited": "True when ceiling_deposited_lo exceeds floor_deposited",
+    "ceiling_variance": "Variance-scale ceiling: sqrt(1 - mean SE^2 / var(score)), 0 when "
+                        "negative; BRCA1: the square root of the Spearman-Brown reliability of "
+                        "its replicate mean",
+    "ceiling_variance_lo": "Lower bound of the variance-scale ceiling's bootstrap interval",
+    "ceiling_variance_hi": "Upper bound of the variance-scale ceiling's bootstrap interval",
+    "rho_over_ceiling_neutral": "rho / ceiling, the ceiling of the same variants "
+                                "(neutral-variant model)",
+    "rho_over_ceiling_neutral_lo": "Lower bound of its 95% interval: 2.5% quantile over the "
+                                   "resamples, each giving a rho and a ceiling; resamples with "
+                                   "a ceiling of 0 left out",
+    "rho_over_ceiling_neutral_hi": "Upper bound of that interval (97.5% quantile)",
+    "rho_over_ceiling_deposited": "rho / ceiling under the deposited-error model",
+    "rho_over_ceiling_deposited_lo": "Lower bound of its 95% interval",
+    "rho_over_ceiling_deposited_hi": "Upper bound of its 95% interval",
+    "rho_over_ceiling_variance": "rho / variance-scale ceiling",
     "rho_lo": "Lower bound of rho's 95% bootstrap interval (the same resamples)",
     "rho_hi": "Upper bound of rho's 95% bootstrap interval",
 }
+
+
+def for_readers(frame: pd.DataFrame, rename: dict, keep: tuple) -> tuple[pd.DataFrame, dict]:
+    """The columns renamed (atlas.manuscript_names.COLUMN, then the sheet's own) and the
+    values in words (VALUES: every value must have its words; VALUES_PARTIAL; the call
+    rules). Returns the frame and {reader's name: the outputs' name} of the renamed."""
+    names = {c: (c if c in keep else rename.get(c, COLUMN.get(c, c))) for c in frame.columns}
+    if len(set(names.values())) != len(names):
+        raise ValueError(f"two columns, one name: {names}")
+    out = frame.rename(columns=names).copy()
+    for c in out.columns:
+        if c in keep:
+            continue
+        if c in VALUES:
+            words = VALUES[c]
+            bad = sorted(set(out[c].dropna().astype(str)) - set(words))
+            if bad:
+                raise ValueError(f"{c}: values without words: {bad}")
+            out[c] = out[c].map(lambda v: words[v] if isinstance(v, str) else v)
+        elif c in VALUES_PARTIAL:
+            out[c] = out[c].map(lambda v: VALUES_PARTIAL[c].get(v, v) if isinstance(v, str) else v)
+        elif c == "rule":
+            out[c] = out[c].map(call_rule)
+    return out, {new: old for old, new in names.items() if new != old}
 
 
 @dataclass
 class Sheet:
     name: str
     frame: pd.DataFrame
-    defs: dict = field(default_factory=dict)       # overrides of DEF
+    defs: dict = field(default_factory=dict)       # overrides of DEF, by the reader's names
+    rename: dict = field(default_factory=dict)     # overrides of COLUMN for this sheet
+    keep: tuple = ()                               # the outputs' names and values kept
+    origin: dict = field(init=False, default_factory=dict)   # reader's name -> the outputs'
+
+    def __post_init__(self) -> None:
+        self.frame, self.origin = for_readers(self.frame, self.rename, self.keep)
 
 
 @dataclass
@@ -137,7 +180,8 @@ class Inputs:
 # the tables
 # --------------------------------------------------------------------------------------
 def input_windows() -> dict[str, str]:
-    """The input window of each scorer that has one, read from its code."""
+    """The input window of each scorer that has one, read from its code (by
+    predictor_resources_v2's names)."""
     def grab(rel: str, pattern: str) -> str:
         m = re.search(pattern, (paths.REPO / rel).read_text(encoding="utf-8"), flags=re.M)
         if not m:
@@ -160,8 +204,17 @@ def s1(I: Inputs) -> Table:
     p = I.tsv("predictor_resources")
     win = input_windows()
     p.insert(4, "input_window", p["predictor"].map(win).fillna("Not applicable"))
-    defs = {"predictor": "Predictor (the 23 scored in the atlas genes; the 13 of the additional "
-                         "genes are among them)",
+    missing = sorted(set(p["predictor"]) - set(RESOURCE_ID))
+    if missing:
+        raise ValueError(f"S1: predictors without a pipeline name: {missing}")
+    ids = p["predictor"].map(RESOURCE_ID)
+    p["predictor"] = ids                 # named in words below (VALUES)
+    p.insert(1, "pipeline_id", ids)
+    defs = {"predictor": "Predictor, as the manuscript names it (the 23 scored in the atlas "
+                         "genes; the 13 of the additional genes are among them)",
+            "pipeline_id": "The predictor's name in the outputs (their model column); "
+                           "predictor_resources_v2.tsv, the source, names the predictors by "
+                           "their resource (Evo2-7B, NT-v2-500M, AlphaGenome Atlas AVI, ...)",
             "version_or_resource": "Version, release or resource used",
             "source": "Where the scores came from",
             "accessed": "Date the scores were obtained",
@@ -225,10 +278,10 @@ def s3(I: Inputs) -> Table:
     return Table(3, "Ceilings by gene and region: the neutral-variant model, the deposited-error "
                     "model and the variance scale",
                  [paths.name("reliability"), paths.name("external_reliability")],
-                 "SNVs; the main rows of the 9 genes with error information (TP53 aside); a set "
-                 "needs at least 30 SNVs. Sheet regions: the five regions; sheet unions: all "
-                 "SNVs and all intronic SNVs. A ceiling enters a summary when estimable_neutral "
-                 "and neutral_in_range are both true",
+                 "SNVs; the 9 genes with error information; a set needs at least 30 SNVs. Sheet "
+                 "regions: the five regions; sheet unions: all SNVs and all intronic SNVs. A "
+                 "ceiling enters a summary when estimable_neutral and neutral_in_range are both "
+                 "true",
                  [Sheet("regions", reg, defs), Sheet("unions", uni, defs)])
 
 
@@ -261,9 +314,11 @@ def s4(I: Inputs) -> Table:
 def s5(I: Inputs) -> Table:
     em = I.tsv("error_models")
     es = I.tsv("error_scale")
-    d_em = {"model": "neutral: the neutral-variant model; own: the deposited-error model",
+    d_em = {"error_model": "neutral-variant: the neutral-variant model; deposited-error: the "
+                           "deposited-error model (neutral and own in the outputs)",
             "kind": "How the error is drawn: empirical (residuals) or gaussian",
-            "stratum": "gene: the gene-wide model; otherwise the region of a BRCA1 cell",
+            "region": "whole gene: the gene-wide model; otherwise the region of a BRCA1 cell, "
+                      "as S3 Table names it (gene and the regions' names in the outputs)",
             "n": "Residuals (or, for a Gaussian row, variants with a standard error)",
             "centre": "Median of the residuals",
             "sd": "Standard deviation of the standardised residuals z",
@@ -275,7 +330,9 @@ def s5(I: Inputs) -> Table:
             "score_median": "Median functional score of the neutral class",
             "score_sd": "Standard deviation of the neutral class's functional scores",
             "n_synonymous_with_error": "Synonymous SNVs with error information, before the "
-                                       "SpliceAI filter"}
+                                       "SpliceAI filter",
+            "population": "Variants the model was fitted on: snv (SNVs) or all (every variant "
+                          "of the score set)"}
     d_es = {"bin": "Bin of the neutral variants sorted by standard error (1 smallest)",
             "n": "Neutral variants in the bin",
             "se_min": "Smallest standard error in the bin",
@@ -293,14 +350,18 @@ def s5(I: Inputs) -> Table:
                  [paths.name("error_models"), paths.name("error_scale")],
                  "The 9 genes with error information; error_scale: the 8 genes with standard "
                  "errors x 5 bins",
-                 [Sheet("error_models", em, d_em), Sheet("error_scale", es, d_es)])
+                 [Sheet("error_models", em, d_em, rename={"model": "error_model"}),
+                  Sheet("error_scale", es, d_es)])
 
 
 def s6(I: Inputs) -> Table:
     v = I.tsv("rank_ceiling_validation")
     v = v[_true(v["acceptance_applies"])].reset_index(drop=True)
     d = {"experiment": "Score set or BRCA1 SGE set, named",
-         "stratum": "deposit: the whole score set; otherwise the region of the BRCA1 SGE set",
+         "population": "Variant population: snv, or all for a whole score set",
+         "region": "whole score set: the score set as deposited; otherwise the region of the "
+                   "BRCA1 SGE set, as S3 Table names it (deposit and the regions' names in the "
+                   "outputs)",
          "n": "Variants", "k": "Replicates",
          "score_vs_mean_max_abs_diff": "Largest difference between the score and the replicates' mean",
          "error_column": "The deposited error column",
@@ -314,19 +375,19 @@ def s6(I: Inputs) -> Table:
          "pred_replicate": "Predicted r_obs: the replicates' deviations from their mean as the "
                            "error shape, at the pooled scale (the acceptance prediction)",
          "pred_per_variant": "Predicted r_obs with each variant's standard error as deposited",
-         "pred_own": "Predicted r_obs, Gaussian at the pooled scale (deposited-error model)",
+         "pred_deposited": "Predicted r_obs, Gaussian at the pooled scale (deposited-error model)",
          "pred_neutral": "Predicted r_obs, the neutral-variant model (synonymous variants as "
                          "the neutral class)",
          "pred_minus_obs_replicate": "pred_replicate - r_obs",
          "pred_minus_obs_per_variant": "pred_per_variant - r_obs",
-         "pred_minus_obs_own": "pred_own - r_obs",
+         "pred_minus_obs_deposited": "pred_deposited - r_obs",
          "pred_minus_obs_neutral": "pred_neutral - r_obs",
          "n_neutral": "Neutral variants of the neutral-variant prediction",
          "neutral_source": "Where those variants came from",
          "neutral_largest_block": "Largest block of the error-scale fit",
          "ceiling_replicate_model": "The combined score's rank-scale ceiling under the replicate model",
          "ceiling_per_variant_model": "The same with each variant's standard error",
-         "ceiling_own_model": "The same under the deposited-error model",
+         "ceiling_deposited_model": "The same under the deposited-error model",
          "ceiling_neutral_model": "The same under the neutral-variant model",
          "bound_sqrt_r": "sqrt(r_obs): the single replicate's bound",
          "bound_sqrt_sb_k": "sqrt of the Spearman-Brown step-up of r_obs to k replicates",
@@ -371,7 +432,7 @@ def s7(I: Inputs) -> Table:
             "sd_lof_level": "Robust SD of the SNVs at the loss-of-function level (30 or more)",
             "sd_lof_level_over_gap": "sd_lof_level / gap",
             "sd_nonsense_over_gap": "The gene's nonsense-class spread over the gap, for comparison"}
-    d_cs = {"n": "SNVs at +-1-2 bp with a functional score",
+    d_cs = {"n": "SNVs at ±1–2 bp with a functional score",
             "spliceai_ds_n": "Of these, with a SpliceAI delta score",
             "spliceai_ds_median": "Median SpliceAI delta score",
             "spliceai_ds_n_ge_0.2": "SNVs with a SpliceAI delta score of at least 0.2",
@@ -383,8 +444,8 @@ def s7(I: Inputs) -> Table:
             "functional_q25": "First quartile of the functional score",
             "functional_q50": "Median functional score",
             "functional_q75": "Third quartile of the functional score",
-            "classes_source": "Where the deposit's own classes came from",
-            "n_classified": "SNVs the deposit classifies",
+            "classes_source": "Where the score set's own classes came from",
+            "n_classified": "SNVs the score set classifies",
             "n_abnormal": "Of these, classed abnormal"}
     return Table(7, "The control classes, the share of each region at the loss-of-function level, "
                     "and the predictor scores at canonical splice sites",
@@ -401,7 +462,7 @@ def s8(I: Inputs) -> Table:
     uni = se[se["stratum"].isin(UNIONS)].reset_index(drop=True)
     d = {"set_sha": "SHA-256 of the set's sorted variant identifiers (the seed's key)",
          "kappa": "As S7 Table", "kappa_star": "max(1, kappa)",
-         "base": "The neutral-variant model's point estimate (the layer ceiling)",
+         "base": "The neutral-variant model's point estimate (S3 Table's ceiling_neutral)",
          "bins_3": "Standard errors cut into 3 bins", "bins_8": "Standard errors cut into 8 bins",
          "syn_all": "Every synonymous SNV as the neutral class (no SpliceAI filter)",
          "ds_lt_0_2": "Neutral class with a SpliceAI delta score below 0.2",
@@ -417,13 +478,17 @@ def s8(I: Inputs) -> Table:
                  "The 9 genes with error information; SNVs; sets with at least 30 SNVs. Sheet "
                  "regions: the five regions (39 sets). Sheet unions: all SNVs and all intronic "
                  "SNVs. BRCA1 has no standard errors: bins_3 and bins_8 are empty",
-                 [Sheet("regions", reg, d), Sheet("unions all, all intronic", uni, d)])
+                 [Sheet("regions", reg, d), Sheet("unions", uni, d)])
 
 
 def s9(I: Inputs) -> Table:
     au = I.tsv("deposit_call_auroc")
     dc = I.tsv("deposit_classes")
     calls = I.json("deposit_call_auroc_summary")["definition"]["calls"]
+    reg = au[au["stratum"].isin(REGIONS)].reset_index(drop=True)
+    uni = au[au["stratum"].isin(UNIONS)].reset_index(drop=True)
+    if len(reg) + len(uni) != len(au):
+        raise ValueError("S9: AUROC rows outside the regions and the unions")
     d_au = {"n_abnormal": "SNVs the score set calls abnormal (the positive class)",
             "n_normal": "SNVs it calls normal",
             "auroc": "Area under the ROC curve (Mann-Whitney, ties as half), empty unless each "
@@ -436,14 +501,17 @@ def s9(I: Inputs) -> Table:
             "n_abnormal": "SNVs the score set calls abnormal",
             "share_abnormal": "n_abnormal / n",
             "class_bound": "Spearman rho a predictor could reach that knew the call and nothing within it",
-            "rule": "The call rule"}
+            "rule": "The score set's rule for calling a variant abnormal, in words (as Table 1)"}
     return Table(9, "Classification against the score sets' own functional calls: AUROC by gene, "
                     "region and predictor, and the variants called abnormal",
                  [paths.name("deposit_call_auroc"), paths.name("deposit_classes")],
                  "The 9 genes whose score sets call variants; SNVs; sets with at least 30 SNVs "
-                 "scored (the external genes without the union of all SNVs)",
-                 [Sheet("auroc", au, d_au), Sheet("abnormal_by_region", dc, d_dc)],
-                 extra=[("Call rules", f"{g}: {r}") for g, r in calls.items()])
+                 "scored (the additional genes without the union of all SNVs). Sheet auroc: the "
+                 "five regions; sheet unions: the AUROC rows of all SNVs and all intronic SNVs; "
+                 "sheet abnormal_by_region: every region and the two unions",
+                 [Sheet("auroc", reg, d_au), Sheet("unions", uni, d_au),
+                  Sheet("abnormal_by_region", dc, d_dc)],
+                 extra=[("Call rules", f"{g}: {call_rule(r)}") for g, r in calls.items()])
 
 
 def s10(I: Inputs) -> Table:
@@ -454,11 +522,12 @@ def s10(I: Inputs) -> Table:
             & h["stratum"].isin(["splice_3_10", "splice_11_50", "splice_region"])]
     t = fam.merge(p[key + ["sig_steiger_0.05", "sig_bootstrap_0.05", "agree_at_0.05"]], on=key,
                   how="left").reset_index(drop=True)
-    d = {"model_a": "First score", "model_b": "Second score",
-         "stratum": "splice_3_10, splice_11_50, or splice_region (every intronic SNV)",
+    d = {"predictor_a": "First score", "predictor_b": "Second score",
+         "region": "3–10 bp, 11–50 bp, or All intronic (every intronic SNV); in the outputs "
+                   "splice_3_10, splice_11_50, splice_region",
          "k_genes": "Genes with at least 30 SNVs both scores scored",
-         "n_paired": "SNVs over those genes", "rho_a": "Pooled rho of model_a on these SNVs",
-         "rho_b": "Pooled rho of model_b on these SNVs", "delta_rho": "rho_a - rho_b",
+         "n_paired": "SNVs over those genes", "rho_a": "Pooled rho of predictor_a on these SNVs",
+         "rho_b": "Pooled rho of predictor_b on these SNVs", "delta_rho": "rho_a - rho_b",
          "boot_ci_lo": "Lower bound of delta_rho's 95% interval, 4,000 resamples of genes",
          "boot_ci_hi": "Upper bound of that interval",
          "median_r_ab": "Median across genes of the correlation between the two scores",
@@ -470,8 +539,8 @@ def s10(I: Inputs) -> Table:
     return Table(10, "Paired comparisons among the seven splice scores",
                  [paths.name("head_to_head"), paths.name("head_to_head_pvalues")],
                  "All 63 pairs among SpliceAI, Pangolin, AlphaGenome and the four scores of "
-                 "AlphaGenome Atlas, at 3-10 bp, 11-50 bp and over every intronic SNV; the "
-                 "atlas genes (BRCA1 and RAD51C without the Atlas's merged score)",
+                 "AlphaGenome Atlas, at 3–10 bp, 11–50 bp and over every intronic SNV; the "
+                 "atlas genes (BRCA1 and RAD51C without the Atlas's variant impact score)",
                  [Sheet("pairs", t, d)])
 
 
@@ -488,11 +557,12 @@ def s11(I: Inputs) -> Table:
         rows.append(row)
     pooled = pd.DataFrame(rows)
     d_r = {"comparison": "rna_vs_fitness: the RNA score against the fitness score; "
-                         "model_vs_fitness and model_vs_rna: a predictor against either",
-           "model": "Predictor ((assay itself) for rna_vs_fitness)",
+                         "predictor_vs_fitness and predictor_vs_rna: a predictor against either "
+                         "(model_vs_fitness and model_vs_rna in the outputs)",
+           "predictor": "Predictor ((assay itself) for rna_vs_fitness)",
            "n": "Coding and UTR SNVs with both values",
            "rho": "Spearman's rho", "z": "Its Fisher transform", "var": "The variance of z, 1/(n - 3)"}
-    d_p = {"model": "Predictor",
+    d_p = {"predictor": "Predictor",
            "vs_fitness_k": "Genes pooled, against the fitness score",
            "vs_fitness_rho": "Pooled rho against the fitness score (DerSimonian-Laird)",
            "vs_fitness_ci_lo": "Lower bound of its 95% interval",
@@ -511,12 +581,72 @@ def s11(I: Inputs) -> Table:
                  [Sheet("by_gene", r, d_r), Sheet("pooled", pooled, d_p)])
 
 
+MAVEDB_GROUPS = ["human", "other_natural", "designed_stability"]
+ACCOUNTING = ["stage", "human", "other_natural_targets", "stability_platform", "total", "definition"]
+
+
+def mavedb_accounting(I: Inputs) -> pd.DataFrame:
+    """The score sets at each stage in each group, from the survey and the ceilings; checked
+    against mavedb_accounting_v2.tsv where it holds the same counts."""
+    sv = I.tsv("mavedb_survey")
+    cv = I.tsv("mavedb_ceilings")
+    hu = _true(sv["human"])
+    ok = sv["permits"].isin(["errors", "replicates"])
+    grp = pd.Series(np.where(sv["platform"].astype(str) == "designed_stability", "designed_stability",
+                             np.where(hu, "human", "other_natural")), index=sv.index)
+    if (len(cv) != int(ok.sum())
+            or dict(zip(sv.loc[ok, "urn"], grp[ok])) != dict(zip(cv["urn"], cv["stratum"]))):
+        raise ValueError("S12: the survey's groups differ from mavedb_ceilings_v2's strata")
+    stages = [("Published", grp.value_counts(),
+               "Every published MaveDB score set, enumerated through the API (the survey)"),
+              ("With error information", cv["stratum"].value_counts(),
+               "Score sets with a per-variant error column or replicates whose mean reproduces "
+               "the score: the candidates for a ceiling"),
+              ("With a usable ceiling", cv[cv["status"] == "ok"]["stratum"].value_counts(),
+               "Candidates with a usable ceiling: at least 50 scored variants and a "
+               "variance-scale reliability above 0 and below 0.99")]
+    rows = []
+    for stage, c, d in stages:
+        rows.append({"stage": stage, "human": int(c.get("human", 0)),
+                     "other_natural_targets": int(c.get("other_natural", 0)),
+                     "stability_platform": int(c.get("designed_stability", 0)),
+                     "total": int(c.sum()), "definition": d})
+    rows.append({"stage": "Published, a human target in any group", "total": int(hu.sum()),
+                 "definition": "Score sets with a human target, the stability platform's "
+                               "included (the survey's human column)"})
+    rows.append({"stage": "Of these, with error information", "total": int((hu & ok).sum()),
+                 "definition": "The same score sets with a per-variant error column or "
+                               "replicates whose mean reproduces the score"})
+    t = pd.DataFrame(rows, columns=ACCOUNTING)
+    for c in ("human", "other_natural_targets", "stability_platform", "total"):
+        t[c] = t[c].astype("Int64")
+    ac = I.tsv("mavedb_accounting").set_index("metric")["count"]
+    want = {("With error information", "human"): "paper counting class: human ceiling candidates",
+            ("With a usable ceiling", "human"): "ceilings computed (paper class)",
+            ("With error information", "total"): "ceiling candidates, all deposits",
+            ("With a usable ceiling", "total"): "ceilings computed, all deposits",
+            ("Published", "total"): "published score sets",
+            ("Published, a human target in any group", "total"): "human score sets",
+            ("Of these, with error information", "total"): "human permitting an estimate"}
+    v = t.set_index("stage")
+    bad = {k: (int(v.at[k[0], k[1]]), int(ac[m])) for k, m in want.items()
+           if int(v.at[k[0], k[1]]) != int(ac[m])}
+    if bad:
+        raise ValueError(f"S12 accounting differs from mavedb_accounting_v2.tsv: {bad}")
+    return t
+
+
 def s12(I: Inputs) -> Table:
     sv = I.tsv("mavedb_survey")
     ra = I.tsv("mavedb_survey_reaudit")
     cv = I.tsv("mavedb_ceilings")
     rk = I.tsv("mavedb_rank_ceilings")
-    ac = I.tsv("mavedb_accounting")
+    ac = mavedb_accounting(I)
+    platform = ("stability platform: the protease-resistance stability platform, whatever the "
+                "target; other (designed_stability and other in the outputs)")
+    group = ("The score set's group: stability platform (the platform, whatever the target); "
+             "human (a human target, outside the platform); other natural targets (the rest). "
+             "In the outputs designed_stability, human, other_natural")
     d_sv = {"n_variants": "Variants in the score table", "n_columns": "Columns of the score table",
             "all_columns": "The score table's columns",
             "replicate_columns": "Columns matching the replicate pattern",
@@ -528,7 +658,7 @@ def s12(I: Inputs) -> Table:
             "permits": "replicates, errors, replicates_unverified or none",
             "note": "Note of the survey", "human": "Target judged human (taxonomy, assembly or accession)",
             "human_basis": "What the human flag rests on",
-            "platform": "designed_stability: the protease-resistance stability platform; other",
+            "platform": platform,
             "platform_basis": "What the platform flag rests on"}
     d_ra = {"stratum": "Audit stratum: conventional, interval_prefix, sigma, err (the form of "
                        "the error column's name) or none",
@@ -563,31 +693,41 @@ def s12(I: Inputs) -> Table:
             "note": "Note", "human": "Target judged human",
             "target_genes": "Target names of the record",
             "platform": "As in the survey",
-            "stratum": "human, other_natural or designed_stability (the platform)",
+            "group": group,
             "error_column_choice": "How the error column was chosen among several",
             "revised": "What the row changed against the first version"}
     d_rk = {"platform": "As in the survey",
             "error_column": "The error column used (replicates: the replicate columns)",
-            "n": "Variants the rank-scale ceiling used", "n_v2": "Variants of the variance-scale ceiling",
+            "n": "Variants the rank-scale ceiling used",
+            "n_variance": "Variants of the variance-scale ceiling (the ceilings sheet)",
             "n_variance_here": "Variants of the variance-scale ceiling computed again",
             "table_source": "Where the score table was read from",
             "table_sha256": "SHA-256 of the score table (the first 16 characters)",
             "fetched_utc": "When the table was fetched",
-            "ceiling_v2": "Variance-scale ceiling (mavedb_ceilings_v2)",
+            "ceiling_variance": "Variance-scale ceiling (the ceilings sheet's ceiling)",
             "ceiling_variance_here": "The same computed again",
-            "reproduces_v2": "True when n and the ceiling agree with v2 (within 1e-9)",
+            "reproduces_variance": "True when n and the ceiling computed again agree with the "
+                                   "ceilings sheet (within 1e-9)",
             "pooled_se": "sqrt(mean SE^2), the pooled standard error",
-            "rank_reliability_own": "Expected Spearman rho between two simulated measurements",
-            "ceiling_rank_own": "Rank-scale ceiling, deposited-error model (point estimate)",
-            "floor_own": "No-signal floor: 95th percentile of 100 null data sets",
-            "above_floor": "True when ceiling_rank_own exceeds floor_own",
-            "difference": "ceiling_rank_own - ceiling_variance_here",
+            "rank_reliability": "Expected Spearman rho between two simulated measurements",
+            "ceiling_rank": "Rank-scale ceiling, deposited-error model (point estimate)",
+            "floor_rank": "No-signal floor: 95th percentile of 100 null data sets",
+            "above_floor": "True when ceiling_rank exceeds floor_rank",
+            "difference": "ceiling_rank - ceiling_variance_here",
             "replicate_mean_max_abs_diff": "replicates: largest difference between score and replicate mean",
             "seed": "Seed of the point estimate", "null_seed": "Seed of the null data sets",
             "status": "ok", "note": "How the standard error was taken",
-            "stratum": "human, other_natural or designed_stability (the platform)"}
-    d_ac = {"metric": "What is counted", "count": "The count", "denominator": "The denominator",
-            "fraction": "count / denominator", "definition": "Definition"}
+            "group": group}
+    d_ac = {"stage": "Published; with error information (the candidates for a ceiling); with a "
+                     "usable ceiling. The last two rows count the score sets with a human "
+                     "target in every group",
+            "human": "Human score sets: a human target, outside the stability platform",
+            "other_natural_targets": "Score sets of other natural targets, outside the platform",
+            "stability_platform": "Score sets of the protease-resistance stability platform, "
+                                  "whatever the target",
+            "total": "All three groups; in the last two rows, the score sets with a human target, "
+                     "whatever their group",
+            "definition": "What the row counts"}
     return Table(12, "MaveDB: the survey of every published score set, the audit, and the ceilings "
                      "on both scales",
                  [paths.name(k) for k in ("mavedb_survey", "mavedb_survey_reaudit",
@@ -595,9 +735,13 @@ def s12(I: Inputs) -> Table:
                                           "mavedb_accounting")],
                  "survey: every published score set; audit: the stratified sample (verdicts as "
                  "written in config/mavedb_reaudit.yaml, each with its evidence); ceilings: every "
-                 "candidate; rank_ceilings: the 820 score sets with a usable ceiling; accounting",
-                 [Sheet("survey", sv, d_sv), Sheet("audit", ra, d_ra), Sheet("ceilings", cv, d_cv),
-                  Sheet("rank_ceilings", rk, d_rk), Sheet("accounting", ac, d_ac)])
+                 "candidate; rank_ceilings: the 820 score sets with a usable ceiling; "
+                 "accounting: the score sets at each stage in each group, counted from the "
+                 "survey and the ceilings and checked against mavedb_accounting_v2.tsv",
+                 [Sheet("survey", sv, d_sv), Sheet("audit", ra, d_ra, keep=("stratum",)),
+                  Sheet("ceilings", cv, d_cv, rename={"stratum": "group"}),
+                  Sheet("rank_ceilings", rk, d_rk, rename={"stratum": "group", "floor_own": "floor_rank"}),
+                  Sheet("accounting", ac, d_ac)])
 
 
 def s13(I: Inputs) -> Table:
@@ -618,46 +762,7 @@ def s13(I: Inputs) -> Table:
                  [Sheet("definition_change", t, d)])
 
 
-def s14(I: Inputs) -> Table:
-    t = I.tsv("proteingym_rank")
-    js = I.json("proteingym_rank_summary")
-    sm = js["summary"]
-    rows = [("experiments", sm["experiments"])]
-    for k in ("ceiling_rank", "ceiling_variance", "rho_best", "rho_best_over_ceiling",
-              "rho_best_over_ceiling_variance"):
-        for s in ("median", "min", "max"):
-            rows.append((f"{k}_{s}", sm[k][s]))
-    for k in ("spearman_ceiling_rank_vs_rho_best", "spearman_ceiling_variance_vs_rho_best"):
-        for s in ("rho", "ci_lo", "ci_hi", "resamples", "seed"):
-            rows.append((f"{k}_{s}", sm[k][s]))
-    rows += [("experiments_rho_over_ceiling_above_1", sm["experiments_rho_over_ceiling_above_1"]),
-             ("models", t["n_models"].iloc[0]),
-             ("models_dropped_for_missing_rho", "; ".join(js["models_dropped_for_missing_rho"]))]
-    summ = pd.DataFrame(rows, columns=["quantity", "value"])
-    d_t = {"DMS_id": "ProteinGym experiment", "uniprot_id": "ProteinGym's target entry",
-           "urn": "The paired MaveDB score set", "method": "Its error information",
-           "n_deposit": "Variants of the rank-scale ceiling",
-           "n_proteingym": "ProteinGym's single mutants",
-           "ceiling_variance": "Variance-scale ceiling (mavedb_ceilings_v2)",
-           "ceiling_rank": "Rank-scale ceiling, point estimate (mavedb_rank_ceilings_v1)",
-           "floor_rank": "Its no-signal floor",
-           "best_model": "The ProteinGym model with the highest rho on the experiment",
-           "rho_best": "Its rho (ProteinGym's DMS-level Spearman)",
-           "rho_best_over_ceiling": "rho_best / ceiling_rank",
-           "rho_best_over_ceiling_variance": "rho_best / ceiling_variance",
-           "rho_median": "Median rho over the models", "n_models": "Models with a rho for every experiment"}
-    d_s = {"quantity": "Summary quantity (medians and ranges over the experiments; Spearman "
-                       "correlations across experiments with a 95% interval from resamples of "
-                       "experiments)", "value": "Its value"}
-    return Table(14, "ProteinGym experiments paired with MaveDB score sets: the rank-scale ceiling "
-                     "and the models' correlations",
-                 [paths.name("proteingym_rank"), paths.name("proteingym_rank_summary")],
-                 "The experiments atlas.proteingym_pilot's rules pair with a score set whose "
-                 "rank-scale ceiling exceeds its no-signal floor",
-                 [Sheet("experiments", t, d_t), Sheet("summary", summ, d_s)])
-
-
-TABLES = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13, s14]
+TABLES = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11, s12, s13]
 
 
 # --------------------------------------------------------------------------------------
@@ -676,22 +781,24 @@ def description(t: Table) -> list[list]:
             ["Sources", "; ".join(t.sources)],
             ["Rows", t.rows],
             ["As text", "; ".join(tsv_names(t)) + " (full precision; the workbook's numbers "
-                        "carry 16 significant digits)"]]
+                        "carry 16 significant digits)"],
+            ["Names", "Columns and values carry the manuscript's words; where a column is "
+                      "renamed, its name in the source file is given below (Name in the outputs)"]]
     rows += [[k, v] for k, v in t.extra]
-    rows += [[], ["Sheet", "Column", "Definition"]]
+    rows += [[], list(HEADER)]
     for s in t.sheets:
         for c in s.frame.columns:
             d = s.defs.get(c, DEF.get(c))
             if d is None:
                 raise KeyError(f"S{t.number} Table, sheet {s.name}: no definition for {c}")
-            rows.append([s.name, c, d])
+            rows.append([s.name, c, d, s.origin.get(c, "")])
     return rows
 
 
 def _cell(v):
     """A value as the workbook stores it: an integer beyond 2^53 (a 64-bit seed) as text,
-    which a spreadsheet's numbers cannot hold exactly."""
-    if v is None:
+    which a spreadsheet's numbers cannot hold exactly; a missing value as an empty cell."""
+    if v is None or v is pd.NA:
         return None
     if hasattr(v, "item"):
         v = v.item()
@@ -711,12 +818,12 @@ def write_xlsx(path: Path, t: Table) -> None:
     rows = description(t)
     for r in rows:
         ws.append(r)
-    head = rows.index(["Sheet", "Column", "Definition"]) + 1
+    head = rows.index(list(HEADER)) + 1
     for i in range(1, head - 1):
         ws.cell(row=i, column=1).font = Font(bold=True)
     for c in ws[head]:
         c.font = Font(bold=True)
-    for col, width in zip("ABC", (24, 36, 110)):
+    for col, width in zip("ABCD", (24, 36, 110, 30)):
         ws.column_dimensions[col].width = width
     for s in t.sheets:
         sh = wb.create_sheet(title=s.name[:31])

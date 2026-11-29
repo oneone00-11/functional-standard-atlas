@@ -15,6 +15,11 @@ GENE_GROUP       the gene groups (core, external) -> atlas, additional
 MAVEDB_GROUP     the MaveDB groups (mavedb_ceilings_v2's stratum) -> their words;
                  MAVEDB_GROUP_LABEL the same as a figure legend writes them
 call_rule        a score set's call rule (deposit_call_auroc_v1.json) -> its words
+
+For the supplementary tables (atlas.supplement_tables): COLUMN, the columns renamed for the
+reader (a sheet may override one); VALUES, the words of the values of a column, by the
+reader's column name (VALUES_PARTIAL: a free-text column's few values that read otherwise);
+RESOURCE_ID, predictor_resources_v2's names -> the predictor column (S1 Table's pipeline_id).
 """
 from __future__ import annotations
 
@@ -80,5 +85,63 @@ def call_rule(rule: str) -> str:
     raise ValueError(f"a call rule with no words here: {rule}")
 
 
-if sorted(PREDICTOR) != sorted(PREDICTORS):
+# --------------------------------------------------------------------------------------
+# the supplementary tables
+# --------------------------------------------------------------------------------------
+# a pipeline column -> its name for the reader: no version suffix; "own" (the deposited
+# errors) -> deposited, v2 (the variance scale) -> variance, realisation -> rho_over_ceiling
+COLUMN = {
+    "stratum": "region",
+    "model": "predictor", "model_a": "predictor_a", "model_b": "predictor_b",
+    "group": "gene_group",
+    "realisation_neutral": "rho_over_ceiling_neutral",
+    "realisation_neutral_lo": "rho_over_ceiling_neutral_lo",
+    "realisation_neutral_hi": "rho_over_ceiling_neutral_hi",
+    "ceiling_own": "ceiling_deposited", "ceiling_own_lo": "ceiling_deposited_lo",
+    "ceiling_own_hi": "ceiling_deposited_hi", "floor_own": "floor_deposited",
+    "estimable_own": "estimable_deposited",
+    "realisation_own": "rho_over_ceiling_deposited",
+    "realisation_own_lo": "rho_over_ceiling_deposited_lo",
+    "realisation_own_hi": "rho_over_ceiling_deposited_hi",
+    "ceiling_v2": "ceiling_variance", "ceiling_lo_v2": "ceiling_variance_lo",
+    "ceiling_hi_v2": "ceiling_variance_hi",
+    "realisation_v2": "rho_over_ceiling_variance",
+    "pred_own": "pred_deposited", "pred_minus_obs_own": "pred_minus_obs_deposited",
+    "ceiling_own_model": "ceiling_deposited_model",
+    "n_v2": "n_variance", "reproduces_v2": "reproduces_variance",
+    "ceiling_rank_own": "ceiling_rank", "rank_reliability_own": "rank_reliability",
+}
+# a model or set over the whole gene or score set, beside the regions (S5, S6 Tables)
+WHOLE = {"gene": "whole gene", "deposit": "whole score set"}
+PLATFORM = {"designed_stability": "stability platform", "other": "other"}
+COMPARISON = {"rna_vs_fitness": "rna_vs_fitness", "model_vs_fitness": "predictor_vs_fitness",
+              "model_vs_rna": "predictor_vs_rna"}
+# by the reader's column name; every value must have its words
+VALUES = {
+    "region": {**REGION, **UNION, **WHOLE},
+    "predictor": {**PREDICTOR, "(assay itself)": "(assay itself)"},
+    "predictor_a": PREDICTOR, "predictor_b": PREDICTOR,
+    "gene_group": GENE_GROUP,
+    "error_model": ERROR_MODEL,
+    "group": MAVEDB_GROUP,
+    "platform": PLATFORM,
+    "comparison": COMPARISON,
+}
+# free text with "deposit" as a noun, where a value is one of a few
+VALUES_PARTIAL = {"classes_source": {"the deposit carries no functional classification":
+                                     "the score set carries no functional classification"}}
+RESOURCE_ID = {
+    "AlphaGenome": "alphagenome", "SpliceAI": "spliceai_ds", "Pangolin": "pangolin_score",
+    "CADD": "cadd", "AlphaMissense": "alphamissense", "Evo2-7B": "evo2", "GPN-MSA": "gpn_msa",
+    "NT-v2-500M": "nucleotide_transformer", "phyloP-100way": "phylop100way",
+    "phastCons-100way": "phastcons100way", "gnomAD AF (global)": "gnomad_af_global",
+    "gnomAD AF (popmax)": "gnomad_af_popmax", "REVEL": "revel", "BayesDel (addAF)": "bayesdel_addaf",
+    "ClinPred": "clinpred", "MetaRNN": "metarnn", "PrimateAI": "primateai", "VEST4": "vest4",
+    "ESM-1b": "esm1b", "AlphaGenome Atlas AVI": "avi",
+    "AlphaGenome Atlas SPLICE_SITES": "avi_splice_sites",
+    "AlphaGenome Atlas SPLICE_SITE_USAGE": "avi_splice_site_usage",
+    "AlphaGenome Atlas SPLICE_JUNCTIONS": "avi_splice_junctions",
+}
+
+if sorted(PREDICTOR) != sorted(PREDICTORS) or sorted(RESOURCE_ID.values()) != sorted(PREDICTORS):
     raise ValueError("atlas.manuscript_names: the predictors differ from atlas.predictors")

@@ -85,7 +85,7 @@ NAMES: dict[str, str] = {
     # the six main figures (figures/v6/): a directory holding FigN.tif, FigN.pdf, FigN.png,
     # figN_data.tsv and legend_facts.md (the names inside: figures/v6/style.py)
     "figures": "figures_v6",
-    # the supplementary tables S1-S14 (atlas.supplement_tables): Sn_Table.xlsx and .tsv
+    # the supplementary tables S1-S13 (atlas.supplement_tables): Sn_Table.xlsx and .tsv
     "supplement": "supplement_v6",
     # the other analyses that read the matrix
     "tie_audit": "tie_audit_v2.tsv",

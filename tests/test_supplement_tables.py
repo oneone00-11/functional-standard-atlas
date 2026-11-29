@@ -19,11 +19,11 @@ ROWS = {1: {"predictors": 23}, 2: {"per_gene": 469, "pooled": 115},
         3: {"regions": 39, "unions": 18}, 4: {"regions": 676, "unions": 340},
         5: {"error_models": 24, "error_scale": 40}, 6: {"validation": 15},
         7: {"control_classes": 12, "lof_level": 77, "canonical_sites": 12},
-        8: {"regions": 39, "unions all, all intronic": 18},
-        9: {"auroc": 719, "abnormal_by_region": 59}, 10: {"pairs": 63},
+        8: {"regions": 39, "unions": 18},
+        9: {"auroc": 494, "unions": 225, "abnormal_by_region": 59}, 10: {"pairs": 63},
         11: {"by_gene": 188, "pooled": 23},
-        12: {"survey": 2803, "audit": 142, "ceilings": 2452, "rank_ceilings": 820, "accounting": 9},
-        13: {"definition_change": 49}, 14: {"experiments": 19, "summary": 29}}
+        12: {"survey": 2803, "audit": 142, "ceilings": 2452, "rank_ceilings": 820, "accounting": 5},
+        13: {"definition_change": 49}}
 
 
 def _delivered() -> Path:
@@ -61,6 +61,6 @@ def test_computed_again_the_same_bytes(tmp_path):
     _delivered()
     assert st.main(["--out", str(tmp_path)]) == 0
     names = sorted(p.name for p in D.iterdir())
-    assert len(names) == 42 and names == sorted(p.name for p in tmp_path.iterdir())
+    assert len(names) == 40 and names == sorted(p.name for p in tmp_path.iterdir())
     for name in names:
         assert (tmp_path / name).read_bytes() == (D / name).read_bytes(), name
