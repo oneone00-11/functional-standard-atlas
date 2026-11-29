@@ -75,6 +75,8 @@ NAMES: dict[str, str] = {
     # the manuscript's derived quantities, figures, tables and supplementary tables (A5)
     "manuscript_summaries": "manuscript_summaries_v1.tsv",
     "manuscript_summaries_summary": "manuscript_summaries_v1.json",
+    "proteingym_rank": "proteingym_rank_v1.tsv",
+    "proteingym_rank_summary": "proteingym_rank_v1.json",
     # the other analyses that read the matrix
     "tie_audit": "tie_audit_v2.tsv",
     "power": "power_v2.tsv",
