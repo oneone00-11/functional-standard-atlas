@@ -35,7 +35,15 @@ here, either a field of an output's record (named, not copied) or a constant of 
 
 Further groups, for the tables and figures: the SNVs of each gene in each region (Table
 1) and of the atlas in each region (Fig 1B); every number of Table 2 (section table_2);
-the counts the figures print; sqrt(1 - q^3) at q = 0.5, 0.85 and 0.97 (S1 Text).
+the counts the figures print; sqrt(1 - q^3) at q = 0.5, 0.85 and 0.97 and 1 - q^3 at q =
+0.85 (S1 Text). For S1 Text (A6.1): the self-test on data simulated from the atlas (the
+part real_cells of the self-test table: its rows, those whose mean bias lies within 0.05,
+and the region, true ceilings and mean biases of the others), and the share of tied
+scores (ties.*): in each 3-10 bp set of Fig 2B (the genes with an estimable ceiling x
+SpliceAI, Pangolin and AlphaGenome), the SNVs whose score another SNV of the set shares,
+the set rebuilt as atlas.matched_ceilings builds it and checked against the cell's set_sha;
+per predictor the largest share across genes. The constants also hold the parameters of
+the self-test and the figure scripts' own numbers that the legends print.
 
 Usage (PYTHONPATH=src):
     python -m atlas.manuscript_summaries                # results/manuscript_summaries_v1.*
@@ -44,6 +52,7 @@ Usage (PYTHONPATH=src):
 from __future__ import annotations
 
 import argparse
+import ast
 import json
 import math
 import re
@@ -72,6 +81,9 @@ FIG5_NONSENSE = ["RAD51D", "BRCA1"]     # the two genes whose nonsense SNVs Fig 
 SGE_TITLE = re.compile(r"SGE|saturation genome editing", re.I)
 NONUNIFORM_RATIO = 2.0    # nonsense scatter at least twice the neutral class's
 Q_VALUES = (0.5, 0.85, 0.97)
+Q_TIES = 0.85             # 1 - q^3: the expected correlation of a predictor without ties (S1 Text)
+CEILING_LOW = 0.90        # the share of human score sets with a ceiling below this (Fig 6C)
+TIES_AT_MOST = 0.05       # "nearly every variant a score of its own": no share of ties above this
 MINUS = "−"
 
 
@@ -336,6 +348,12 @@ def concept(R: Rows) -> None:
         R.add("concept.sqrt_1_minus_q3.q_" + str(q).replace(".", "_"), v, dec(v), f"sqrt(1 - q^3) at q = {q}: the Spearman ceiling of an error-free "
               f"measurement when a fraction q of the variants share one true value", "formula",
               "results_3; s1_text" if q == 0.85 else "s1_text")
+    v = 1 - Q_TIES ** 3
+    R.add("concept.one_minus_q3.q_" + str(Q_TIES).replace(".", "_"), v, dec(v),
+          f"1 - q^3 at q = {Q_TIES}: the expected Spearman correlation with an error-free "
+          f"measurement of a predictor that orders every variant with an effect correctly and "
+          f"gives distinct scores to the variants without effect (the square of the ceiling)",
+          "formula", "s1_text")
 
 
 def calls(R: Rows, I: Inputs) -> None:
@@ -369,9 +387,9 @@ def selftest(R: Rows, I: Inputs) -> None:
         raise ValueError(f"self-test: {len(z)} rows without effect")
     d = "self-test with known truth, the four settings without effect (two errors x n 1,500 and 300): estimate_mean"
     R.add("selftest.no_effect.estimate_mean.min", float(z["estimate_mean"].min()),
-          dec(z["estimate_mean"].min()), d + ", the lowest", src, "results_3")
+          dec(z["estimate_mean"].min()), d + ", the lowest", src, "results_3; s1_text")
     R.add("selftest.no_effect.estimate_mean.max", float(z["estimate_mean"].max()),
-          dec(z["estimate_mean"].max()), d + ", the highest", src, "results_3")
+          dec(z["estimate_mean"].max()), d + ", the highest", src, "results_3; s1_text")
     # the settings: each pattern of true values (the record's cases) with each error
     # distribution (its errors)
     kt = I.json("rank_ceiling_selftest_summary")["selftest"]["known_truth"]
@@ -383,10 +401,10 @@ def selftest(R: Rows, I: Inputs) -> None:
     R.add("selftest.settings", len(k), cnt(len(k)),
           f"self-test with known truth: settings, the rows of part known_truth (each pattern of "
           f"true values with each of the {len(errors)} error distributions, "
-          f"selftest.known_truth.errors: {', '.join(errors)})", src2, "methods")
+          f"selftest.known_truth.errors: {', '.join(errors)})", src2, "methods; s1_text")
     R.add("selftest.patterns", len(cases), cnt(len(cases)),
           "self-test with known truth: patterns of true values, selftest.known_truth.cases ("
-          + ", ".join(cases) + ")", src2, "methods")
+          + ", ".join(cases) + ")", src2, "methods; s1_text")
     kinds = {"sparse": [c for c in cases if c.startswith("sparse_")],
              "continuous": [c for c in cases if c == "continuous"],
              "absent": [c for c in cases if c.startswith("no_effect")]}
@@ -398,11 +416,12 @@ def selftest(R: Rows, I: Inputs) -> None:
               + ", ".join(cs) + "; selftest.known_truth.case_text)", src2, "methods")
     w = k[_true(k["signal"])]
     d = "self-test with known truth, the settings with signal (truth >= 0.25)"
-    R.add("selftest.signal.cases", len(w), cnt(len(w)), d + ": rows", src, "results_3; methods")
+    R.add("selftest.signal.cases", len(w), cnt(len(w)), d + ": rows", src,
+          "results_3; methods; s1_text")
     n0 = int((~_true(k["signal"])).sum())
     R.add("selftest.no_signal.cases", n0, cnt(n0),
           "self-test with known truth, the settings without signal (truth below 0.25): rows", src,
-          "methods")
+          "methods; s1_text")
     R.add("selftest.signal.mean_bias.min", float(w["mean_bias"].min()), dec(w["mean_bias"].min()),
           d + ": mean_bias, the lowest", src, "s1_text")
     R.add("selftest.signal.mean_bias.max", float(w["mean_bias"].max()), dec(w["mean_bias"].max()),
@@ -411,6 +430,53 @@ def selftest(R: Rows, I: Inputs) -> None:
           dec(w["mean_bias"].abs().max()), d + ": the largest absolute mean_bias", src, "results_3")
     R.add("selftest.signal.max_abs_error.max", float(w["max_abs_error"].max()),
           dec(w["max_abs_error"].max()), d + ": max_abs_error, the largest", src, "s1_text")
+    real_cells(R, I, s)
+
+
+def real_cells(R: Rows, I: Inputs, s: pd.DataFrame) -> None:
+    """S1 Text, section 5: the part real_cells, one row per gene x region x error model,
+    each data set drawn from the true-value distribution estimated on the cell; a row's mean
+    bias is within 0.05 unless the table flags it (bias_above_0.05: |mean_bias| above
+    atlas.rank_ceiling.REAL_BIAS_TOL)."""
+    from atlas.manuscript_names import REGION as REGION_WORDS
+    from atlas.rank_ceiling import REAL_BIAS_TOL
+    rc = s[s["part"] == "real_cells"].copy()
+    rec = I.json("rank_ceiling_selftest_summary")
+    gene_region = rc["case"].str.split(" ", n=1, expand=True)
+    rc["gene"], rc["region"] = gene_region[0], gene_region[1]
+    beyond = _true(rc["bias_above_0.05"])
+    if not (beyond == (rc["mean_bias"].abs() > REAL_BIAS_TOL)).all():
+        raise ValueError("self-test, real cells: the flag is not |mean_bias| > the tolerance")
+    acc = rec["acceptance"]
+    if not (len(rc) == acc["real_cells_done"] == acc["real_cells_planned"]
+            == rc["gene"].nunique() * rc["region"].nunique() * rc["error"].nunique()
+            and int(beyond.sum()) == acc["real_cells_bias_above_0.05"]):
+        raise ValueError("self-test, real cells: the table and its record disagree")
+    lay = I.layer()
+    with_error = {r: set(lay[lay["stratum"] == r]["gene"]) for r in rc["region"].unique()}
+    if any(set(rc[rc["region"] == r]["gene"]) != g for r, g in with_error.items()):
+        raise ValueError("self-test, real cells: not the genes with error information")
+    src = [F("rank_ceiling_selftest"), F("rank_ceiling_selftest_summary")]
+    d = ("self-test on data simulated from the atlas (part real_cells: gene x region x error "
+         "model, " + ", ".join(sorted(rc["region"].unique())) + ")")
+    R.add("selftest.real_cells.genes", rc["gene"].nunique(), cnt(rc["gene"].nunique()),
+          d + ": genes, those with error information in both regions", src, "s1_text")
+    R.add("selftest.real_cells.rows", len(rc), cnt(len(rc)), d + ": rows", src, "s1_text")
+    R.add("selftest.real_cells.within_0_05", int((~beyond).sum()), cnt((~beyond).sum()),
+          d + ": rows whose mean bias is within 0.05 in absolute value", src, "s1_text")
+    b = rc[beyond]
+    R.add("selftest.real_cells.beyond_0_05", len(b), cnt(len(b)),
+          d + ": rows whose mean bias exceeds 0.05 in absolute value (bias_above_0.05)", src,
+          "s1_text")
+    regions = sorted(b["region"].unique())
+    R.add("selftest.real_cells.beyond_0_05.regions", " and ".join(regions),
+          " and ".join(REGION_WORDS[r] for r in regions),
+          d + ": the regions of the rows beyond 0.05", src, "s1_text")
+    for col, tag in (("truth_mean", "truth"), ("mean_bias", "mean_bias")):
+        R.add(f"selftest.real_cells.beyond_0_05.{tag}.min", float(b[col].min()),
+              dec(b[col].min()), d + f": the rows beyond 0.05, {col}, the lowest", src, "s1_text")
+        R.add(f"selftest.real_cells.beyond_0_05.{tag}.max", float(b[col].max()),
+              dec(b[col].max()), d + f": the rows beyond 0.05, {col}, the highest", src, "s1_text")
 
 
 def validation(R: Rows, I: Inputs) -> None:
@@ -710,6 +776,42 @@ def shares(R: Rows, I: Inputs) -> None:
     R.add("share.splice_11_50.pangolin_highest", n, "each" if n == len(top) else cnt(n),
           "genes at splice_11_50 in which Pangolin has the highest rho / ceiling of the three "
           "splice predictors", src, "results_5")
+
+
+def ties(R: Rows, I: Inputs) -> None:
+    """The share of tied scores in the 3-10 bp sets of Fig 2B: per gene with an estimable
+    ceiling and per splice predictor, the SNVs whose score at least one other SNV of the same
+    set shares exactly, over the SNVs of the set; the set rebuilt from the score tables as
+    atlas.matched_ceilings builds its cells, and its sha256 checked against the cell's
+    set_sha (and its size against n), so that the share is taken on the variants of the
+    rho / ceiling it qualifies."""
+    import hashlib
+
+    from atlas import matched_ceilings as mc
+    m = I.matched()
+    e = m[(m["stratum"] == "splice_3_10") & m["model"].isin(SPLICE3) & m["entering"]]
+    core = mc.load_core(paths.path("score_matrix", I.results), paths.path("assay_aux", I.results))
+    ext = mc.load_external(paths.path("external_scores", I.results))
+    tasks = {t[0]: t[2] for t in mc.cell_tasks(pd.concat([core, ext], ignore_index=True),
+                                               SPLICE3, ["splice_3_10"], scopes=("snv",))}
+    share = {}
+    for r in e.itertuples(index=False):
+        a = tasks[(r.group, r.gene, "splice_3_10", r.model, "snv")]
+        sha = hashlib.sha256("\n".join(sorted(a["ids"])).encode()).hexdigest()[:16]
+        if sha != r.set_sha or len(a["x"]) != int(r.n):
+            raise ValueError(f"ties: the set of {r.gene} x {r.model} is not the cell's")
+        share[(r.gene, r.model)] = float(pd.Series(a["x"]).duplicated(keep=False).mean())
+    genes = sorted({g for g, _ in share})
+    if any((g, p) not in share for g in genes for p in SPLICE3):
+        raise ValueError("ties: a gene without all three splice predictors")
+    src = [F("matched_ceilings"), F("score_matrix"), F("assay_aux"), F("external_scores")]
+    for p in SPLICE3:
+        by_gene = {g: share[(g, p)] for g in genes}
+        top = max(by_gene, key=by_gene.get)
+        R.add(f"ties.splice_3_10.{p}.max", by_gene[top], pct(by_gene[top], 1),
+              f"{NAMES[p]} at splice_3_10, the {len(genes)} genes with an estimable ceiling "
+              f"({', '.join(genes)}): the share of the cell's SNVs whose score another SNV of the "
+              f"cell shares exactly, the highest gene ({top})", src, "s1_text; discussion")
 
 
 def aurocs(R: Rows, I: Inputs) -> None:
@@ -1052,12 +1154,12 @@ def mavedb(R: Rows, I: Inputs) -> None:
     R.add("mavedb.rank.human.rank_median", float(h["ceiling_rank_own"].median()),
           dec(h["ceiling_rank_own"].median()), d + ": the rank-scale ceiling, median", src,
           "results_8")
-    R.add("mavedb.rank.human.variance_below_0_90", float((h["ceiling_v2"] < 0.9).mean()),
-          pct((h["ceiling_v2"] < 0.9).mean()), d + ": share with a variance-scale ceiling "
+    R.add("mavedb.rank.human.variance_below_0_90", float((h["ceiling_v2"] < CEILING_LOW).mean()),
+          pct((h["ceiling_v2"] < CEILING_LOW).mean()), d + ": share with a variance-scale ceiling "
           "below 0.90", src, "abstract; results_8")
-    R.add("mavedb.rank.human.rank_below_0_90", float((h["ceiling_rank_own"] < 0.9).mean()),
-          pct((h["ceiling_rank_own"] < 0.9).mean()), d + ": share with a rank-scale ceiling "
-          "below 0.90", src, "abstract; results_8")
+    R.add("mavedb.rank.human.rank_below_0_90", float((h["ceiling_rank_own"] < CEILING_LOW).mean()),
+          pct((h["ceiling_rank_own"] < CEILING_LOW).mean()), d + ": share with a rank-scale "
+          "ceiling below 0.90", src, "abstract; results_8")
     R.add("mavedb.rank.human.rank_lower", int((h["difference"] < 0).sum()), "most",
           d + f": the rank-scale ceiling the lower of the two ({int((h['difference'] < 0).sum())}"
           f" of {len(h)})", src, "discussion")
@@ -1085,6 +1187,11 @@ BOUNDS = {   # key: (relation, bound: "text" or a number, the statement)
     "auroc.splice_11_50.CTCF.max": ("<", 0.5, "CTCF ... with AUROCs below 0.5 at 11-50 bp"),
     "canonical.sensitivity.lof_share.min": (">", 0.5, "more than half of these SNVs scored at the loss-of-function level"),
     "mavedb.published.designed_stability_share": (">", 0.5, "More than half of the published score sets, 1,623, came from a single protein-stability platform"),
+    "selftest.signal.max_abs_error.max": ("<=", "text", "no data set was off by more than 0.05 (S1 Text)"),
+    **{f"ties.splice_3_10.{p}.max": ("<=", TIES_AT_MOST,
+                                     "these predictors give nearly every variant a score of its own "
+                                     "(no share of tied scores above 0.05; S1 Text, discussion)")
+       for p in SPLICE3},
 }
 OPS = {"<=": lambda a, b: a <= b, "<": lambda a, b: a < b, ">=": lambda a, b: a >= b,
        ">": lambda a, b: a > b}
@@ -1178,6 +1285,59 @@ CODE = [
      r"if rel <= (\d+):\n\s+return \"degenerate\"", "literal in classify_rel", None),
     ("0.99", "a variance-scale reliability at or above 0.99: suspicious", "src/atlas/mavedb_ceilings.py",
      r"if rel >= ([\d.]+):\n\s+return \"suspicious\"", "literal in classify_rel", None),
+    # A6.1: numbers of the legends, table notes, S1 Text and supporting information
+    ("95%", "the deposited 95% interval: the two-sided coverage of z = 1.96 (CI_Z)",
+     "src/atlas/external_reliability.py", r"^CI_Z = ([\d.]+)$", "CI_Z", "z_two_sided"),
+    ("95%", "Fig 2A: the interval of a pooled rho, the pooled estimate +- 1.96 standard errors "
+     "(DerSimonian-Laird on Fisher's z)", "src/atlas/evaluate.py",
+     r'"ci_lo": pooled - ([\d.]+) \* se', "literal in dl_pool", "z_two_sided"),
+    ("0.05", "self-test on the atlas's cells: a mean bias beyond 0.05 in absolute value is flagged "
+     "(bias_above_0.05)", "src/atlas/rank_ceiling.py", r"^REAL_BIAS_TOL = ([\d.]+)$",
+     "REAL_BIAS_TOL", None),
+    ("2", "the error models: the neutral-variant and the deposited-error model",
+     "src/atlas/rank_cells.py", r"^MODELS = (\([^)]*\))$", "MODELS", "count"),
+    ("3", "the splice predictors read against the ceiling: SpliceAI, Pangolin and AlphaGenome",
+     "src/atlas/manuscript_summaries.py", r"^SPLICE3 = (\[[^\]]*\])$", "SPLICE3", "count"),
+    ("3", "Table 2: the splice predictors of the intronic regions", "src/atlas/main_tables.py",
+     r"^SPLICE3 = (\[[^\]]*\])$", "SPLICE3", "count"),
+    ("3", "Table 2: the predictors of coding variants in the coding and UTR region",
+     "src/atlas/main_tables.py", r"^CODING3 = (\[[^\]]*\])$", "CODING3", "count"),
+    ("3", "Fig 2C: the splice predictors", "figures/v6/style.py", r"^SPLICE3 = (\[[^\]]*\])$",
+     "SPLICE3", "count"),
+    ("0.90", "the ceiling below which human score sets are counted (mavedb.rank.human.*_below_0_90)",
+     "src/atlas/manuscript_summaries.py", r"^CEILING_LOW = ([\d.]+)", "CEILING_LOW", "number"),
+    ("0.90", "Fig 6C: the dotted line, with the shares below it", "figures/v6/fig6_mavedb.py",
+     r"^THRESHOLD = ([\d.]+)$", "THRESHOLD", "number"),
+    ("0.85", "Fig 3A: the point at q = 0.85", "figures/v6/fig3_ceiling.py", r"^    q85 = ([\d.]+)$",
+     "q85", None),
+    ("0.10", "Fig 3C: the band of differences within 0.10", "figures/v6/fig3_ceiling.py",
+     r"^BAND = ([\d.]+)$", "BAND", None),
+    ("−1", "Fig 1B: the vertical axis from -1", "figures/v6/fig1_atlas.py",
+     r"^YLIM = \((-?[\d.]+), [\d.]+\)$", "YLIM", "number"),
+    ("2.5", "Fig 1B: the vertical axis to 2.5", "figures/v6/fig1_atlas.py",
+     r"^YLIM = \(-?[\d.]+, ([\d.]+)\)$", "YLIM", "number"),
+    ("−1", "Fig 5A, on the scale of Fig 1B: the vertical axis from -1", "figures/v6/fig5_canonical.py",
+     r"^YLIM = \((-?[\d.]+), [\d.]+\)$", "YLIM", "number"),
+    ("2.5", "Fig 5A, on the scale of Fig 1B: the vertical axis to 2.5", "figures/v6/fig5_canonical.py",
+     r"^YLIM = \(-?[\d.]+, ([\d.]+)\)$", "YLIM", "number"),
+    ("250", "Fig 5B: the local-median line is not drawn across more than 250 positions",
+     "figures/v6/fig5_canonical.py", r"^GAP = (\d+)", "GAP", None),
+    ("0.5", "Fig 1B: the dashed line at the loss-of-function level, midway between the class "
+     "medians at 0 and 1", "figures/v6/fig1_atlas.py",
+     r'ax\.axhline\(([\d.]+), color="black", lw=0\.7, ls=\(0, \(3, 2\)\)\)', "literal (the dashed line)",
+     "number"),
+    ("0", "Fig 1B: the dotted line at the median of the neutral class", "figures/v6/fig1_atlas.py",
+     r"for yv in \((\d), 1\):", "literal (the dotted lines)", None),
+    ("1", "Fig 1B: the dotted line at the median of the nonsense class", "figures/v6/fig1_atlas.py",
+     r"for yv in \(0, (\d)\):", "literal (the dotted lines)", None),
+    ("0", "Fig 5A: the dotted line at the median of the neutral class", "figures/v6/fig5_canonical.py",
+     r"for yv in \((\d), 1\):", "literal (the dotted lines)", None),
+    ("1", "Fig 5A: the dotted line at the median of the nonsense class", "figures/v6/fig5_canonical.py",
+     r"for yv in \(0, (\d)\):", "literal (the dotted lines)", None),
+    ("0.5", "Fig 2C: the dashed line at an AUROC of 0.5", "figures/v6/fig2_correlation.py",
+     r'\("auroc", "AUROC", \(0\.3, 1\.0\), ([\d.]+)\)', "literal (the reference lines)", "number"),
+    ("0", "Fig 2C: the dotted line at a rho of 0", "figures/v6/fig2_correlation.py",
+     r'\("rho", "ρ", \(-0\.1, 0\.65\), (-?[\d.]+)\)', "literal (the reference lines)", "number"),
 ]
 # a field of an output's record: (number as printed, meaning, file key, field, how to find the number)
 OUTPUT = [
@@ -1229,6 +1389,39 @@ OUTPUT = [
     ("100", "MaveDB: null data sets for the floor", "mavedb_rank_ceilings_summary", "definition.floor", "in_text"),
     ("1", "AlphaGenome: a 1-Mb interval centred on the variant", "predictor_resources",
      "predictor AlphaGenome: version_or_resource", "tsv_in_text"),
+    # A6.1: the self-test's parameters (S1 Text, section 4) and the supporting information
+    ("1,500", "self-test: variants of the pattern with effects in 15%", "rank_ceiling_selftest_summary",
+     "selftest.known_truth.cases.sparse_15pct.n", "value"),
+    ("1,500", "self-test: variants of the pattern with effects in 3%", "rank_ceiling_selftest_summary",
+     "selftest.known_truth.cases.sparse_3pct.n", "value"),
+    ("500", "self-test: variants of the pattern with continuous effects", "rank_ceiling_selftest_summary",
+     "selftest.known_truth.cases.continuous.n", "value"),
+    ("1,500", "self-test: variants of the larger pattern without effect", "rank_ceiling_selftest_summary",
+     "selftest.known_truth.cases.no_effect.n", "value"),
+    ("300", "self-test: variants of the smaller pattern without effect", "rank_ceiling_selftest_summary",
+     "selftest.known_truth.cases.no_effect_n300.n", "value"),
+    ("15%", "self-test: effects in 15% of the variants", "rank_ceiling_selftest_summary",
+     "selftest.known_truth.case_text.sparse_15pct", "token_in_text"),
+    ("3%", "self-test: effects in 3% of the variants", "rank_ceiling_selftest_summary",
+     "selftest.known_truth.case_text.sparse_3pct", "token_in_text"),
+    ("0", "self-test: the true values of the patterns without effect are all 0, so is their ceiling",
+     "rank_ceiling_selftest_summary", "selftest.known_truth.case_text.no_effect", "token_in_text"),
+    ("95%", "self-test, heavy-tailed errors: 95% standard normal", "rank_ceiling_selftest_summary",
+     "selftest.known_truth.errors.heavy_tailed", "token_in_text"),
+    ("5%", "self-test, heavy-tailed errors: 5% normal with a larger standard deviation",
+     "rank_ceiling_selftest_summary", "selftest.known_truth.errors.heavy_tailed", "token_in_text"),
+    ("3.5", "self-test, heavy-tailed errors: that standard deviation", "rank_ceiling_selftest_summary",
+     "selftest.known_truth.errors.heavy_tailed", "token_in_text"),
+    ("1,300", "self-test, heavy-tailed errors: the further draws of noise alone behind the empirical "
+     "model", "rank_ceiling_selftest_summary", "selftest.known_truth.errors.heavy_tailed", "token_in_text"),
+    ("40", "self-test: the true ceiling over 40 repeats of two simulated measurements",
+     "rank_ceiling_selftest_summary", "selftest.known_truth.truth", "token_in_text"),
+    ("8", "self-test on the atlas's cells: data sets per combination", "rank_ceiling_selftest_summary",
+     "selftest.real_cells.procedure", "token_in_text"),
+    ("4", "validation: the predictions", "rank_ceiling_validation_summary", "definition.predictions",
+     "count"),
+    ("2", "S13 Table: the two definitions of the AlphaGenome score (older and official)",
+     "alphagenome_definition_change", "rho_older, rho_official", "tsv_columns"),
 ]
 
 
@@ -1258,12 +1451,19 @@ def constants(I: Inputs) -> dict:
             got = pct(1 - 2 * float(got))
         elif got is not None and how == "two_sided_percent":
             got = pct(1 - 2 * float(got) / 100)
-        ok = got is not None and (got == number or (number.replace(",", "").replace("%", "")
-                                                    == got.replace("%", "") and not number.endswith("%")))
+        elif got is not None and how == "z_two_sided":       # z -> the coverage of +- z
+            got = pct(math.erf(float(got) / math.sqrt(2)))
+        elif got is not None and how == "count":             # a list or tuple: its items
+            got = str(len(ast.literal_eval(got)))
+        if how == "number":                                  # the same number, however written
+            ok = got is not None and float(got) == text_number(number)
+        else:
+            ok = got is not None and (got == number or (number.replace(",", "").replace("%", "")
+                                                        == got.replace("%", "") and not number.endswith("%")))
         value = got
-        if got is not None and re.fullmatch(r"\d+", got):
+        if got is not None and re.fullmatch(r"-?\d+", got):
             value = int(got)
-        elif got is not None and re.fullmatch(r"\d*\.\d+", got):
+        elif got is not None and re.fullmatch(r"-?\d*\.\d+", got):
             value = float(got)
         code.append({"number": number, "meaning": meaning, "file": rel, "constant": name,
                      "value": value, "resolved": bool(ok)})
@@ -1273,6 +1473,9 @@ def constants(I: Inputs) -> dict:
         if how == "tsv_in_text":
             pr = I.tsv(key).set_index("predictor")
             ok = "1-Mb" in str(pr.at["AlphaGenome", "version_or_resource"])
+        elif how == "tsv_columns":                           # columns, one per item counted
+            cols = [c.strip() for c in field.split(",")]
+            ok = all(c in I.tsv(key).columns for c in cols) and len(cols) == n
         else:
             # a key of atlas.paths, or the file name of an earlier generation's record
             rec = (json.loads((I.results / key).read_text()) if key.endswith(".json")
@@ -1288,6 +1491,9 @@ def constants(I: Inputs) -> dict:
                 ok = sum(str(x).startswith("avi_splice_") for x in v) == n
             elif how in ("in_text", "in_text_percent"):
                 ok = n in _numbers(str(v))
+            elif how == "token_in_text":                     # the printed token itself, 5% not 95%
+                tok = re.escape(number.replace(",", ""))
+                ok = re.search(rf"(?<![\w.]){tok}(?![\d.])", str(v)) is not None
             elif how == "z_1.96":
                 ok = "1.96" in str(v)
         out.append({"number": number, "meaning": meaning,
@@ -1313,6 +1519,7 @@ def build(results: Path = paths.RESULTS) -> pd.DataFrame:
     ceilings(R, I)
     sensitivity(R, I)
     shares(R, I)
+    ties(R, I)
     aurocs(R, I)
     canonical(R, I)
     controls(R, I)
@@ -1419,6 +1626,18 @@ def summary(t: pd.DataFrame, chk: dict, bounds: dict, consts: dict, I: Inputs) -
                                        "title matching " + SGE_TITLE.pattern + " (case ignored)",
                                "urns": sge["urn"].tolist()},
             "q_values": list(Q_VALUES),
+            "q_ties": Q_TIES,
+            "ties": "ties.splice_3_10.<predictor>.max: in each 3-10 bp set of Fig 2B (the genes "
+                    "with an estimable ceiling x SpliceAI, Pangolin and AlphaGenome), the share of "
+                    "the SNVs whose score another SNV of the set shares exactly; the set rebuilt "
+                    "as atlas.matched_ceilings builds its cells and checked against the cell's "
+                    "set_sha and n; per predictor the highest gene. The statement that these "
+                    f"predictors give nearly every variant a score of its own holds while no "
+                    f"share exceeds {TIES_AT_MOST:g} (bound_statements)",
+            "selftest_real_cells": "selftest.real_cells.*: the part real_cells of the self-test "
+                                   "table (gene x region x error model); within 0.05 unless "
+                                   "bias_above_0.05 (|mean_bias| above atlas.rank_ceiling."
+                                   "REAL_BIAS_TOL), checked against the record's acceptance",
             "reads": "results/ only, and the source files named in constants; nothing is "
                      "estimated again",
         },

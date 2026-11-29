@@ -1,6 +1,7 @@
-"""The manuscript's derived quantities (A5.1): rows sampled from every section, their values
-and texts written out here; the text rule; the bound statements; the constants; and the
-module computed again gives the delivered bytes."""
+"""The manuscript's derived quantities (A5.1, A6.1): rows sampled from every section, their
+values and texts written out here; the text rule; the bound statements; the constants; S1
+Text's self-test rows and the shares of tied scores; and the module computed again gives the
+delivered bytes."""
 from __future__ import annotations
 
 import json
@@ -74,6 +75,20 @@ SAMPLES = {
     "figure_6": [("mavedb.published.other_natural", 160, "160"),
                  ("mavedb.ceilings.candidates.other_natural", 77, "77"),
                  ("mavedb.ceilings.ok.designed_stability", 80, "80")],
+    "s1_text": [("concept.one_minus_q3.q_0_85", 0.3858750000000001, "0.39"),
+                ("concept.sqrt_1_minus_q3.q_0_85", 0.6211883772254597, "0.62"),
+                ("selftest.no_signal.cases", 4, "4"),
+                ("selftest.real_cells.genes", 9, "9"), ("selftest.real_cells.rows", 36, "36"),
+                ("selftest.real_cells.within_0_05", 31, "31"),
+                ("selftest.real_cells.beyond_0_05", 5, "5"),
+                ("selftest.real_cells.beyond_0_05.regions", "splice_11_50", "11–50 bp"),
+                ("selftest.real_cells.beyond_0_05.truth.min", 0.046562496043572946, "0.05"),
+                ("selftest.real_cells.beyond_0_05.truth.max", 0.30310686816026083, "0.30"),
+                ("selftest.real_cells.beyond_0_05.mean_bias.min", 0.06139894334858552, "0.06"),
+                ("selftest.real_cells.beyond_0_05.mean_bias.max", 0.11016303911142394, "0.11"),
+                ("ties.splice_3_10.spliceai_ds.max", 0.0026041666666666665, "0.3%"),
+                ("ties.splice_3_10.pangolin_score.max", 0.0, "0.0%"),
+                ("ties.splice_3_10.alphagenome.max", 0.03515625, "3.5%")],
 }
 
 
@@ -196,3 +211,63 @@ def test_computed_again_the_same_bytes(tmp_path):
     assert ms.main(["--out", str(tmp_path)]) == 0
     assert (tmp_path / TSV.name).read_bytes() == TSV.read_bytes()
     assert (tmp_path / JSON.name).read_bytes() == JSON.read_bytes()
+
+
+def test_the_self_test_on_the_atlas_counted_again():
+    """S1 Text, section 5, from the self-test table: the rows of part real_cells, those whose
+    mean bias lies within 0.05, and the others all at 11-50 bp."""
+    t = _table()
+    st = pd.read_csv(paths.path("rank_ceiling_selftest"), sep="\t", float_precision="round_trip")
+    rc = st[st["part"] == "real_cells"]
+    within = rc["mean_bias"].abs() <= 0.05
+    assert int(t.at["selftest.real_cells.rows", "value"]) == len(rc) == 36
+    assert int(t.at["selftest.real_cells.within_0_05", "value"]) == int(within.sum())
+    beyond = rc[~within]
+    assert int(t.at["selftest.real_cells.beyond_0_05", "value"]) == len(beyond)
+    assert set(beyond["case"].str.split(" ").str[1]) == {"splice_11_50"}
+    assert float(t.at["selftest.real_cells.beyond_0_05.truth.min", "value"]) == beyond["truth_mean"].min()
+    assert float(t.at["selftest.real_cells.beyond_0_05.mean_bias.max", "value"]) == beyond["mean_bias"].max()
+
+
+def test_the_shares_of_tied_scores_stay_below_the_bound():
+    """'These predictors give nearly every variant a score of its own': each predictor's
+    largest share of tied scores across the 3-10 bp genes of Fig 2B is at most 0.05, a
+    bound statement that holds; the rows name the eight genes."""
+    if not JSON.exists():
+        pytest.skip(f"{JSON.name} not built in this checkout")
+    t = _table()
+    js = json.loads(JSON.read_text())
+    b = {x["key"]: x for x in js["bound_statements"]}
+    for p in ms.SPLICE3:
+        key = f"ties.splice_3_10.{p}.max"
+        assert b[key]["relation"] == "<=" and b[key]["bound"] == ms.TIES_AT_MOST == 0.05
+        assert b[key]["holds"] and float(t.at[key, "value"]) <= 0.05
+        assert "BAP1, BARD1, BRCA1, CTCF, PALB2, RAD51D, SFPQ, XRCC2" in t.at[key, "definition"]
+    assert "set_sha" in js["definition"]["ties"]
+
+
+def test_the_constants_of_s1_text_and_of_the_figures():
+    """The self-test's parameters are fields of its record, and the numbers the legends
+    print that only the figure scripts hold are constants of those scripts."""
+    if not JSON.exists():
+        pytest.skip(f"{JSON.name} not built in this checkout")
+    c = json.loads(JSON.read_text())["constants"]
+    assert c["all_resolved"]
+    code = {(e["file"], e["number"]) for e in c["code"]}
+    for need in (("figures/v6/fig1_atlas.py", "−1"), ("figures/v6/fig1_atlas.py", "2.5"),
+                 ("figures/v6/fig5_canonical.py", "250"), ("figures/v6/fig3_ceiling.py", "0.10"),
+                 ("figures/v6/fig6_mavedb.py", "0.90"), ("src/atlas/rank_ceiling.py", "0.05"),
+                 ("src/atlas/rank_cells.py", "2")):
+        assert need in code, need
+    fields = {(e["field"], e["number"]) for e in c["output_fields"]}
+    for need in (("selftest.known_truth.cases.sparse_15pct.n", "1,500"),
+                 ("selftest.known_truth.cases.continuous.n", "500"),
+                 ("selftest.known_truth.cases.no_effect_n300.n", "300"),
+                 ("selftest.known_truth.case_text.sparse_15pct", "15%"),
+                 ("selftest.known_truth.case_text.sparse_3pct", "3%"),
+                 ("selftest.known_truth.errors.heavy_tailed", "95%"),
+                 ("selftest.known_truth.errors.heavy_tailed", "5%"),
+                 ("selftest.known_truth.errors.heavy_tailed", "3.5"),
+                 ("selftest.known_truth.errors.heavy_tailed", "1,300"),
+                 ("selftest.known_truth.truth", "40")):
+        assert need in fields, need
