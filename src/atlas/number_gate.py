@@ -216,6 +216,7 @@ class Gate:
         self.inp = inp
         self.t = {k: Text(k, v) for k, v in inp.texts.items()}
         self.failures: list[dict] = []
+        self.found: list[dict] = []     # each context found: its text, span, kind and source
         self.hits: dict[str, int] = {}
         self.structure_counts: dict[str, dict[str, int]] = {}
 
@@ -243,6 +244,8 @@ class Gate:
         if len(occ) != hits:
             self.fail("HITS", d.where(occ[0]), f"{ctx!r} is found {len(occ)} times, registered {hits}")
         for o in occ:
+            self.found.append({"doc": doc, "start": o, "end": o + len(ctx), "kind": kind,
+                               "source": source})
             span = d.tokens_in(o, o + len(ctx))
             if NUMERIC.fullmatch(text):
                 cand = [t for t in span if self._prints(text, t, d)]

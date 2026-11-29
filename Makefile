@@ -44,12 +44,15 @@ test:
 artefacts:
 	$(PY) -m atlas.artefact_manifest --write
 
-# Does every number of the manuscript and of S1 Text have its source? The gate
-# reads the text under manuscript/, the derived quantities, Tables 1 and 2 and
-# their keys tables, and the contexts in config/manuscript_contexts.yaml; it
-# reads no score matrix and calls no service.
+# Does every number of the manuscript and of S1 Text have its source, and is
+# every sentence of the abstract, author summary, results and discussion bound to
+# what it rests on? The gate reads the text under manuscript/, the derived
+# quantities, Tables 1 and 2 and their keys tables, and the contexts in
+# config/manuscript_contexts.yaml; the claims are config/manuscript_claims.yaml.
+# Neither reads a score matrix or calls a service.
 check-manuscript:
 	$(PY) -m atlas.number_gate
+	$(PY) -m atlas.manuscript_claims
 
 # Counts the manuscript cites that live in no results/ file -- the guardrail
 # suite size above all. Without this a stale "102 guardrail tests" would match
@@ -61,6 +64,7 @@ facts:
 verify: test
 	$(PY) -m atlas.artefact_manifest --check
 	$(PY) -m atlas.number_gate
+	$(PY) -m atlas.manuscript_claims
 	$(PY) -m atlas.pipeline_facts --check
 
 clean:

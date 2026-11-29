@@ -1,0 +1,748 @@
+# The claims of the manuscript that hold no number of the number gate (atlas.manuscript_claims):
+# each sentence of the abstract, author summary, results and discussion without a context of the
+# gate, named by an anchor (a verbatim passage found once), with what it rests on (rows of the
+# derived quantities, bound statements, constants, S1 Text's sections) and its status: verified,
+# narrative or open (with a reason). The sentences with numbers are bound by the gate itself.
+version: 1
+claims:
+- id: c01
+  doc: manuscript
+  anchor: Variant effect predictors are increasingly benchmarked against multiplexed assays of variant
+    effect, usually by rank correlation.
+  status: narrative
+  reason: Background; the Introduction states it with its references.
+- id: c02
+  doc: manuscript
+  anchor: A correlation against a measurement cannot exceed what the measurement's reliability permits,
+    but reliability is usually computed on the variance scale
+  status: verified
+  keys:
+  - concept.sqrt_1_minus_q3.q_0_85
+  s1:
+  - 1
+  - 2
+  reason: The bound is S1 Text's equation (2); the overstatement where most variants share one value is
+    its section 2 (√(1 − q³) against a variance-scale reliability near 1).
+- id: c03
+  doc: manuscript
+  anchor: The estimate was validated on simulations with known true values and on score sets with replicate
+    measurements.
+  status: verified
+  keys:
+  - selftest.signal.cases
+  - validation.rows
+  - validation.replicate.diff_min
+  - validation.replicate.diff_max
+  bounds:
+  - selftest.signal.mean_bias.max_abs
+  s1:
+  - 4
+  - 5
+- id: c04
+  doc: manuscript
+  anchor: At canonical splice sites, nearly all variants scored at the loss-of-function level, and rank
+    correlation could not compare predictors.
+  status: open
+  reason: '“Nearly all” at the loss-of-function level: across the 10 genes with at least 30 canonical-site
+    SNVs the share is 69–97% (canonical.lof_share), and in all 8 genes with error information it is above
+    half (bound). The word fits the upper part of the range; whether to keep it, or to write “most”, is
+    for Cowork and the author.'
+  keys:
+  - canonical.lof_share.min
+  - canonical.lof_share.max
+  - canonical.rho.min
+  - canonical.rho.max
+  - canonical.rho.negative
+  bounds:
+  - canonical.sensitivity.lof_share.min
+- id: c05
+  doc: manuscript
+  anchor: We recommend reporting each correlation beside the rank-scale ceiling of the same variants,
+    and using classification where no ceiling can be estimated.
+  status: narrative
+  reason: A recommendation drawn from the results; the Discussion argues it.
+- id: c06
+  doc: manuscript
+  anchor: Computer programs that predict whether a change in DNA disrupts a gene are now judged against
+    laboratory experiments
+  status: narrative
+  reason: Background in plain words.
+- id: c07
+  doc: manuscript
+  anchor: These experiments serve as a ruler, but every ruler has a limit to how finely it can measure.
+  status: narrative
+  reason: An analogy.
+- id: c08
+  doc: manuscript
+  anchor: When most of the changes tested have no effect, as is common, an experiment cannot put them
+    in order
+  status: verified
+  keys:
+  - calls.share_abnormal.coding_or_utr.min
+  - calls.share_abnormal.coding_or_utr.max
+  bounds:
+  - calls.share_abnormal.splice_11_50.max
+  s1:
+  - 1
+  - 2
+- id: c09
+  doc: manuscript
+  anchor: The limit was lower than the usual calculation suggests, and far from the places where RNA is
+    cut and joined
+  status: verified
+  keys:
+  - ceiling.coding_and_3_10.min
+  - ceiling.coding_and_3_10.max
+  - variance.coding_and_3_10.min
+  - variance.coding_and_3_10.max
+  - ceiling.splice_11_50.estimable
+  - ceiling.splice_11_50.genes
+  - ceiling.splice_11_50.not_estimable
+  - ceiling.splice_deep.estimable
+- id: c10
+  doc: manuscript
+  anchor: Where the experiments cannot order the changes, a clearer test is whether a program recognises
+    the changes
+  status: verified
+  keys:
+  - auroc.splice_11_50.medians.min
+  - auroc.splice_11_50.medians.max
+- id: c11
+  doc: manuscript
+  anchor: We suggest that comparisons of prediction programs report the limit of the experiment beside
+    every score.
+  status: narrative
+  reason: A recommendation.
+- id: c12
+  doc: manuscript
+  anchor: The regions are the coding sequence and untranslated regions (coding and UTR), canonical splice
+    sites
+  status: verified
+  constants:
+  - file: src/atlas/evaluate.py
+    name: classify_region
+    number: '2'
+  - file: src/atlas/evaluate.py
+    name: classify_region
+    number: '10'
+  - file: src/atlas/evaluate.py
+    name: classify_region
+    number: '50'
+  reason: 'A definition: the cuts of atlas.evaluate.classify_region.'
+- id: c13
+  doc: manuscript
+  anchor: The genes differ in the predictors that score them and in the error information that their score
+    sets deposit
+  status: verified
+  keys:
+  - atlas.predictors_core
+  - atlas.predictors_external
+  - atlas.genes_error_information
+- id: c14
+  doc: manuscript
+  anchor: For RAD51C, BRCA2 and VHL, we report correlations without a ceiling.
+  status: verified
+  keys:
+  - atlas.genes_without_ceiling
+  - atlas.genes_error_information
+- id: c15
+  doc: manuscript
+  anchor: All analyses below use SNVs.
+  status: narrative
+  reason: 'A statement of scope: every row of the derived quantities is on SNVs unless it says otherwise
+    (the record''s definition).'
+- id: c16
+  doc: manuscript
+  anchor: Read in the conventional way, the correlation between splice predictors and measured function
+    depended strongly on the region
+  status: verified
+  keys:
+  - rho.pooled.splice3.splice_3_10.min
+  - rho.pooled.splice3.splice_3_10.max
+  - rho.pooled.splice3.splice_11_50.min
+  - rho.pooled.splice3.splice_11_50.max
+  - rho.pooled.splice3.splice_1_2.min
+  - rho.pooled.splice3.splice_1_2.max
+  - rho.pooled.splice3.splice_deep.max_abs
+- id: c17
+  doc: manuscript
+  anchor: The conventional reading is that these predictors rank variants well next to the splice site
+  status: verified
+  keys:
+  - rho.pooled.splice3.splice_3_10.min
+  - rho.pooled.splice3.splice_3_10.max
+  - rho.pooled.splice3.splice_11_50.min
+  - rho.pooled.splice3.splice_11_50.max
+  - rho.pooled.splice3.splice_1_2.min
+  - rho.pooled.splice3.splice_1_2.max
+  - rho.pooled.splice3.splice_deep.max_abs
+  reason: The reading of the pooled correlations by region.
+- id: c18
+  doc: manuscript
+  anchor: A low correlation can mean that a predictor ranks the variants poorly or that the measurement
+    cannot rank them
+  status: verified
+  s1:
+  - 1
+- id: c19
+  doc: manuscript
+  anchor: Separating these explanations requires the correlation that the measurement itself can support
+  status: verified
+  s1:
+  - 1
+  - 2
+- id: c20
+  doc: manuscript
+  anchor: Variants without effect share one true value, so their ranks in the measurement are set by noise
+    alone
+  status: verified
+  s1:
+  - 2
+- id: c21
+  doc: manuscript
+  anchor: The ceiling computed from that reliability, which we call the variance-scale ceiling, does not
+    register this limit
+  status: verified
+  s1:
+  - 2
+- id: c22
+  doc: manuscript
+  anchor: We therefore estimated the ceiling on the rank scale, as the square root of the expected Spearman
+    correlation
+  status: verified
+  s1:
+  - 1
+  reason: The definition of the ceiling.
+- id: c23
+  doc: manuscript
+  anchor: The distribution of true values was estimated from the scores and their errors, two measurements
+    were simulated from it
+  status: verified
+  constants:
+  - file: reliability_v4.json
+    field: definition.rank_ceiling.em_iterations.point
+    number: 1,000
+  - file: reliability_v4.json
+    field: definition.rank_ceiling.remeasure_repeats.point
+    number: '20'
+  reason: The method, whose settings Materials and methods prints.
+- id: c24
+  doc: manuscript
+  anchor: The estimator recovered known ceilings in simulation and predicted the agreement between replicates
+  status: verified
+  keys:
+  - validation.replicate.diff_min
+  - validation.replicate.diff_max
+  bounds:
+  - selftest.signal.mean_bias.max_abs
+  s1:
+  - 4
+- id: c25
+  doc: manuscript
+  anchor: The error scale was therefore pooled within each set.
+  status: verified
+  keys:
+  - validation.per_variant.largest
+  - validation.per_variant.second
+  reason: A choice of method, made because each variant's deposited standard error predicted too much
+    agreement.
+- id: c26
+  doc: manuscript
+  anchor: The scatter also had heavier tails than a normal distribution (S5 Table).
+  status: open
+  reason: 'No row holds it: the numbers are in S5 Table (the standardised residuals beyond 3, error_models_v2.tsv
+    share_abs_gt_3, against 0.27% for a normal distribution). A row for the gate, or the sentence kept
+    as a pointer to S5, is for Cowork to decide.'
+- id: c27
+  doc: manuscript
+  anchor: The main error model, the neutral-variant model, was therefore calibrated on this scatter
+  status: verified
+  keys:
+  - error_scale.bin1.min
+  - error_scale.bin1.max
+  - error_scale.bin5.min
+  - error_scale.bin5.max
+- id: c28
+  doc: manuscript
+  anchor: 'The two models answer different questions: the first describes how variants without effect
+    scatter'
+  status: verified
+  keys:
+  - validation.neutral.rows
+  - validation.neutral.negative
+  reason: The definitions of the two models; the next sentence gives the validation that bears it out.
+- id: c29
+  doc: manuscript
+  anchor: The exception was the canonical splice sites of BRCA1, a set outside the range of this model
+  status: verified
+  keys:
+  - validation.neutral.rows
+  - validation.neutral.negative
+  bounds:
+  - canonical.sensitivity.lof_share.min
+- id: c30
+  doc: manuscript
+  anchor: A given correlation against these measurements therefore lies much closer to what the data support
+  status: verified
+  keys:
+  - ceiling.coding_and_3_10.min
+  - ceiling.coding_and_3_10.max
+  - variance.coding_and_3_10.min
+  - variance.coding_and_3_10.max
+- id: c31
+  doc: manuscript
+  anchor: The ceilings changed little with the binning of standard errors and more with the definition
+    of the neutral class
+  status: verified
+  keys:
+  - sensitivity.own.splice_11_50.estimable
+  - sensitivity.main.splice_11_50.estimable
+  bounds:
+  - sensitivity.bins.max_abs
+  - sensitivity.threshold.max_abs
+- id: c32
+  doc: manuscript
+  anchor: The number of genes with an estimable ceiling at 11–50 bp thus depends on the error model
+  status: verified
+  keys:
+  - sensitivity.own.splice_11_50.estimable
+  - sensitivity.main.splice_11_50.estimable
+- id: c33
+  doc: manuscript
+  anchor: Read against these ceilings, splice predictors reached about half of what the measurement supports
+    at 3–10 bp
+  status: verified
+  keys:
+  - share.splice_3_10.splice3_medians.min
+  - share.splice_3_10.splice3_medians.max
+  - share.splice_3_10.spliceai_ds.median
+  - share.splice_3_10.pangolin_score.median
+  - share.splice_3_10.alphagenome.median
+- id: c34
+  doc: manuscript
+  anchor: The scores of AlphaGenome Atlas gave similar medians (S4 Table).
+  status: verified
+  keys:
+  - share.splice_3_10.avi.median
+  - share.splice_3_10.avi_splice_sites.median
+  - share.splice_3_10.avi_splice_site_usage.median
+  - share.splice_3_10.avi_splice_junctions.median
+  - share.splice_3_10.splice3_medians.min
+  - share.splice_3_10.splice3_medians.max
+  reason: The four medians are 0.54–0.56, within the three splice predictors' 0.46–0.58.
+- id: c35
+  doc: manuscript
+  anchor: This share was similar to the share that predictors of coding variants reached in the coding
+    and UTR region.
+  status: verified
+  keys:
+  - share.splice_3_10.splice3_medians.min
+  - share.splice_3_10.splice3_medians.max
+  - share.coding_or_utr.bayesdel_addaf.median
+  - share.coding_or_utr.cadd.median
+  - share.coding_or_utr.alphamissense.median
+- id: c36
+  doc: manuscript
+  anchor: On the same genes, splice predictors next to the splice site were thus at least as close to
+    the limit
+  status: verified
+  keys:
+  - share.splice_3_10.coding_genes.min
+  - share.splice_3_10.coding_genes.max
+  - share.coding_or_utr.bayesdel_addaf.median
+  reason: 0.67–0.71 at 3–10 bp against the highest coding median, 0.58.
+- id: c37
+  doc: manuscript
+  anchor: Classification against the functional calls of the score sets, measured by the area under the
+    receiver operating characteristic curve
+  status: verified
+  keys:
+  - auroc.splice_11_50.medians.min
+  - auroc.splice_11_50.medians.max
+- id: c38
+  doc: manuscript
+  anchor: At canonical splice sites, correlations were low and in some genes negative, although nearly
+    all variants scored at the loss-of-function level
+  status: open
+  reason: '“Nearly all” at the loss-of-function level: across the 10 genes with at least 30 canonical-site
+    SNVs the share is 69–97% (canonical.lof_share), and in all 8 genes with error information it is above
+    half (bound). The word fits the upper part of the range; whether to keep it, or to write “most”, is
+    for Cowork and the author.'
+  keys:
+  - canonical.rho.min
+  - canonical.rho.max
+  - canonical.rho.negative
+  - canonical.lof_share.min
+  - canonical.lof_share.max
+  bounds:
+  - canonical.spliceai_median.min
+- id: c39
+  doc: manuscript
+  anchor: The loss-of-function level is a score beyond the midpoint between the median scores of neutral
+    and nonsense variants.
+  status: narrative
+  reason: A definition, also given in Materials and methods.
+- id: c40
+  doc: manuscript
+  anchor: A correlation at canonical sites therefore compares degrees of loss of function among variants
+  status: verified
+  keys:
+  - canonical.lof_share.min
+  - canonical.lof_share.max
+  bounds:
+  - canonical.spliceai_median.min
+- id: c41
+  doc: manuscript
+  anchor: 'The scatter was structured along the gene: the score of a nonsense variant correlated with
+    the scores of its neighbours'
+  status: verified
+  keys:
+  - controls.local_corr_nonsense.min
+  - controls.local_corr_nonsense.max
+- id: c42
+  doc: manuscript
+  anchor: We did not investigate the cause of this structure.
+  status: narrative
+  reason: A statement of scope.
+- id: c43
+  doc: manuscript
+  anchor: For these reasons, no share of the ceiling is reported at canonical splice sites.
+  status: verified
+  keys:
+  - ceiling.splice_1_2.in_range
+  bounds:
+  - canonical.sensitivity.lof_share.min
+- id: c44
+  doc: manuscript
+  anchor: Classification gave no clearer answer.
+  status: verified
+  keys:
+  - auroc.splice_1_2.genes
+  - auroc.splice_1_2.medians.min
+  - auroc.splice_1_2.medians.max
+- id: c45
+  doc: manuscript
+  anchor: Rank correlation at canonical splice sites therefore cannot be used to compare predictors with
+    these data.
+  status: verified
+  keys:
+  - canonical.rho.min
+  - canonical.rho.max
+  - canonical.rho.negative
+  - ceiling.splice_1_2.in_range
+  - auroc.splice_1_2.medians.min
+  - auroc.splice_1_2.medians.max
+- id: c46
+  doc: manuscript
+  anchor: Two correlations with the same measurement are dependent, so overlapping intervals are not a
+    test of their difference.
+  status: narrative
+  reason: A statistical fact behind Steiger's test (Materials and methods, with its reference).
+- id: c47
+  doc: manuscript
+  anchor: To ask how far these observations extend beyond SGE, we surveyed the error information of every
+    score set in MaveDB
+  status: verified
+  keys:
+  - mavedb.published
+  - mavedb.permit
+  - mavedb.permit_share
+- id: c48
+  doc: manuscript
+  anchor: Where a ceiling could be computed, it was usually lower on the rank scale than on the variance
+    scale, most of all for human score sets
+  status: open
+  reason: '“Usually lower” rests on 706 of 798 (error column) and all 22 (replicates). “Most of all for
+    human score sets” has no row to compare with: the human score sets are lower in 584 of 673 (87%),
+    slightly fewer than the 706 of 798 overall (88%); what is larger for them is the fall of the share
+    below 0.90 (52% to 79%), with no such row for the other groups. Cowork to decide the wording or a
+    row for the comparison.'
+  keys:
+  - mavedb.rank.error_column_lower
+  - mavedb.rank.error_column
+  - mavedb.rank.replicates
+  - mavedb.rank.replicates_lower
+  - mavedb.rank.human.rank_lower
+  - mavedb.rank.human.variance_below_0_90
+  - mavedb.rank.human.rank_below_0_90
+- id: c49
+  doc: manuscript
+  anchor: Benchmarks of variant effect predictors increasingly rest on functional measurements, yet a
+    correlation with a measurement
+  status: verified
+  s1:
+  - 1
+- id: c50
+  doc: manuscript
+  anchor: We have shown that, for saturation genome editing data, this limit is considerably lower on
+    the rank scale
+  status: verified
+  keys:
+  - ceiling.coding_and_3_10.min
+  - ceiling.coding_and_3_10.max
+  - variance.coding_and_3_10.min
+  - variance.coding_and_3_10.max
+  - ceiling.coding_or_utr.median
+  - ceiling.splice_3_10.median
+  - variance.coding_or_utr.median
+  - variance.splice_3_10.median
+- id: c51
+  doc: manuscript
+  anchor: Beyond 10 bp, classification against the score sets' own calls remains informative where rank
+    correlation is not
+  status: verified
+  keys:
+  - auroc.splice_11_50.medians.min
+  - auroc.splice_11_50.medians.max
+  - ceiling.splice_11_50.estimable
+  - ceiling.splice_11_50.genes
+  - ceiling.splice_11_50.not_estimable
+  - ceiling.splice_deep.estimable
+  - canonical.rho.min
+  - canonical.rho.max
+  - canonical.rho.negative
+- id: c52
+  doc: manuscript
+  anchor: For benchmarking against functional data, we recommend that each correlation be reported beside
+    the rank-scale ceiling
+  status: narrative
+  reason: The study's recommendation.
+- id: c53
+  doc: manuscript
+  anchor: The same correlation can be close to the ceiling in one set of variants and uninterpretable
+    in a set whose ceiling cannot be estimated
+  status: verified
+  keys:
+  - ceiling.splice_11_50.estimable
+  - ceiling.splice_11_50.genes
+  - ceiling.splice_11_50.not_estimable
+  - ceiling.splice_deep.estimable
+  - share.splice_3_10.splice3_medians.min
+  - share.splice_3_10.splice3_medians.max
+- id: c54
+  doc: manuscript
+  anchor: A reliability computed from deposited errors does not resolve this, because it is defined on
+    the variance scale
+  status: verified
+  keys:
+  - mavedb.rank.human.rank_lower
+  - mavedb.rank.human.variance_median
+  - mavedb.rank.human.rank_median
+  s1:
+  - 2
+- id: c55
+  doc: manuscript
+  anchor: That reliability limits a correlation is a classical result
+  status: narrative
+  reason: Background with its references.
+- id: c56
+  doc: manuscript
+  anchor: What this study adds is an estimate on the rank scale, made by gene and region and checked against
+    replicate measurements.
+  status: verified
+  keys:
+  - validation.rows
+  - validation.score_sets
+- id: c57
+  doc: manuscript
+  anchor: However, the estimate is biased upward where the signal is weak, so each ceiling was compared
+    with a floor
+  status: verified
+  keys:
+  - selftest.no_effect.estimate_mean.min
+  - selftest.no_effect.estimate_mean.max
+  - selftest.real_cells.beyond_0_05.mean_bias.min
+  - selftest.real_cells.beyond_0_05.mean_bias.max
+  constants:
+  - file: reliability_v4.json
+    field: definition.rank_ceiling.floor_quantile
+    number: '95'
+  - file: reliability_v4.json
+    field: definition.rank_ceiling.nulls
+    number: '500'
+  s1:
+  - 4
+  - 5
+- id: c58
+  doc: manuscript
+  anchor: Score sets that deposit replicate measurements for each variant would allow every ceiling to
+    be checked directly
+  status: verified
+  keys:
+  - validation.rows
+  - validation.score_sets
+- id: c59
+  doc: manuscript
+  anchor: For splice predictors, the ceilings show where rank correlation can compare them and where it
+    cannot.
+  status: verified
+  keys:
+  - ceiling.splice_3_10.genes
+  - ceiling.splice_11_50.estimable
+  - ceiling.splice_11_50.genes
+  - ceiling.splice_11_50.not_estimable
+  - ceiling.splice_deep.estimable
+- id: c60
+  doc: manuscript
+  anchor: At 3–10 bp, the measurement supports comparisons, and the predictors reach about half of the
+    correlation that it supports.
+  status: verified
+  keys:
+  - ceiling.splice_3_10.genes
+  - share.splice_3_10.splice3_medians.min
+  - share.splice_3_10.splice3_medians.max
+- id: c61
+  doc: manuscript
+  anchor: Not all of the remaining half is room for improvement, because the ceiling is reached only by
+    a predictor that scores variants without effect alike
+  status: verified
+  bounds:
+  - ties.splice_3_10.spliceai_ds.max
+  - ties.splice_3_10.pangolin_score.max
+  - ties.splice_3_10.alphagenome.max
+  s1:
+  - 3
+- id: c62
+  doc: manuscript
+  anchor: Beyond 10 bp, low correlations do not show that the predictors rank variants poorly
+  status: verified
+  keys:
+  - ceiling.splice_11_50.estimable
+  - ceiling.splice_11_50.genes
+  - ceiling.splice_11_50.not_estimable
+  - ceiling.splice_deep.estimable
+- id: c63
+  doc: manuscript
+  anchor: Classification against the functional calls of the score sets remains informative there
+  status: verified
+  keys:
+  - auroc.splice_11_50.medians.min
+  - auroc.splice_11_50.medians.max
+- id: c64
+  doc: manuscript
+  anchor: However, the calls are thresholds on the same measurement, so classification offers a second
+    reading of the same data
+  status: verified
+  constants:
+  - file: deposit_call_auroc_v1.json
+    field: definition.calls.BARD1
+    number: '0.5'
+  - file: deposit_call_auroc_v1.json
+    field: definition.calls.BAP1
+    number: '0.01'
+  reason: The calls are thresholds on the deposited scores (the rules of Table 1).
+- id: c65
+  doc: manuscript
+  anchor: Splice predictors have been compared region by region on far larger sets of splicing measurements
+  status: narrative
+  reason: A comparison with cited work.
+- id: c66
+  doc: manuscript
+  anchor: Rank correlations beyond 10 bp could be compared in assays in which more variants have an effect
+  status: narrative
+  reason: A suggestion for further work.
+- id: c67
+  doc: manuscript
+  anchor: At canonical splice sites, a rank correlation asks predictors to order variants that they already
+    score as equally damaging.
+  status: verified
+  bounds:
+  - canonical.spliceai_median.min
+- id: c68
+  doc: manuscript
+  anchor: Although nearly all of these variants scored at the loss-of-function level, their scores spread
+    as widely as those of nonsense variants.
+  status: open
+  reason: '“Nearly all” at the loss-of-function level: across the 10 genes with at least 30 canonical-site
+    SNVs the share is 69–97% (canonical.lof_share), and in all 8 genes with error information it is above
+    half (bound). The word fits the upper part of the range; whether to keep it, or to write “most”, is
+    for Cowork and the author. The spread: 11–46% of the distance between the class medians at canonical
+    sites, against 15–56% for nonsense variants (rows printed in the Results).'
+  keys:
+  - canonical.lof_share.min
+  - canonical.lof_share.max
+  - canonical.lof_spread.min
+  - canonical.lof_spread.max
+  - controls.sd_nonsense_over_gap.min
+  - controls.sd_nonsense_over_gap.max
+- id: c69
+  doc: manuscript
+  anchor: Where nonsense or canonical splice-site variants serve as reference points for loss of function,
+    this spread is part of the reference.
+  status: verified
+  keys:
+  - controls.spread_ratio.min
+  - controls.spread_ratio.max
+  - canonical.lof_spread.min
+  - canonical.lof_spread.max
+- id: c70
+  doc: manuscript
+  anchor: Biological explanations, such as escape from nonsense-mediated decay
+  status: narrative
+  reason: Possible explanations, not tested here (stated as such).
+- id: c71
+  doc: manuscript
+  anchor: The companion study, which calibrates splice predictors on these genes
+  status: narrative
+  reason: A statement about cited work; its range is a structure rule of the gate (the companion's release).
+- id: c72
+  doc: manuscript
+  anchor: The neutral-variant model describes how variants without effect scatter in the measurement
+  status: verified
+  keys:
+  - validation.neutral.rows
+  - validation.neutral.negative
+- id: c73
+  doc: manuscript
+  anchor: The first is therefore the one for comparing predictors, and the second the one for judging
+    the reproducibility of an assay.
+  status: narrative
+  reason: A recommendation that follows from the two models' definitions.
+- id: c74
+  doc: manuscript
+  anchor: The neutral class is defined with SpliceAI, itself one of the predictors under test, but the
+    ceiling of a set of variants
+  status: verified
+  constants:
+  - file: error_models_v2.json
+    field: definition.neutral.variants
+    number: '0.1'
+  reason: 'One set, one ceiling for every predictor scored on it: the seed from the set''s identity (Materials
+    and methods).'
+- id: c75
+  doc: manuscript
+  anchor: However, the bootstrap intervals describe sampling uncertainty only
+  status: verified
+  bounds:
+  - sensitivity.bins.max_abs
+  - sensitivity.threshold.max_abs
+- id: c76
+  doc: manuscript
+  anchor: This study and its companion share their source data
+  status: narrative
+  reason: A statement about cited work.
+- id: c77
+  doc: manuscript
+  anchor: To our knowledge, these are the first rank-scale ceilings to be estimated gene by gene
+  status: narrative
+  reason: A claim of priority, from the literature.
+- id: c78
+  doc: manuscript
+  anchor: With them, a benchmark against these data can read each correlation against what the measurement
+    supports
+  status: narrative
+  reason: A consequence stated as a use of the ceilings.
+- id: c79
+  doc: manuscript
+  anchor: Further research is required to (1) estimate ceilings where variants with an effect are rare
+  status: narrative
+  reason: Further work.
+- id: c80
+  doc: manuscript
+  anchor: Furthermore, in its deposited-error form the estimate needs only the scores and errors that
+    a score set deposits
+  status: verified
+  keys:
+  - mavedb.permit
+  - mavedb.permit_share
+  - mavedb.ceilings.ok
