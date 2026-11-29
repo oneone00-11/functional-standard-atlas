@@ -31,7 +31,10 @@ MANIFEST = REPO / "manifests" / "artefacts.json"
 # a reviewer can see at a glance that the main figures and tables are covered
 # and not just the long tail of supplementary panels.
 PATTERNS: dict[str, tuple[str, ...]] = {
-    "main_figure":  ("fig_*.pdf", "fig_*.png"),
+    "main_figure":  ("fig_*.pdf", "fig_*.png",
+                     # the six main figures of the current manuscript (figures/v6/)
+                     "figures_v6/Fig[0-9].tif", "figures_v6/Fig[0-9].pdf",
+                     "figures_v6/Fig[0-9].png"),
     "supp_figure":  ("supp_fig_*.pdf", "supp_fig_*.png",
                      "forest_*.png", "forest_*.pdf",
                      "concordance_*.png", "concordance_*.pdf"),
@@ -40,6 +43,8 @@ PATTERNS: dict[str, tuple[str, ...]] = {
     # the record in silence (attenuation_simulation_v2.*), and so did any name
     # carrying "summary" (mapping_summary_v1.json, table_s12_quoted_summary_v1.tsv)
     "supp_table":   ("*_v[0-9]*.tsv", "*_v[0-9]*.json"),
+    # what those figures draw, value by value, and the facts their legends are written from
+    "figure_data":  ("figures_v6/fig[0-9]_data.tsv", "figures_v6/legend_facts.md"),
 }
 # Not artefacts: intermediate score columns and the frozen matrix, which
 # `atlas.manifest` already covers at the point of download/build.

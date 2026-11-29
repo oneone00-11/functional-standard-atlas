@@ -1,11 +1,12 @@
 {
  "note": "SHA-256 of every delivered figure and table. Regenerate with `python -m atlas.artefact_manifest --write` after a rebuild; tests/test_artefact_manifest.py fails if a delivered artefact drifts from this record.",
- "n_files": 313,
+ "n_files": 338,
  "by_role": {
-  "main_figure": 26,
+  "main_figure": 44,
   "supp_figure": 134,
   "main_table": 4,
-  "supp_table": 149
+  "supp_table": 149,
+  "figure_data": 7
  },
  "files": {
   "results/alphagenome_atlas_concordance_v1.tsv": {
@@ -457,6 +458,131 @@
    "role": "main_figure",
    "sha256": "9fd50677a4ed3ff307a582d48a70abb5fec047317eadc3e1162c3f5a0257b73e",
    "bytes": 327021
+  },
+  "results/figures_v6/Fig1.pdf": {
+   "role": "main_figure",
+   "sha256": "f981da11a2cd010ead8fa9d2d8d0135749d90e1aaeebb7926775c0f134523900",
+   "bytes": 61446
+  },
+  "results/figures_v6/Fig1.png": {
+   "role": "main_figure",
+   "sha256": "39b4b686d3b336a34b837fb5956ec4af1cb11d1e067b4fb4f5b1a84e1c388a63",
+   "bytes": 120584
+  },
+  "results/figures_v6/Fig1.tif": {
+   "role": "main_figure",
+   "sha256": "7d630d5477135dd18870af9ca0070d5c50cbd36ba3f30371ae52b75f372fe7fe",
+   "bytes": 1119880
+  },
+  "results/figures_v6/Fig2.pdf": {
+   "role": "main_figure",
+   "sha256": "292dbc7094edd41918c49b6c30478635f6332f0285f1bf21bebac6057939a1eb",
+   "bytes": 72443
+  },
+  "results/figures_v6/Fig2.png": {
+   "role": "main_figure",
+   "sha256": "ad795bfcf592cea000d78713236592d3b52963c8ed07e5481cc46be7badb5633",
+   "bytes": 125427
+  },
+  "results/figures_v6/Fig2.tif": {
+   "role": "main_figure",
+   "sha256": "d5b6263f160c52aa5f50161de0f9a19207f6421d42fe2a44889a231ee889679a",
+   "bytes": 994478
+  },
+  "results/figures_v6/Fig3.pdf": {
+   "role": "main_figure",
+   "sha256": "031cccbe2f64ac27581fa5defe3a89bcdb5952fa38d31d3d8250f352e7853bc9",
+   "bytes": 52614
+  },
+  "results/figures_v6/Fig3.png": {
+   "role": "main_figure",
+   "sha256": "b19a1edd798d8516c2e22e06910176dc4f561571a176e9a75fa256f220f4dc32",
+   "bytes": 75927
+  },
+  "results/figures_v6/Fig3.tif": {
+   "role": "main_figure",
+   "sha256": "966bf9ef0f1083781baef2c8b277ad03fa23684e271f19fc7d07ac9cf088560e",
+   "bytes": 566490
+  },
+  "results/figures_v6/Fig4.pdf": {
+   "role": "main_figure",
+   "sha256": "96a9485fce5c7c35de6ef9a3ee6da60171d233349c4cec15fb4e38e0812809c8",
+   "bytes": 43453
+  },
+  "results/figures_v6/Fig4.png": {
+   "role": "main_figure",
+   "sha256": "fdb69e9998aa6ace45f6a36c9d59dd60d79ee1ba3c42759a7ff0cb6c258ce738",
+   "bytes": 53133
+  },
+  "results/figures_v6/Fig4.tif": {
+   "role": "main_figure",
+   "sha256": "663f8850cdaaebb5fa295acf274e5b692661a61c59cf866644b59ca6ec06a04b",
+   "bytes": 576212
+  },
+  "results/figures_v6/Fig5.pdf": {
+   "role": "main_figure",
+   "sha256": "45c65cd53ceadb57b65b682927815daed6f6f8b5576f925fee3a19c3506d7872",
+   "bytes": 115987
+  },
+  "results/figures_v6/Fig5.png": {
+   "role": "main_figure",
+   "sha256": "1b9538a2122854e23ee668746333a47adaafa204070c8730c3f88dd961ea2533",
+   "bytes": 146484
+  },
+  "results/figures_v6/Fig5.tif": {
+   "role": "main_figure",
+   "sha256": "fdcfb1ed35fe5c9c6b37f0753b6eafea7b506abcc65e32f458452d29e46d75a7",
+   "bytes": 1087558
+  },
+  "results/figures_v6/Fig6.pdf": {
+   "role": "main_figure",
+   "sha256": "5d2cd7e736d293247ff4dbfad1f4af9c46676c2160fefd025b6cb35b056760ad",
+   "bytes": 58767
+  },
+  "results/figures_v6/Fig6.png": {
+   "role": "main_figure",
+   "sha256": "ee784d69959ce1d987b139ce228b78d4269dc73820e805d530ddc33dc844c173",
+   "bytes": 79672
+  },
+  "results/figures_v6/Fig6.tif": {
+   "role": "main_figure",
+   "sha256": "d7b972e0e98e48bb789bde0448d81a559c66fd08fd4f32d5bfef296dc5d28d5f",
+   "bytes": 604438
+  },
+  "results/figures_v6/fig1_data.tsv": {
+   "role": "figure_data",
+   "sha256": "c6031008e9086f2b7b8a16de93d4d6d33ed80b702a7069c845b9ac437c52361f",
+   "bytes": 7728348
+  },
+  "results/figures_v6/fig2_data.tsv": {
+   "role": "figure_data",
+   "sha256": "1384924cce1254e3cf63750bbdfaae443d657df8d4217cda2b75448a396593bd",
+   "bytes": 20057
+  },
+  "results/figures_v6/fig3_data.tsv": {
+   "role": "figure_data",
+   "sha256": "ddca6559f5d603728b09e0c6847ee6d2bbf8bd8893c6d1b5a52d495362a6fc4f",
+   "bytes": 14968
+  },
+  "results/figures_v6/fig4_data.tsv": {
+   "role": "figure_data",
+   "sha256": "df304a1e9f60a662d341c27c415997dd97fe98fa33fb42c9160d5682830baa8a",
+   "bytes": 12296
+  },
+  "results/figures_v6/fig5_data.tsv": {
+   "role": "figure_data",
+   "sha256": "5e7645a5ff28d2feed5da1e6f4eaeace646742580788ddd5df2384e9e4de6624",
+   "bytes": 1559011
+  },
+  "results/figures_v6/fig6_data.tsv": {
+   "role": "figure_data",
+   "sha256": "2609f9373890eea4f9e84b783f02ddf7f35e4313929cc78b614bd2fc33421e7c",
+   "bytes": 228660
+  },
+  "results/figures_v6/legend_facts.md": {
+   "role": "figure_data",
+   "sha256": "3a3cdf47aaa7e5cba12bca65f80223bedf2922792653d8a4e187749d39972249",
+   "bytes": 10356
   },
   "results/forest_alphagenome_all.png": {
    "role": "supp_figure",
