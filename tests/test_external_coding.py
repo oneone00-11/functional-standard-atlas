@@ -33,6 +33,8 @@ def test_every_transcript_starts_with_atg_and_ends_with_a_stop():
 
 
 @models
+@pytest.mark.skipif(not ec.FASTA.exists(), reason="needs the GRCh38 sequence in data/refs/, which "
+                    "is neither in git nor in the release archive (README.md, level 4)")
 def test_the_ensembl_record_is_spliced_on_the_transcripts_strand():
     # SBDS: Mutalyzer's model of ENST00000246868.7 is a genomic record of a minus-strand
     # gene; its exons, spliced on that strand, match the genome

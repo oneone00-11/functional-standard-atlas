@@ -33,7 +33,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
-from atlas.package_release import manifest, verify  # noqa: E402
+from atlas.package_release import manifest, tracked, verify  # noqa: E402
 DENYLIST = REPO / ".release-denylist"
 SELF = "tests/test_release_hygiene.py"
 
@@ -151,6 +151,10 @@ def test_manifest_accounts_for_a_reference_archive():
     root = REPO.parent / "_release_candidate"
     if not root.is_dir():
         pytest.skip("no extracted archive to check against")
+    if not tracked():
+        # run inside the extracted archive itself (or another copy that is not a git
+        # checkout): the packaging list starts from `git ls-files` and cannot be built here
+        pytest.skip("not a git checkout; the packaging list cannot be built")
     r = verify(root)
     assert not r["in_archive_only"], (
         "files present in the archive but not declared by package_release:\n  "

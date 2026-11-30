@@ -80,6 +80,8 @@ def test_evaluate_ext_with_default_arguments_reproduces_the_delivered_grid(tmp_p
     delivered = [paths.path("eval_ext"), paths.path("eval_ext_per_gene")]
     if not (paths.path("score_matrix").exists() and all(p.exists() for p in delivered)):
         pytest.skip("results/ not built in this checkout")
+    if paths.withheld_here():
+        pytest.skip(paths.WITHHELD_HERE)
 
     from atlas import evaluate_ext
     evaluate_ext.main(["--out", str(tmp_path)])
@@ -101,6 +103,8 @@ def test_robustness_with_default_arguments_reproduces_the_delivered_files(tmp_pa
                                          "head_to_head_pvalues", "logo", "robustness_summary")]
     if not (paths.path("score_matrix").exists() and all(p.exists() for p in delivered)):
         pytest.skip("results/ not built in this checkout")
+    if paths.withheld_here():
+        pytest.skip(paths.WITHHELD_HERE)
 
     from atlas import robustness
     robustness.main(["--out", str(tmp_path)])

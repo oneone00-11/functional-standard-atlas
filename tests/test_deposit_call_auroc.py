@@ -99,6 +99,8 @@ def test_the_two_tables_computed_again_have_the_delivered_bytes():
     bap1 = paths.REPO / "data" / "raw" / "mavedb" / "urn_mavedb_00000662-0-1" / "scores.csv"
     if not bap1.exists() or not EXTERNAL_RAW.exists():
         pytest.skip("the deposits' score tables are not here")
+    if paths.withheld_here():
+        pytest.skip(paths.WITHHELD_HERE)
     core = dc.core_variants()
     dep, sc = dc.external_variants()
     assert (dc.class_table(core, dep).to_csv(sep="\t", index=False).encode("utf-8")

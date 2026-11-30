@@ -273,6 +273,20 @@ def is_public(p: Path | str) -> bool:
     return Path(p).name in {NAMES[v] for v in PUBLIC.values()}
 
 
+WITHHELD_HERE = ("the score tables' AlphaGenome and Atlas columns are withheld here (README.md, "
+                 "'Recomputing the withheld columns'); make verify-public checks the other "
+                 "predictors")
+
+
+def withheld_here(results: Path = RESULTS) -> bool:
+    """Whether a score table is read in its public version here (an extracted release
+    archive): its full file absent, the public one present. An output built from the full
+    tables cannot then be computed again byte for byte; atlas.verify_public compares the
+    other predictors' rows."""
+    return any(not full_path(k, results).exists() and full_path(v, results).exists()
+               for k, v in PUBLIC.items())
+
+
 def read_parquet(src: Path | str, columns: list[str] | None = None):
     """A score table, as pd.read_parquet; src is a path or a key of NAMES. On a public
     version a withheld column asked for fails (WithheldColumnError), and the frame returned

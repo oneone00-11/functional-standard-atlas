@@ -33,6 +33,11 @@ def test_the_default_matrix_carries_every_declared_model():
         pytest.skip("score matrix not built in this checkout")
     cols = set(pd.read_parquet(default, columns=None).columns)
     missing = [m for m in MODELS if m not in cols]
+    if paths.is_public(default):
+        # the release's public matrix (CONVENTIONS.md rule 7): every declared model but the
+        # withheld ones, which are all missing
+        assert missing == [m for m in MODELS if m in predictors.RESTRICTED_PREDICTORS], missing
+        return
     assert not missing, (
         "the default matrix does not carry every declared model, so a default "
         f"run would silently drop them: {missing}")
