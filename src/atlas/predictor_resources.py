@@ -17,11 +17,9 @@ documentation (`models/<model>/NOTES.md`), the pinned environments
 (`models/<model>/requirements.txt`) and the score-file timestamps under `results/`;
 each row's provenance is noted in the comment beside it.
 
-This table, not Supplemental_Table_S9, is the single source of truth for per-column
-licence terms. S9 (`table2_model_inventory.tsv`) lists only the twelve primary
-predictors; the seven dbNSFP meta-predictors -- which carry the least permissive and
-least well documented terms -- appear only here. LICENSE-DATA, README.md and
-CITATION.cff all point at this file rather than restating its contents.
+This table is the single source of truth for per-column licence terms. S1 Table
+(atlas.supplement_tables) is written from it; LICENSE-DATA summarises it for the columns
+the release holds and points at S1 Table, and README.md points at both.
 
 Licence audit: 2026-08-28. Two facts that apply to whole groups of rows:
 

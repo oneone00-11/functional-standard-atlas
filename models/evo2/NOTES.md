@@ -27,7 +27,8 @@ step 6) sanity-checks that known pathogenic splice variants score high.
 
 ## Environment (official "light install", 7B only)
 
-- CUDA GPU ≥ 24 GB VRAM (L40S 48 GB used); Linux; Python 3.12.
+- CUDA GPU ≥ 24 GB VRAM (the run used an NVIDIA A6000, 48 GB: requirements.txt); Linux;
+  Python 3.12.
 - `torch==2.7.1` (cu128) → `flash-attn==2.8.0.post2 --no-build-isolation`
   (torch first!) → `evo2`. Exact pins frozen post-run (rule 3).
 - Weights via HuggingFace `arcinstitute/evo2_7b` — download on the pod

@@ -1,109 +1,187 @@
-Licence for derived data files
-==============================
+Licence for the data files
+==========================
 
-Two files in this repository have different answers, and one licence statement
-cannot cover both. They are treated separately below.
-
-The source code is licensed separately under the MIT License (see LICENSE).
-Cite as described in CITATION.cff.
+The files of this release do not all carry the same terms, and one licence statement
+cannot cover them. They are treated one by one below. Cite as described in
+CITATION.cff.
 
 
-1. The frozen assay matrix — CC BY 4.0, without qualification
--------------------------------------------------------------
+1. The code: MIT
+----------------
 
-`data/frozen/frozen-matrix-v1.parquet` contains the saturation genome editing
-measurements and their coordinates, region classes and oriented functional
-scores. It contains NO predictor score column.
+The source code (`src/`, `models/`, `figures/`, `tests/`, the `Makefile`) is licensed
+under the MIT License (see LICENSE).
 
-It is released under the Creative Commons Attribution 4.0 International licence
-(CC BY 4.0): https://creativecommons.org/licenses/by/4.0/
+
+2. The measurements of the atlas genes: CC BY 4.0
+-------------------------------------------------
+
+`data/frozen/frozen-matrix-v1.parquet` holds the saturation genome editing
+measurements of the 7 atlas genes with their coordinates and oriented functional
+scores. It holds no predictor score. It is released under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
 
 Upstream terms that continue to apply:
 
     Gene     MaveDB URN                    Upstream licence
     -------  ----------------------------  ----------------
+    BAP1     urn:mavedb:00000662-0-1       CC BY 4.0
+    BARD1    urn:mavedb:00001250-a-2       CC0 1.0
     BRCA1    urn:mavedb:00000097-0-2       CC0 1.0
     BRCA2    urn:mavedb:00001225-a-1       CC0 1.0
-    BARD1    urn:mavedb:00001250-a-2       CC0 1.0
     PALB2    urn:mavedb:00001259-a-2       CC0 1.0
-    BAP1     urn:mavedb:00000662-0-1       CC BY 4.0
     RAD51C   urn:mavedb:00000673-0-1       CC BY 4.0
     VHL      urn:mavedb:00000675-a-1       CC BY 4.0
 
-  The three CC BY 4.0 deposits require attribution to their originating
-  publications, which are cited in the manuscript and in CITATION.cff. Of these
-  SEVEN DEPOSIT LICENCES, CC BY 4.0 is the most restrictive, so the CC BY 4.0
-  release of this file is compatible with all seven. That reasoning is about the
-  seven MaveDB deposits only; it does not extend to section 2.
+The three CC BY 4.0 score sets require attribution to their originating publications,
+which the manuscript cites. CC BY 4.0 is the most restrictive of the seven, so the
+CC BY 4.0 release of this file is compatible with all of them.
 
 
-2. The score matrices and everything derived from them — mixed terms
----------------------------------------------------------------------
+3. The measurements of the additional genes: CC BY 4.0
+------------------------------------------------------
 
-`results/score_matrix_atlas_v*.parquet`, every table under `results/`, and every
-figure and table in the manuscript that is computed from them carry nineteen
-third-party predictor columns whose terms differ column by column. The CC BY 4.0
-grant above does NOT lift them, and no single licence describes this file.
+`results/additional_genes_measurements_v1.tsv` holds the measurements of the 5
+additional genes, one row for every SNV the analysis uses, with their coordinates,
+their oriented functional scores and the probability of abnormal function each score
+set deposits. It holds no predictor score. It is released under CC BY 4.0. The five
+score sets are CC0 1.0, as their MaveDB records state:
 
-  PER-COLUMN LICENCE TERMS ARE IN `results/predictor_resources_v1.tsv`
-  (columns `licence` and `licence_source`), which is the single source of
-  truth. `results/` is generated, not tracked in git: the table ships in the
-  archived release, and in a git checkout it appears once
-  `python -m atlas.predictor_resources` has been run. The summary below is
-  therefore complete on its own, so that this file stands without it.
+    Gene     MaveDB URN                    Upstream licence
+    -------  ----------------------------  ----------------
+    CTCF     urn:mavedb:00001262-a-3       CC0 1.0
+    RAD51D   urn:mavedb:00001260-a-2       CC0 1.0
+    SBDS     urn:mavedb:00001284-a-1       CC0 1.0
+    SFPQ     urn:mavedb:00001265-a-2       CC0 1.0
+    XRCC2    urn:mavedb:00001264-a-2       CC0 1.0
 
-Summary as of the 2026-08-28 audit:
+Sections 2 and 3 together are the matrix of functional measurements the manuscript
+describes.
 
-  * EIGHT columns are more restrictive than CC BY 4.0. Each restriction travels
-    with its column and with any figure or table derived from it:
 
-      alphagenome             non-commercial (API free tier)
-      cadd                    non-commercial; commercial licence from UW
+4. The predictors' columns: the terms of each predictor
+-------------------------------------------------------
+
+The score tables (`results/score_matrix_atlas_v3_public.parquet`,
+`results/external_scores_v2_public.parquet`, and each predictor's own score file
+beside them in `results/`) carry third-party predictor columns whose terms differ
+column by column. The CC BY 4.0 grants above do NOT lift them. Each restriction travels with
+its column and with anything derived from it.
+
+The terms of every column, each with its source, are in S1 Table
+(`results/supplement_v6/S1_Table.xlsx` and `.tsv`; written from
+`results/predictor_resources_v3.tsv`). In summary, for the columns this release
+holds:
+
+  * Seven columns are more restrictive than CC BY 4.0:
+
+      cadd                    non-commercial use only; commercial use requires a
+                              licence from the University of Washington
       alphamissense           CC BY-NC-SA 4.0
       nucleotide_transformer  CC BY-NC-SA 4.0
       spliceai_ds             CC BY-NC 4.0 (trained models, Illumina)
-      revel                   non-commercial
+      revel                   non-commercial use only
       primateai               CC BY-NC 4.0 (trained models, Illumina)
-      vest4                   non-commercial; excluded from dbNSFP's
+      vest4                   non-commercial use only; excluded from dbNSFP's
                               commercial branch
 
-    Two of these -- alphamissense and nucleotide_transformer -- are ShareAlike
-    as well as NonCommercial.
+    Two of these, alphamissense and nucleotide_transformer, are ShareAlike as well as
+    NonCommercial.
 
-  * EIGHT columns carry no restriction beyond attribution: gpn_msa (MIT),
-    evo2 (Apache-2.0), phylop100way and phastcons100way (UCSC track data, free
-    for commercial use), esm1b (MIT), pangolin_score (see below), and
-    gnomad_af_global and gnomad_af_popmax (CC0 1.0).
+  * Eight columns carry no restriction beyond attribution: gpn_msa (MIT), evo2
+    (Apache-2.0), phylop100way and phastcons100way (UCSC track data, free for public
+    and commercial use), esm1b (MIT), pangolin_score (see below), and gnomad_af_global
+    and gnomad_af_popmax (CC0 1.0).
 
-  * THREE columns have NO LICENCE TERMS THAT COULD BE LOCATED:
-    bayesdel_addaf, clinpred and metarnn. Each is supplied through the dbNSFP
-    academic branch. An absent licence statement is not a permissive one and
-    must not be read as one; a reuser needing certainty should contact those
-    authors or drop the three columns.
+  * Three columns have NO LICENCE TERMS THAT COULD BE LOCATED: bayesdel_addaf,
+    clinpred and metarnn, each supplied through the dbNSFP academic branch. An absent
+    licence statement is not a permissive one; a reuser who needs certainty should
+    contact their authors or drop the three columns.
 
   Pangolin. `pangolin_score` was produced by running Pangolin, which is licensed
-  GPL-3.0. Running a GPL-licensed program does not place its output under the
-  GPL, so the column is recorded as unencumbered by that licence. This is a
-  stated decision rather than an omission.
+  GPL-3.0. Running a GPL-licensed program does not place its output under the GPL, so
+  the column is recorded as unencumbered by that licence. This is a stated decision
+  rather than an omission.
 
-  dbNSFP. The seven meta-predictor columns (revel, bayesdel_addaf, clinpred,
-  metarnn, primateai, vest4, esm1b) are read from dbNSFP through the
-  MyVariant.info batch API. dbNSFP ships an academic branch and a commercial
-  branch with restricted components removed; because the requested fields
-  include PrimateAI, VEST4 and REVEL, these values come from the ACADEMIC
-  branch. MyVariant.info's terms add no permission of their own -- they disclaim
-  warranties and pass upstream obligations through to the user.
-
-Because the restricted columns cover between 40.2% and 100% of the matrix, a
-reuser whose purpose is commercial can drop those eight columns and retain a
-usable matrix. That is why the terms are declared per column rather than as a
-blanket restriction on the whole file.
+  dbNSFP. The seven meta-predictor columns are read from dbNSFP through the
+  MyVariant.info batch API. Because the requested fields include PrimateAI, VEST4 and
+  REVEL, the values come from dbNSFP's academic branch. MyVariant.info's terms add no
+  permission of their own.
 
 
-Reference genome and annotation
--------------------------------
+5. AlphaGenome and the AlphaGenome Atlas: not redistributed
+-----------------------------------------------------------
 
-GRCh38 sequence and Ensembl annotation under `data/refs/` are redistributed
-under the terms of their providers (Ensembl: no restriction; UCSC track data:
-free for public and commercial use). These files are not included in the Zenodo
-archive; `make fetch` retrieves them from source.
+The scores of AlphaGenome and of the AlphaGenome Atlas are restricted to
+non-commercial research use by the AlphaGenome Terms of Service
+(https://deepmind.google.com/science/alphagenome/terms), and their outputs must not be
+used to train any other model. This release does not redistribute them: neither its
+archive nor the repository at its tag holds any of them (CONVENTIONS.md rule 7). It
+holds the statistics derived from them that the manuscript reports, and a record of
+each withheld column (its rows, its scored variants and the SHA-256 of its values) in
+`results/score_matrix_atlas_v3_public.record.json` and
+`results/external_scores_v2_public.record.json`. The scripts that recompute the
+columns are in `models/alphagenome/`, `models/alphagenome_atlas/` and `src/atlas/`
+(README.md, "Recomputing the withheld columns"); the scores a user obtains with them
+are under the same terms.
+
+
+6. Third-party files, in `data/raw/` and `data/refs/`: their own licences
+-------------------------------------------------------------------------
+
+`data/raw/` holds the files the analysis was built from, as their sources published
+them. Each keeps its own licence.
+
+  * MaveDB score sets and records (`mavedb/`, `mavedb_external/`, `mavedb_audit_v2/`,
+    `mavedb_ceilings_v2/`, `mavedb_rank_ceilings_v1/`, `mavedb_records_v1/`,
+    `rank_ceiling_validation/`). Each score set is under the licence its MaveDB record
+    states (CC0 1.0, CC BY 4.0, CC BY-SA 4.0 or CC BY-NC-SA 4.0). Seven are under the
+    Creative Commons Attribution-NonCommercial-ShareAlike 4.0 licence (CC BY-NC-SA
+    4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/), which does not allow
+    commercial use:
+
+        urn:mavedb:00000107-a-1      CC BY-NC-SA 4.0
+        urn:mavedb:00000107-b-1      CC BY-NC-SA 4.0
+        urn:mavedb:00000111-a-1      CC BY-NC-SA 4.0
+        urn:mavedb:00000112-a-1      CC BY-NC-SA 4.0
+        urn:mavedb:00001207-a-1      CC BY-NC-SA 4.0
+        urn:mavedb:00001207-a-2      CC BY-NC-SA 4.0
+        urn:mavedb:00001207-a-3      CC BY-NC-SA 4.0
+
+    They ship as deposited. The CC BY 4.0 grants of sections 2, 3 and 7 do not extend
+    to them.
+
+  * The companion study's files (`companion_v3.1.0/`), copied unchanged from its
+    release (tag v3.1.0-submission, commit 29bbbe5, doi:10.5281/zenodo.24243120), each
+    registered in that directory's MANIFEST.json. They carry the terms of that
+    release, as its LICENSE and LICENSE-DATA set them out: its code and its outputs
+    that hold no third-party score under MIT; the score sets' measurements under the
+    score sets' own terms; each predictor's scores under that predictor's terms
+    (section 4). Its files that hold AlphaGenome or AlphaGenome Atlas scores are not in
+    this release (section 5).
+
+  * Reference data (`reference/`): transcript records and sequence slices from the
+    Ensembl REST API; the MANE Select summary (NCBI and EMBL-EBI); and transcript
+    models retrieved through the Mutalyzer service, which builds them from the RefSeq
+    and Ensembl records each file names. Ensembl states that it "imposes no
+    restrictions on access to, or use of, the data provided", and NCBI that it "places
+    no restrictions on the use or distribution" of its molecular data. Both note that
+    some data may be subject to third-party rights.
+
+  * The scoring inputs (`alphagenome_atlas_v1/`, `alphagenome_official_atlas_v1/`,
+    `external_v1/`, `external_coding_v1/`) are this repository's own lists of the
+    variants scored and their coordinates, taken from the measurements of sections 2
+    and 3, and are under the same terms (CC BY 4.0).
+
+  * The reference genome and annotation (`data/refs/`). The GRCh38 sequence and the
+    annotation of Ensembl release 112 that the scorers read are neither in git nor in
+    the release archive. They are downloaded from Ensembl (`models/spliceai/NOTES.md`,
+    `models/pangolin/NOTES.md`), under Ensembl's terms: no restriction on use.
+
+
+7. The text of the manuscript: CC BY 4.0
+----------------------------------------
+
+The text of the manuscript and of S1 Text under `manuscript/` is the author's, and is
+released under CC BY 4.0.

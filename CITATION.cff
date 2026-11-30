@@ -1,10 +1,9 @@
 cff-version: 1.2.0
 title: >-
-  functional-standard-atlas: an attenuation-corrected, territory-resolved
-  benchmark of variant effect predictors against saturation genome editing
+  functional-standard-atlas: Rank-scale reliability ceilings for benchmarking variant effect predictors against saturation genome editing
 message: >-
-  If you use this software or the derived data, please cite both the software
-  (this file) and the accompanying paper listed under preferred-citation.
+  If you use this software or its data, please cite both this release and the
+  manuscript listed under preferred-citation.
 type: software
 authors:
   - family-names: Zhang
@@ -14,22 +13,18 @@ authors:
     orcid: "https://orcid.org/0009-0004-3020-4044"
 repository-code: "https://github.com/oneone00-11/functional-standard-atlas"
 abstract: >-
-  A frozen functional-standard atlas of 64,178 saturation genome editing
-  variants across seven cancer susceptibility genes, with nineteen variant
-  effect predictors scored under pinned pipelines, per-stratum measurement
-  reliability estimates, and an attenuation-corrected territory map.
+  Variant effect predictors are increasingly benchmarked against multiplexed assays of variant effect, usually by rank correlation. A correlation against a measurement cannot exceed what the measurement's reliability permits, but reliability is usually computed on the variance scale, which overstates the attainable rank correlation when most variants have no effect. We assembled saturation genome editing measurements of 12 genes, scored by up to 23 predictors, and estimated for the 9 genes with error information the rank correlation that the measurement supports in each region defined by distance from the nearest splice site. The estimate was validated on simulations with known true values and on score sets with replicate measurements. In coding sequence and at 3–10 bp from a splice site, the ceilings ranged from 0.47 to 0.76, against 0.88 to 0.99 on the variance scale. At 11–50 bp, a ceiling could be estimated in 3 of 9 genes, and beyond 50 bp in none. At 3–10 bp, splice predictors reached about half of the ceiling, at least as much as the best predictors of coding variants reached in the coding sequence of the same genes. Beyond 10 bp, rank correlation supported few comparisons, but classification against the score sets' own functional calls remained informative (median area under the receiver operating characteristic curve 0.76–0.78, 7 genes). At canonical splice sites, most variants scored at the loss-of-function level, and rank correlation could not compare predictors. Across MaveDB, most score sets carry what the estimate needs, and among human score sets the share with a ceiling below 0.90 rose from 52% on the variance scale to 79% on the rank scale. We recommend reporting each correlation beside the rank-scale ceiling of the same variants, and using classification where no ceiling can be estimated.
 keywords:
   - variant effect prediction
   - saturation genome editing
   - multiplexed assays of variant effect
   - benchmarking
   - measurement reliability
-  - attenuation correction
-  - reproducibility
+  - rank correlation
+  - splicing
 license: MIT
 license-url: "https://opensource.org/licenses/MIT"
-version: "2.5.0"
-date-released: "2026-09-14"
+version: "3.0.0"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.21828448"
@@ -38,25 +33,45 @@ references:
   - type: data
     title: MaveDB
     notes: >-
-      Source saturation genome editing measurements. Deposits
-      urn:mavedb:00000097-0-2 (BRCA1), 00001225-a-1 (BRCA2), 00001250-a-2
-      (BARD1), 00001259-a-2 (PALB2), 00000662-0-1 (BAP1), 00000673-0-1
-      (RAD51C), 00000675-a-1 (VHL). The frozen assay matrix is released CC BY
-      4.0; the score matrices additionally carry nineteen predictor columns
-      under mixed terms, eight of them more restrictive than CC BY 4.0 and
-      three with no terms located. See LICENSE-DATA, and
-      results/predictor_resources_v1.tsv for the per-column licences.
+      The saturation genome editing score sets the study rests on: of the atlas
+      genes, urn:mavedb:00000662-0-1 (BAP1), 00001250-a-2 (BARD1), 00000097-0-2
+      (BRCA1), 00001225-a-1 (BRCA2), 00001259-a-2 (PALB2), 00000673-0-1 (RAD51C)
+      and 00000675-a-1 (VHL); of the additional genes, urn:mavedb:00001262-a-3
+      (CTCF), 00001260-a-2 (RAD51D), 00001284-a-1 (SBDS), 00001265-a-2 (SFPQ) and
+      00001264-a-2 (XRCC2). Their terms are in LICENSE-DATA.
     authors:
       - name: MaveDB
     url: "https://www.mavedb.org"
+  - type: software
+    title: >-
+      variant-fm-benchmark: evidence strength of splice-region variant effect
+      predictors against saturation genome editing functional assays
+    version: "3.1.0"
+    notes: >-
+      The companion study's release. The files under data/raw/companion_v3.1.0/
+      are taken from it, each registered with its path, tag, commit and SHA-256.
+    doi: "10.5281/zenodo.24243120"
+    authors:
+      - family-names: Zhang
+        given-names: Ningyi
+  - type: software
+    title: AlphaGenome and the AlphaGenome Atlas
+    notes: >-
+      Their scores are restricted to non-commercial research use and are not
+      redistributed: neither the archive of this release nor the repository at
+      its tag holds any of them. The release holds the statistics derived from
+      them, a record of each withheld column (rows, scored variants, SHA-256),
+      and the scripts that recompute the columns with an API key (README.md).
+    authors:
+      - name: Google DeepMind
+    url: "https://deepmind.google.com/science/alphagenome"
 preferred-citation:
-  type: article
-  title: "Measurement reliability bounds functional benchmarks and relocates where variant effect prediction fails"
+  type: unpublished
+  title: "Rank-scale reliability ceilings for benchmarking variant effect predictors against saturation genome editing"
   authors:
     - family-names: Zhang
       given-names: Ningyi
   year: 2026
-  journal: "Submitted"
   notes: >-
-    Update this block with the journal, volume and DOI once the paper is
-    accepted.
+    Manuscript. An earlier version of this work has a preprint,
+    doi:10.64898/2026.09.14.751496.

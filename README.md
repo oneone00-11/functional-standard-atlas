@@ -1,144 +1,132 @@
 # functional-standard-atlas
 
-An attenuation-corrected, territory-resolved benchmark of variant effect
-predictors against saturation genome editing (SGE) measurements: 64,178
-variants, seven cancer susceptibility genes, nineteen predictors.
+This repository holds the data, the code and the outputs of the study *Rank-scale reliability ceilings for benchmarking variant effect predictors against saturation genome editing*.
 
-Accompanies the manuscript listed in `CITATION.cff`. A separate companion
-manuscript on ranking versus calibration of splice-region predictors draws on
-an overlapping subset of the same MaveDB assays but estimates no measurement
-reliability and applies no attenuation correction, and shares no results
-section, figure or table with this work.
+The study brings together saturation genome editing (SGE) measurements of 12 genes from MaveDB and divides their variants into regions by distance from the nearest splice site. For the 9 genes whose score sets deposit error information, it estimates the rank correlation that the measurement itself can support in each region, the rank-scale ceiling, and reads the correlations of up to 23 variant effect predictors against it. The same estimate is applied to the score sets deposited in MaveDB.
 
-## What this repository is
+A companion study calibrates splice predictors on these genes; it analyses variants at 3–50 bp and leaves canonical splice sites out. The two studies share their source data, so they do not provide independent evidence on the genes they have in common. The files under `data/raw/companion_v3.1.0/` are taken from the companion study's release (doi:10.5281/zenodo.24243120), each registered with its path, tag, commit and SHA-256 in that directory's `MANIFEST.json`.
 
-1. **A frozen, content-hashed data asset.** Seven MaveDB SGE score sets mapped
-   to GRCh38, orientation-harmonised, frozen into immutable matrices with a
-   SHA-256 manifest.
-2. **A uniform scoring harness.** One directory per predictor, each with a
-   pinned environment, a `score.py` entry point and cached outputs.
-3. **An evaluation pipeline.** Per-gene Spearman ρ pooled by DerSimonian–Laird
-   random-effects meta-analysis across sixteen strata, with per-stratum
-   measurement-reliability estimates, attenuation correction, paired
-   dependent-correlation tests and leave-one-gene-out validation.
+## What the repository holds
 
-Every number in the manuscript is read from a file under `results/`; every
-figure and table is produced by a committed script.
+- **The measurements.** The score sets of the 7 atlas genes (BAP1, BARD1, BRCA1, BRCA2, PALB2, RAD51C, VHL), mapped to GRCh38 and frozen in `data/frozen/frozen-matrix-v1.parquet` (64,178 variants, 46,392 of them SNVs); the 5 additional genes' measurements (CTCF, RAD51D, SBDS, SFPQ, XRCC2) in `results/additional_genes_measurements_v1.tsv`. Neither holds a predictor score; together they are the matrix of functional measurements the manuscript describes. The third-party files they were built from are in `data/raw/`.
+- **The scorers.** One directory per predictor under `models/`, each with its own environment, its scoring script and a `NOTES.md` that records how and when its scores were obtained.
+- **The analysis.** `src/atlas/`: the regions, the rank correlations, the rank-scale ceiling under the neutral-variant model and the deposited-error model, its self-test and its validation against replicates, the control classes, the paired comparisons, and the ceilings of the MaveDB score sets.
+- **The manuscript's layer.** The derived quantities every number of the text is taken from (`results/manuscript_summaries_v1.tsv` and `.json`), Tables 1 and 2, the six figures (`results/figures_v6/`), the 13 supplementary tables (`results/supplement_v6/`), and the text of the manuscript and of S1 Text (`manuscript/`). `make check-manuscript` checks every number of the two texts against its source and every sentence of the abstract, author summary, results and discussion against what it rests on.
 
-## Reproduction: what you can run, and what you cannot
+## Scores this release does not redistribute
 
-**Read this before cloning.** `results/`, `data/raw/`, `data/frozen/`,
-`data/refs/` and `models/*/cache/` are gitignored. **A `git clone` gives you
-code only and reproduces no figure.** The four tiers below are honest about
-where each stops.
+**What this release leaves out.** Scores of AlphaGenome and AlphaGenome Atlas are restricted to non-commercial research use and are not redistributed. Neither the archive of this release nor the repository at its tag holds any of them. The release holds instead (1) the score tables with every other predictor column, (2) every statistic derived from the withheld columns that the manuscript reports, (3) a record of each withheld column (number of rows, number of scored variants and SHA-256), and (4) the scripts that recompute the columns for users who register for the API. No conclusion of the study rests on these columns alone.
 
-| Tier | You have | You can | Wall clock | Disk |
-|---|---|---|---|---|
-| 1 | git clone | run the 130 code-only guardrails (72 skip without data) | ~25 s | 20 MB |
-| 2 | **+ Zenodo archive** | **regenerate every figure and table in the paper** | **< 1 min** | 60 MB |
-| 3 | + network | rebuild the frozen matrix from MaveDB | ~20 min | 2.2 GB |
-| 4 | + API key + GPU | re-score every predictor from scratch | ~40 h | 6 GB |
+The score tables are `results/score_matrix_atlas_v3_public.parquet` (the atlas genes) and `results/external_scores_v2_public.parquet` (the additional genes' intronic SNVs); their records are the files of the same names ending `.record.json`. The rule that keeps the scores out is `CONVENTIONS.md` rule 7.
 
-**Tier 2 is the one that matters for review.** Download the Zenodo archive
-(DOI in `CITATION.cff`), which ships `results/` and `data/frozen/`, then:
+## Reproducing the study
+
+Each level adds to the one before it. `make test` runs the tests that the files present allow; the others skip and say why.
+
+**1. A clone of the repository.** The code, the text of the manuscript and of S1 Text, the derived quantities and Tables 1 and 2 with their keys.
 
 ```bash
-make setup                                     # pinned dependencies, ~2 min
-PYTHONPATH=src python figures/atlas_overview.py                # Fig 1
-PYTHONPATH=src python figures/hardening_figures.py             # Figs 2, 4, 5, 6 and Supplemental Figs S15, S16
-PYTHONPATH=src python figures/mavedb_ceiling_distribution.py   # Fig 3
-PYTHONPATH=src python figures/mavedb_ceiling_correlates.py     # Supplemental Fig S17
-PYTHONPATH=src python figures/splice_territory_comparison.py   # Supplemental Fig S14
-PYTHONPATH=src python figures/reproducibility.py               # Supplemental Fig S13
+make setup             # the pinned environment (Python >= 3.12)
+make test              # the tests that need the pipeline's outputs skip
+make check-manuscript  # every number of the two texts against its source; every claim against what it rests on
 ```
 
-Each script takes under three seconds and writes PNG + PDF into `results/`.
-The analysis modules that produce the underlying tables are equally cheap:
+**2. The release archive, without an AlphaGenome key.** Everything above, and `data/raw/`, `data/frozen/` and `results/`, the withheld columns aside.
 
 ```bash
-PYTHONPATH=src python -m atlas.reliability          # attenuation ceilings
-PYTHONPATH=src python -m atlas.evaluate_ext         # the 19 x 16 grid
-PYTHONPATH=src python -m atlas.robustness           # ties, power, paired tests
-PYTHONPATH=src python -m atlas.simulate_attenuation # 151,200-trial validation, ~4 min
-PYTHONPATH=src python -m atlas.definition_sweep     # reads the cached sweep
-PYTHONPATH=src python -m atlas.lr_basis_check      # LR+ scanned vs exactly 95% specificity (Note S15)
+make test              # some tests skip, each saying why (below)
+make check-manuscript
+make verify            # the tests, the record of the delivered figures and tables, the gate and the claims
+make verify-public     # every analysis run again on the public score tables (below)
 ```
 
-**Every analysis entry point reads `results/score_matrix_atlas_v2.parquet` by
-default** — the 19-predictor matrix the paper is built from — so the commands
-above regenerate the delivered tables as-is, with no flags. The older
-`score_matrix_atlas_v1.parquet` ships in the archive only as the auditable
-pre-rescore matrix (it lacks the seven dbNSFP meta-predictors and carries the
-CLI-rounded splice scores; see `atlas.matrix_v2`). Pass
-`--matrix results/score_matrix_atlas_v1.parquet` only if you are studying that
-earlier state; the output will then differ from the delivered tables by
-design.
+Here `make test` skips the tests that need the withheld columns; those that compare with the previous generation's outputs (`results/_previous/`, which no release ships); those that need the GRCh38 sequence of `data/refs/`, a git checkout (the packaging list) or the network (the Ensembl REST API); and the release checks that need files kept outside the repository (the manuscript's source files, the denylist, an extracted archive to compare with).
 
-### What needs credentials, and what a reviewer without them loses
+`make verify-public` runs every analysis again and compares each output with the delivered one:
+- **the manuscript's layer:** the derived quantities, Tables 1 and 2, the six figures and the 13 supplementary tables;
+- **the analyses that use no predictor score:** the ceilings, the error models and the self-test, the validation, the control classes, the MaveDB score sets;
+- **the analyses by predictor:** ρ, ρ / ceiling, AUROC, the paired comparisons, the RNA readout. They are run without the withheld predictors; their rows of the other predictors must equal the delivered rows, and the rows of the withheld ones are counted as not recomputed.
 
-Tier 4 needs two things this repository cannot ship:
+It reports, for every output, the rows compared, the rows identical and the rows not recomputed. The analyses that rest on the withheld columns alone are not run (the comparison of the two AlphaGenome definitions, the shares of tied AlphaGenome scores).
 
-- **An AlphaGenome API key** (`ALPHAGENOME_API_KEY`; free for non-commercial
-  use). Needed to regenerate the `alphagenome` column and to re-run the
-  definition sweep. **A reviewer without a key can still reproduce every
-  figure and number**, because the scored columns and the 10,888 cached sweep
-  responses are in the archive. What they cannot do is re-derive those scores
-  from the API.
-- **A GPU** (one NVIDIA A6000, 48 GB) for Evo2-7B and NT-v2-500M. Evo2-7B alone
-  took 25 h for 46,392 SNVs. Again, the scored columns are archived; only
-  re-derivation needs the hardware.
+The archive itself is the list of files that `python -m atlas.package_release --list` prints; `--build dist/<name>.zip` writes it, and `--verify <the extracted archive>` checks an extracted archive against the list.
 
-Everything else — SpliceAI, Pangolin, CADD, AlphaMissense, GPN-MSA, the
-conservation tracks, gnomAD and the seven dbNSFP meta-predictors — is
-reproducible on CPU with network access.
-
-## Full pipeline (tiers 3–4)
+The manuscript's layer, in its order:
 
 ```bash
-make setup     # install pinned dependencies  (needs Python >= 3.12)
-make fetch     # download registered assays + reference genome, build hash manifest
-make freeze    # map to GRCh38 (Mutalyzer + Ensembl), build the frozen matrix
-make test      # 202 collected. 178 pass from a clean extract of the release
-               # archive with no network access; a 179th verifies the mapped
-               # reference bases against the Ensembl REST API and skips where
-               # that service is unreachable. A bare clone runs 130 and
-               # skips 72 for want of data.
+PYTHONPATH=src python -m atlas.manuscript_summaries   # the derived quantities
+PYTHONPATH=src python -m atlas.main_tables            # Tables 1 and 2
+PYTHONPATH=src python figures/v6/build_all.py         # the six figures and their data
+PYTHONPATH=src python -m atlas.supplement_tables      # the 13 supplementary tables
 ```
 
-**Python >= 3.12 is required** — numpy 2.5.1 and scipy 1.18.0 both declare it.
-`make setup` checks this before installing and stops with an explanation if the
-interpreter is older, which matters because a bare `python3` is still 3.9 on
-macOS. If your default is older, point it at a newer one:
+**3. With an AlphaGenome API key.** The withheld columns can be computed again (next section); with them, every analysis runs as delivered.
 
-```bash
-make setup PYTHON=python3.12
-```
+**4. With network access.** The data layer can be built again from its sources: the MaveDB score sets (`make fetch`), the mapping to GRCh38 (`make freeze`, which queries Mutalyzer and Ensembl), the GRCh38 sequence and annotation of Ensembl release 112 that the scorers read (`data/refs/`; `models/spliceai/NOTES.md` and `models/pangolin/NOTES.md` give the downloads), and the scorers that read precomputed scores over the network (CADD, GPN-MSA, phyloP, phastCons, gnomAD, the dbNSFP meta-predictors through MyVariant.info). `ATLAS_NETWORK_TESTS=1 make test` also runs the test that checks the mapped reference bases against the Ensembl REST API.
 
-`make fetch` pulls ~2.1 GB of reference sequence, which is why `data/refs/` is
-neither committed nor archived.
+**5. With a GPU.** Evo 2 and the Nucleotide Transformer were scored on an NVIDIA A6000 (`models/evo2/`, `models/nt/`). SpliceAI and Pangolin run on a CPU.
+
+**What "byte-identical" means here.** The outputs are byte-identical when they are rebuilt in the recorded environment: `requirements.lock.txt`, Python 3.12 on macOS (Apple silicon). On another platform the last digits of floating-point values and the bytes of the image files may differ; the tables and the figures' data files should then still agree, or differ only in their last digits.
+
+## Recomputing the withheld columns
+
+This needs an AlphaGenome API key, read only through `read_key()`: the environment variable `ALPHAGENOME_API_KEY`, or `~/.config/alphagenome/key` with permissions 0600. The scores are for non-commercial research use and must not be used to train any other model.
+
+1. **Score.** AlphaGenome by the official definition runs in the environment of `models/alphagenome/requirements_official.txt`. The AlphaGenome Atlas runs in that of `models/alphagenome_atlas/requirements.txt`. `models/alphagenome/NOTES.md` and `models/alphagenome_atlas/NOTES.md` give the details.
+
+   ```bash
+   python3.12 -m venv models/alphagenome/.venv
+   models/alphagenome/.venv/bin/pip install --require-hashes --no-deps -r models/alphagenome/requirements_official.txt
+   python3.12 -m venv models/alphagenome_atlas/.venv
+   models/alphagenome_atlas/.venv/bin/pip install --require-hashes --no-deps -r models/alphagenome_atlas/requirements.txt
+   P=models/alphagenome/.venv/bin/python; S=models/alphagenome/score_official.py
+   A=models/alphagenome_atlas/.venv/bin/python
+   PYTHONPATH=src python -m atlas.alphagenome_official inputs        # the atlas genes' 64,178 variants
+   $P $S --check-start --out models/alphagenome/cache/official_atlas_v1
+   $P $S --external --input data/raw/alphagenome_official_atlas_v1/score_input.parquet --out models/alphagenome/cache/official_atlas_v1
+   $P $S --check-end --out models/alphagenome/cache/official_atlas_v1
+   $P $S --check-start && $P $S --external && $P $S --check-end     # the additional genes' 5,095 SNVs (models/alphagenome/cache/official_v1)
+   PYTHONPATH=src python -m atlas.alphagenome_atlas inputs           # the 51,487 SNVs
+   $A models/alphagenome_atlas/score.py --list
+   $A models/alphagenome_atlas/score.py --anchors
+   $A models/alphagenome_atlas/score.py --run
+   ```
+
+2. **Assemble.** Without the companion study's AlphaGenome and Atlas files, the comparisons with them are skipped, and the records say so.
+
+   ```bash
+   PYTHONPATH=src python -m atlas.alphagenome_official assemble   # results/alphagenome_official_scores_v1.parquet
+   PYTHONPATH=src python -m atlas.alphagenome_atlas assemble      # results/alphagenome_atlas_scores_v1.parquet
+   ```
+
+3. **Restore the full tables.** This puts the columns back into the public tables as the pipeline built them. Each column's SHA-256 and each full table's SHA-256 are checked against the records.
+
+   ```bash
+   PYTHONPATH=src python -m atlas.public_tables --restore   # results/score_matrix_atlas_v3.parquet, results/external_scores_v2.parquet
+   ```
+
+With the full tables in place, every analysis reads them (`atlas.paths` reads a full table where it is present and its public version where it is not), and `PYTHONPATH=src python -m atlas.tie_shares` computes the shares of tied scores again.
 
 ## Layout
 
 ```
-config/assays.yaml     assay registry (MaveDB URNs, tiers, notes)
-data/raw/              source downloads, hash-tracked          (gitignored; in archive)
-data/frozen/           frozen matrices + SHA-256 manifest      (gitignored; in archive)
-data/refs/             GRCh38 FASTA + annotation               (gitignored; NOT archived)
-models/<name>/         score.py, pinned env, NOTES.md provenance
-src/atlas/             fetch, mapping, evaluation, reliability, robustness,
-                       clinical evidence, ensembles, simulation, definition sweep
-figures/               figure-generating scripts
-tests/                 pytest guardrails; must pass before any result is trusted
-results/               all pipeline outputs                    (gitignored; in archive)
+config/            the assay registry, the number gate's contexts, the manuscript's claims
+data/raw/          source files as published; the scorers' inputs (not in git; in the archive)
+data/raw/_previous/ inputs only earlier generations used        (never in the archive)
+data/external/     the previous manuscript's list of variants with a ClinVar record, which atlas.clinvar_status compares with
+data/frozen/       the frozen matrix and its SHA-256 manifest    (not in git; in the archive)
+data/refs/         GRCh38 sequence and annotation, Ensembl 112   (neither in git nor in the archive; downloaded, see level 4)
+manifests/         the record of the delivered figures and tables; the number gate's registration
+manuscript/        the text of the manuscript and of S1 Text, as the number gate reads it
+models/<name>/     a scorer, its environment and its NOTES.md
+src/atlas/         the pipeline
+figures/v6/        the scripts of the six figures
+tests/             the tests
+results/           the outputs                                   (not in git, apart from the seven the gate reads; in the archive, the withheld tables aside)
+results/_previous/ outputs of earlier generations, which this manuscript does not use (never in the archive)
 ```
 
-## Adding a predictor or an assay
-
-Copy `models/_template/`, or add the MaveDB URN to `config/assays.yaml` and
-re-run `make fetch`. `CONVENTIONS.md` states the rules that keep results trustworthy
-— frozen data are immutable, dependencies are pinned exactly, statistics are
-read from pipeline outputs rather than transcribed, and every figure comes from
-a committed script.
+Comments in the code and a few records refer to "the instruction". This is the author's written specification of an analysis step. Its counts and checkpoints were computed independently of this code. The specifications themselves are not in the repository.
 
 ## Author
 
@@ -152,24 +140,7 @@ responsibility for the content.
 
 ## Licence
 
-MIT for code (`LICENSE`). Data terms are in `LICENSE-DATA`, and they are not
-uniform:
-
-- **`data/frozen/frozen-matrix-v1.parquet`** — the assay measurements, no
-  predictor columns — is CC BY 4.0 without qualification. The upstream MaveDB
-  deposits carry CC0 or CC BY 4.0 terms that pass through.
-- **The score matrices under `results/`**, and every figure and table derived
-  from them, carry nineteen predictor columns with **mixed terms**. Eight are
-  more restrictive than CC BY 4.0 — `alphagenome`, `cadd`, `alphamissense`,
-  `nucleotide_transformer`, `spliceai_ds`, `revel`, `primateai`, `vest4` — of
-  which `alphamissense` and `nucleotide_transformer` are ShareAlike as well as
-  NonCommercial. Three more — `bayesdel_addaf`, `clinpred`, `metarnn` — have no
-  licence terms that could be located, which is not the same as permissive.
-
-Per-column licences, each with a source URL, are in
-`results/predictor_resources_v1.tsv` — the single source of truth. `results/`
-is generated rather than tracked, so that table ships in the archived release
-and appears in a checkout after `python -m atlas.predictor_resources`;
-`LICENSE-DATA` restates the full summary so it does not depend on the file
-being present. Each restriction travels with its column and with anything
-derived from it.
+- **The code:** MIT (`LICENSE`).
+- **CC BY 4.0:** the two tables of functional measurements (`data/frozen/frozen-matrix-v1.parquet` and `results/additional_genes_measurements_v1.tsv`) and the text under `manuscript/`.
+- **The predictors' columns:** the terms of their sources, column by column, in S1 Table (`results/supplement_v6/S1_Table.xlsx`) and in `LICENSE-DATA`.
+- **The third-party files in `data/raw/`:** their own licences, which `LICENSE-DATA` lists, among them seven MaveDB score sets under CC BY-NC-SA 4.0.
