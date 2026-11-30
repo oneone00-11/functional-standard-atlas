@@ -171,7 +171,7 @@ def assemble(out: Path = OUT, anchors_out: Path = ANCHORS_OUT) -> dict:
     # the comparison with the release reads its score files, which a release archive does not
     # hold (CONVENTIONS.md rule 7); without them it is skipped and the record says so
     skipped = []
-    if companion(AVI).exists() and companion(NEWGENES).exists():
+    if (COMPANION_DIR / AVI).exists() and (COMPANION_DIR / NEWGENES).exists():
         avi = pd.read_parquet(companion(AVI))
         newgenes = pd.read_parquet(companion(NEWGENES))
         if (int((avi["set"] == "analysis").sum()), len(newgenes)) != (EXPECTED["analysis"],
@@ -218,7 +218,7 @@ def assemble(out: Path = OUT, anchors_out: Path = ANCHORS_OUT) -> dict:
         "environment": env,
         "release": {"tag": TAG, "commit": TAG_COMMIT, "doi": DOI,
                     "files": {rel: sha256_file(companion(rel)) for rel in FILES
-                              if companion(rel).exists()}},
+                              if (COMPANION_DIR / rel).exists()}},
         "dependency": DEPENDENCY,
         "licence": LICENCE, "licence_source": run["licence_source"],
     }

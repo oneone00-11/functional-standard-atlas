@@ -383,7 +383,7 @@ def provenance(t: pd.DataFrame, conc: pd.DataFrame, out: Path = OUT,
         | ({"skipped": skipped} if skipped else {}),
         "release": {"tag": TAG, "commit": TAG_COMMIT, "doi": DOI,
                     "files": {rel: sha256_file(companion(rel)) for rel in FILES + (ANALYSIS_SET,)
-                              if companion(rel).exists()}},
+                              if (COMPANION_DIR / rel).exists()}},
         "pip_freeze": env.get("pip_freeze"), "python": env.get("python"),
         "requirements": env.get("requirements"),
         "requirements_sha256": env.get("requirements_sha256"),
@@ -403,7 +403,7 @@ def assemble(out: Path = OUT) -> dict:
     # AlphaGenome scores, v5's older column: CONVENTIONS.md rule 7); without them each is
     # skipped and the record says so
     rows, skipped = [], []
-    if all(companion(rel).exists() for rel in FILES + (ANALYSIS_SET,)):
+    if all((COMPANION_DIR / rel).exists() for rel in FILES + (ANALYSIS_SET,)):
         s = pd.read_parquet(companion(ANALYSIS_SET), columns=["variant_id", "chrom", "pos", "ref", "alt"])
         if len(s) != EXPECTED["release_set"] or not s["variant_id"].isin(t["variant_id"]).all():
             raise SystemExit("the release analysis set is not 8,853 variants of the matrix")

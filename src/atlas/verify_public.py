@@ -17,7 +17,9 @@ delivered file:
                each table's rows of the other predictors compared value for value with the
                delivered rows, the rows of a withheld predictor (or of a pair with one)
                counted as not recomputed; a summary over all predictors (a JSON record) is
-               compared whole and, where it differs, reported with the keys that differ
+               compared whole and, where it differs, reported with the keys that differ.
+               The paired comparisons draw their bootstrap from one generator, pair after
+               pair; the draws of the withheld pairs are replayed (replay_head_to_head)
 
 Each analysis runs in a process of its own. The report gives, for every output, the rows
 compared, the rows identical and the rows not recomputed; the exit status is 1 where a
@@ -83,6 +85,48 @@ def _without_withheld() -> None:
         lst[:] = [m for m in lst if m not in gone]
 
 
+def replay_head_to_head(mod, delivered: Path | None = None) -> None:
+    """atlas.robustness.head_to_head draws the bootstrap of every pair from one generator, pair
+    after pair, and its first pairs have a withheld predictor. Skipped here, they would leave
+    the generator where the full run did not, and every later pair would draw other resamples.
+    The stream is replayed instead: the delivered table lists, in order, every pair that drew
+    (n_boot resamples of its k_genes genes, with replacement); a pair with a withheld predictor
+    has its draws consumed and left unused, and every other pair is computed by the module's
+    own head_to_head on the same generator (numpy returns a Generator passed as the seed
+    unaltered). The rows of the other pairs can equal the delivered rows only if the replay is
+    exact, so the comparison checks it."""
+    import numpy as np
+    real = mod.head_to_head
+    gone = set(predictors.RESTRICTED_PREDICTORS)
+    d = pd.read_csv(delivered or paths.RESULTS / paths.name("head_to_head"), sep="\t")
+    drew = list(zip(d["model_a"], d["model_b"], d["stratum"], d["k_genes"].astype(int)))
+
+    def replayed(mat, n_boot=4000, seed=20260803):
+        pairs = list(mod.HEAD_TO_HEAD)
+        mine = iter(p for p in pairs if not set(p[:2]) & gone)
+        if not all(p in mine for p in ((a, b, s) for a, b, s, _ in drew if not {a, b} & gone)):
+            raise SystemExit("robustness: the delivered pairs are not the module's, in its order")
+        rng = np.random.default_rng(seed)
+        rows, done = [], set()
+        try:
+            for a, b, st, k in drew:
+                if {a, b} & gone:
+                    for _ in range(n_boot):
+                        rng.choice(np.arange(k), size=k, replace=True)
+                    continue
+                mod.HEAD_TO_HEAD = [(a, b, st)]
+                rows += real(mat, n_boot=n_boot, seed=rng).to_dict("records")
+                done.add((a, b, st))
+            # the module's other pairs, none of which drew in the delivered run
+            mod.HEAD_TO_HEAD = [p for p in pairs if p not in done and not set(p[:2]) & gone]
+            rows += real(mat, n_boot=n_boot, seed=rng).to_dict("records")
+        finally:
+            mod.HEAD_TO_HEAD = pairs
+        return pd.DataFrame(rows)
+
+    mod.head_to_head = replayed
+
+
 def run_one(module: str, out: Path, extra: list[str]) -> None:
     kind = next(k for m, k, _ in RUNS if m == module)
     if kind == "predictors":
@@ -90,9 +134,8 @@ def run_one(module: str, out: Path, extra: list[str]) -> None:
     import importlib
     mod = importlib.import_module(f"atlas.{module}")
     if module == "robustness":
-        gone = set(predictors.RESTRICTED_PREDICTORS)
-        mod.PAIRS[:] = [p for p in mod.PAIRS if not (set(p[:2]) & gone)]
-        mod.FAMILY_COLUMNS[:] = [c for c in mod.FAMILY_COLUMNS if c not in gone]
+        # the withheld pairs are skipped by the module itself (their columns are absent)
+        replay_head_to_head(mod)
     if module == "deposit_classes":
         # its own check compares the tables with the delivered files, which hold the withheld
         # predictors' rows too; this module compares the rows itself (compare_rows), so the
