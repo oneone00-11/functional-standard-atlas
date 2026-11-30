@@ -20,7 +20,7 @@ For the supplementary tables (atlas.supplement_tables): COLUMN, the columns rena
 reader (a sheet may override one); VALUES, the words of the values of a column, by the
 reader's column name (VALUES_PARTIAL: a free-text column's few values that read otherwise);
 TEXT, the phrases of free text that carry a pipeline word, in the manuscript's words;
-RESOURCE_ID, predictor_resources_v2's names -> the predictor column (S1 Table's pipeline_id).
+RESOURCE_ID, predictor_resources' names -> the predictor column (S1 Table's pipeline_id).
 """
 from __future__ import annotations
 

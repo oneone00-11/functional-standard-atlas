@@ -1,10 +1,10 @@
 {
  "note": "atlas.number_gate: what was read (sha256) and the counts of each class; rewritten with --write once a run is clean",
  "read": {
-  "config/manuscript_contexts.yaml": "e39df2455f1d21706826951314b5631b5a41411ce959dbb83bf83ee5c31633e0",
+  "config/manuscript_contexts.yaml": "c956fd062b588d2b850acf125c86959a9532cf9e4abc22ed15517711a6f71b7e",
   "manuscript/manuscript.txt": "436d2090c48687f106f32cfa4676f12c9a0a088361439bea7af7de059578a3ef",
   "manuscript/s1_text.md": "30a4a17ce26f0403e43b3bdfc790556417aab615c3457181fbd45f2eb1e27e3a",
-  "results/manuscript_summaries_v1.json": "cc41a90842a49a2551f25104e3789a2b6941e54b8158adf8a43ca93b50151e01",
+  "results/manuscript_summaries_v1.json": "77f405a6d0eb89b0481ef305b796b869fa0d3a2faaae722204bce3c85f91f604",
   "results/manuscript_summaries_v1.tsv": "de18b09f1bc8b2166074e5745e4cb7fb4999a1c719a9dd1599d0439537547caf",
   "results/rank_ceiling_selftest_v3.tsv": "ab5f286cd90191997082ab98ab967058d4931917326cca0b2651f014931a8bd9",
   "results/table1_v6.tsv": "34030b486604b66775f5d2f3cea8e064b687256b77667aa77893df0c6fd7dfd4",

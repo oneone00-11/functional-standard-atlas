@@ -203,10 +203,10 @@ def test_external_scores_v2_is_v1_with_the_atlas_columns():
 
 
 def test_the_resources_table_v2_changes_alphagenome_and_adds_the_atlas_only():
-    _built("predictor_resources_v1.tsv", paths.name("predictor_resources"))
+    _built("predictor_resources_v1.tsv", "predictor_resources_v2.tsv")
     from atlas.predictor_resources import RESTRICTED, ROWS, TRAINING
     v1 = pd.read_csv(RESULTS / "predictor_resources_v1.tsv", sep="\t").fillna("")
-    v2 = pd.read_csv(paths.path("predictor_resources"), sep="\t").fillna("")
+    v2 = pd.read_csv(RESULTS / "predictor_resources_v2.tsv", sep="\t").fillna("")
     assert list(v2.columns) == list(v1.columns) and len(v2) == 23
     assert v2["predictor"].tolist()[:19] == v1["predictor"].tolist()
     changed = [p for i, p in enumerate(v1["predictor"]) if not (v1.iloc[i] == v2.iloc[i]).all()]
@@ -216,3 +216,20 @@ def test_the_resources_table_v2_changes_alphagenome_and_adds_the_atlas_only():
     assert all(p.startswith("AlphaGenome Atlas") for p in atlas)
     assert set(atlas) <= set(RESTRICTED) and set(TRAINING) == {r[0] for r in ROWS}
     assert "BRCA1, RAD51C" in TRAINING["AlphaGenome Atlas AVI"][2]
+
+def test_the_resources_table_v3_changes_the_dates_only():
+    """v3 differs from v2 in the accessed column only: the atlas genes' day first, the
+    external genes' where they were scored on another day, the full-precision re-score for
+    SpliceAI and Pangolin."""
+    _built("predictor_resources_v2.tsv", paths.name("predictor_resources"))
+    v2 = pd.read_csv(RESULTS / "predictor_resources_v2.tsv", sep="\t").fillna("")
+    v3 = pd.read_csv(paths.path("predictor_resources"), sep="\t").fillna("")
+    assert paths.name("predictor_resources") == "predictor_resources_v3.tsv"
+    assert list(v3.columns) == list(v2.columns) and v3["predictor"].tolist() == v2["predictor"].tolist()
+    assert v3.drop(columns="accessed").equals(v2.drop(columns="accessed"))
+    acc = v3.set_index("predictor")["accessed"]
+    assert acc.str.match(r"^2026-\d\d-\d\d").all()
+    ext = {"AlphaGenome", "SpliceAI", "Pangolin", "CADD", "GPN-MSA", "phyloP-100way",
+           "phastCons-100way", "gnomAD AF (global)", "gnomAD AF (popmax)"}
+    assert set(acc[acc.str.contains("external genes")].index) == ext
+    assert all("full-precision re-score" in acc[p] for p in ("SpliceAI", "Pangolin"))

@@ -193,7 +193,7 @@ class Inputs:
 # --------------------------------------------------------------------------------------
 def input_windows() -> dict[str, str]:
     """The input window of each scorer that has one, read from its code (by
-    predictor_resources_v2's names)."""
+    predictor_resources_v3's names)."""
     def grab(rel: str, pattern: str) -> str:
         m = re.search(pattern, (paths.REPO / rel).read_text(encoding="utf-8"), flags=re.M)
         if not m:
@@ -225,11 +225,13 @@ def s1(I: Inputs) -> Table:
     defs = {"predictor": "Predictor, as the manuscript names it (the 23 scored in the atlas "
                          "genes; the 13 of the additional genes are among them)",
             "pipeline_id": "The predictor's name in the outputs (their model column); "
-                           "predictor_resources_v2.tsv, the source, names the predictors by "
+                           "predictor_resources_v3.tsv, the source, names the predictors by "
                            "their resource (Evo2-7B, NT-v2-500M, AlphaGenome Atlas AVI, ...)",
             "version_or_resource": "Version, release or resource used",
             "source": "Where the scores came from",
-            "accessed": "Date the scores were obtained",
+            "accessed": ("Date the scores were obtained: for scores this study computed, "
+                         "the day of scoring; for precomputed scores, the day of download or "
+                         "query"),
             "input_window": "Sequence context the scorer reads, from its code; not applicable "
                             "to precomputed scores and conservation or frequency tracks",
             "licence": "Licence or terms of the scores",

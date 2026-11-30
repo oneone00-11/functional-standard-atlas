@@ -2094,7 +2094,7 @@ constants:
   - context: a no-signal floor from 100 null data sets
     hits: 1
 - constant:
-    file: predictor_resources_v2.tsv
+    file: predictor_resources_v3.tsv
     field: 'predictor AlphaGenome: version_or_resource'
     number: '1'
   meaning: 'AlphaGenome: a 1-Mb interval centred on the variant'

@@ -35,7 +35,7 @@ NAMES: dict[str, str] = {
     "assay_aux_provenance": "assay_aux_v2.provenance.json",
     "external_scores": "external_scores_v2.parquet",
     "external_scores_provenance": "external_scores_v2.provenance.json",
-    "predictor_resources": "predictor_resources_v2.tsv",
+    "predictor_resources": "predictor_resources_v3.tsv",
     # the main grid
     "eval_ext": "eval_ext_v3.tsv",
     "eval_ext_per_gene": "eval_ext_per_gene_v2.tsv",

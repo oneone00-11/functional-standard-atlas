@@ -150,7 +150,8 @@ def test_free_text_carries_the_manuscripts_words():
     for f, c in (("S6_Table.tsv", "note"), ("S12_Table_audit.tsv", "note"), ("S12_Table_ceilings.tsv", "note")):
         assert not t[d / f][c].str.contains(noun).any(), (f, c)
     s1 = t[d / "S1_Table.tsv"]
-    assert s1["accessed"].str.contains("additional genes").sum() == 1
+    # the nine predictors that scored the additional genes on another day than the atlas genes
+    assert s1["accessed"].str.contains("additional genes").sum() == 9
     assert not s1["accessed"].str.contains("external").any()
     assert s1["possible_mave_sge_overlap"].str.contains("BRCA1 and RAD51C are atlas genes").sum() == 1
     assert not t[d / "S5_Table_error_models.tsv"]["kind"].str.contains("cell").any()

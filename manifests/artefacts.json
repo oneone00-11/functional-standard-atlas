@@ -1,11 +1,11 @@
 {
  "note": "SHA-256 of every delivered figure and table. Regenerate with `python -m atlas.artefact_manifest --write` after a rebuild; tests/test_artefact_manifest.py fails if a delivered artefact drifts from this record.",
- "n_files": 160,
+ "n_files": 161,
  "by_role": {
   "main_figure": 18,
   "supp_figure": 0,
   "main_table": 5,
-  "supp_table": 130,
+  "supp_table": 131,
   "figure_data": 7
  },
  "files": {
@@ -301,7 +301,7 @@
   },
   "results/manuscript_summaries_v1.json": {
    "role": "supp_table",
-   "sha256": "cc41a90842a49a2551f25104e3789a2b6941e54b8158adf8a43ca93b50151e01",
+   "sha256": "77f405a6d0eb89b0481ef305b796b869fa0d3a2faaae722204bce3c85f91f604",
    "bytes": 32446
   },
   "results/manuscript_summaries_v1.tsv": {
@@ -443,6 +443,11 @@
    "role": "supp_table",
    "sha256": "c0a155fea140fc1d89ede3f1ff8a157c911fa88028420f2f6e6a45ce9f4050e0",
    "bytes": 11495
+  },
+  "results/predictor_resources_v3.tsv": {
+   "role": "supp_table",
+   "sha256": "45c19a39a910d242df008c3226fa7df9076ef0f1d840eb7e257bf2aff5a402dc",
+   "bytes": 11824
   },
   "results/rank_ceiling_lof_sensitivity_v1.tsv": {
    "role": "supp_table",
@@ -636,13 +641,13 @@
   },
   "results/supplement_v6/S1_Table.tsv": {
    "role": "supp_table",
-   "sha256": "d0cbeeca2d999665be8f2b8981cd8da03f5d12fba3c80e2ee67f54ac2981598b",
-   "bytes": 12437
+   "sha256": "fd741823ee9de3feff6d1b6b6562c044245d18307f0e253eb7643a99b38e7a28",
+   "bytes": 12782
   },
   "results/supplement_v6/S1_Table.xlsx": {
    "role": "supp_table",
-   "sha256": "8afbe8b8ccd83ff512ed9bae72d582ed8f371988a640e494d1521bcd420d4877",
-   "bytes": 11436
+   "sha256": "011124548d8e4bc7eaf2952eb903c226e8a2da4a6b7613681db8a2c393c6f648",
+   "bytes": 11533
   },
   "results/supplement_v6/S2_Table.xlsx": {
    "role": "supp_table",

@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
-"""Emit results/predictor_resources_v2.tsv — per-predictor resources and licence terms.
+"""Emit results/predictor_resources_v3.tsv — per-predictor resources and licence terms.
 
-v2 (the current generation): the AlphaGenome row is the official definition the score
-matrix carries from v3 on (results/alphagenome_official_scores_v1.provenance.json), and
-the AlphaGenome Atlas's four columns have rows of their own
-(results/alphagenome_atlas_scores_v1.provenance.json, models/alphagenome_atlas/NOTES.md).
-Every other row is v1's. v1 (predictor_resources_v1.tsv) is not rewritten.
+v3 (the current generation) differs from v2 in the accessed column only: every predictor
+gives the days its scores were obtained, the atlas genes first and then the external genes
+where those were scored on another day, and for SpliceAI and Pangolin the day of the
+full-precision re-score the matrix carries. v2: the AlphaGenome row is the official
+definition the score matrix carries from v3 on
+(results/alphagenome_official_scores_v1.provenance.json), and the AlphaGenome Atlas's four
+columns have rows of their own (results/alphagenome_atlas_scores_v1.provenance.json,
+models/alphagenome_atlas/NOTES.md). v1 and v2 (predictor_resources_v1.tsv, _v2.tsv) are
+not rewritten.
 
 Third-party predictor resources, versions, access dates and the licence that governs
 the SCORE VALUES in the released matrices. Values are curated from the per-model
@@ -74,22 +78,34 @@ ROWS = [
      "Non-commercial research use only (AlphaGenome Terms of Service); the outputs "
      "are not used to train any other model",
      "https://deepmind.google.com/science/alphagenome/terms"),
-    # models/spliceai/requirements.txt (spliceai==1.3.1); scores 2026-07-30
+    # models/spliceai/requirements.txt (spliceai==1.3.1). The atlas genes' column is the
+    # full-precision re-score (score_matrix_atlas_v2 on): its day is not recorded; the
+    # re-scorer came with the commit of 2026-08-04 (16:00 UTC) that built that matrix, as
+    # Pangolin's did, whose re-score is dated 2026-08-04 (the first run: 2026-07-30). The
+    # external genes: results/external_scores_v1.provenance.json (intronic SNVs, 2026-11-22
+    # to 11-23) and results/external_coding_consequence_v1.provenance.json (synonymous
+    # SNVs, 2026-11-26)
     ("SpliceAI", "1.3.1; full-precision re-score of delta scores",
-     "github.com/Illumina/SpliceAI (run locally)", "2026-07-30",
+     "github.com/Illumina/SpliceAI (run locally)",
+     "2026-08-04 or earlier (full-precision re-score); external genes 2026-11-22 to "
+     "2026-11-23 (intronic SNVs) and 2026-11-26 (synonymous SNVs)",
      "CC BY-NC 4.0 (trained models); academic and non-commercial use, other use "
      "requires a commercial licence from Illumina. Code: PolyForm Strict 1.0.0",
      "https://github.com/Illumina/SpliceAI ; corroborated at "
      "https://gnomad.broadinstitute.org/terms"),
-    # models/pangolin/requirements.txt (commit 5cf94b8); NOTES.md (Ensembl r112 GTF)
+    # models/pangolin/requirements.txt (commit 5cf94b8); NOTES.md (Ensembl r112 GTF). The
+    # atlas genes' column is the full-precision re-score of 2026-08-04 (the first run:
+    # 2026-07-31); the external genes: results/external_scores_v1.provenance.json
     ("Pangolin", "git commit 5cf94b8; Ensembl r112 GTF; full-precision re-score",
-     "github.com/tkzeng/Pangolin (run locally)", "2026-07-31; full-precision 2026-08-04",
+     "github.com/tkzeng/Pangolin (run locally)",
+     "2026-08-04 (full-precision re-score); external genes 2026-11-22 to 2026-11-23",
      "GPL-3.0 on the program. Scores were produced by running it; running a GPL "
      "program does not place its output under the GPL, so the column is unencumbered",
      "https://github.com/tkzeng/Pangolin"),
-    # models/cadd/NOTES.md (precomputed source, mirrors verified 2026-07-28)
+    # models/cadd/NOTES.md (precomputed source, mirrors verified and the SNVs queried
+    # 2026-07-28); the external genes: results/external_scores_v1.provenance.json
     ("CADD", "GRCh38-v1.7 whole-genome SNV file; score = PHRED",
-     "remote tabix slices, official CADD US/DE mirrors", "2026-07-28",
+     "remote tabix slices, official CADD US/DE mirrors", "2026-07-28; external genes 2026-11-22",
      "Non-commercial use only; commercial use requires a licence from the "
      "University of Washington",
      "https://cadd.gs.washington.edu/download"),
@@ -103,9 +119,10 @@ ROWS = [
      "HuggingFace (scored on rented NVIDIA A6000)", "2026-08-03",
      "Apache-2.0",
      "https://huggingface.co/arcinstitute/evo2_7b"),
-    # models/gpn_msa/NOTES.md
+    # models/gpn_msa/NOTES.md (queried 2026-07-28); the external genes:
+    # results/external_scores_v1.provenance.json
     ("GPN-MSA", "songlab/gpn-msa-hg38-scores (precomputed, sign-flipped)",
-     "HuggingFace datasets", "2026-07-28",
+     "HuggingFace datasets", "2026-07-28; external genes 2026-11-22",
      "MIT",
      "https://huggingface.co/datasets/songlab/gpn-msa-hg38-scores"),
     # models/nt/NOTES.md; Supplementary Note S3 (env pins); scores 2026-08-01
@@ -114,20 +131,22 @@ ROWS = [
      "HuggingFace (scored on rented NVIDIA A6000)", "2026-08-01",
      "CC BY-NC-SA 4.0 (non-commercial and share-alike)",
      "https://huggingface.co/InstaDeepAI/nucleotide-transformer-v2-500m-multi-species"),
-    # models/conservation/NOTES.md (UCSC track API, hg38)
+    # models/conservation/NOTES.md (UCSC track API, hg38; queried 2026-07-28); the external
+    # genes: results/external_scores_v1.provenance.json
     ("phyloP-100way", "hg38 phyloP100way track",
-     "UCSC Genome Browser track API", "2026-07-28",
+     "UCSC Genome Browser track API", "2026-07-28; external genes 2026-11-22",
      "Free for public and commercial use (UCSC track data)",
      "https://genome.ucsc.edu/license/"),
     ("phastCons-100way", "hg38 phastCons100way track",
-     "UCSC Genome Browser track API", "2026-07-28",
+     "UCSC Genome Browser track API", "2026-07-28; external genes 2026-11-22",
      "Free for public and commercial use (UCSC track data)",
      "https://genome.ucsc.edu/license/"),
-    # models/gnomad/NOTES.md (GraphQL API); reference list (gnomAD v4.1)
-    ("gnomAD AF (global)", "gnomAD v4.1", "gnomAD GraphQL API", "2026-07-28",
+    # models/gnomad/NOTES.md (GraphQL API, queried 2026-07-28); reference list (gnomAD v4.1);
+    # the external genes: results/external_scores_v1.provenance.json
+    ("gnomAD AF (global)", "gnomAD v4.1", "gnomAD GraphQL API", "2026-07-28; external genes 2026-11-22",
      "CC0 1.0 (public domain dedication); attribution requested, not required",
      "https://gnomad.broadinstitute.org/terms"),
-    ("gnomAD AF (popmax)", "gnomAD v4.1", "gnomAD GraphQL API", "2026-07-28",
+    ("gnomAD AF (popmax)", "gnomAD v4.1", "gnomAD GraphQL API", "2026-07-28; external genes 2026-11-22",
      "CC0 1.0 (public domain dedication); attribution requested, not required",
      "https://gnomad.broadinstitute.org/terms"),
     # src/atlas/metapredictors.py; batch cache dated 2026-08-03
