@@ -8,10 +8,18 @@ is, byte for byte, and every module follows.
     from atlas import paths
     paths.path("score_matrix")      # REPO/results/score_matrix_atlas_v3.parquet
     paths.name("score_matrix")      # score_matrix_atlas_v3.parquet, for an --out directory
+
+The two score tables that carry AlphaGenome and AlphaGenome Atlas columns (the score matrix
+and the external genes' table) have public versions without them (atlas.public_tables;
+CONVENTIONS.md rule 7). One rule, here: path() gives the full file where it is present and
+the public version where only that is; read_parquet() reads either, and on the public
+version a request for a withheld column fails with an error that names the column and how
+to recompute it.
 """
 
 from __future__ import annotations
 
+import functools
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -54,6 +62,14 @@ NAMES: dict[str, str] = {
     "rank_ceiling_selftest_summary": "rank_ceiling_selftest_v3.json",
     "external_coding_consequence": "external_coding_consequence_v1.parquet",
     "external_coding_consequence_provenance": "external_coding_consequence_v1.provenance.json",
+    # B4: the public versions of the two score tables (no AlphaGenome or Atlas column) and
+    # their records
+    "score_matrix_public": "score_matrix_atlas_v3_public.parquet",
+    "score_matrix_public_record": "score_matrix_atlas_v3_public.record.json",
+    "external_scores_public": "external_scores_v2_public.parquet",
+    "external_scores_public_record": "external_scores_v2_public.record.json",
+    # B4: the splice predictors' shares of tied scores at 3-10 bp (the derived quantities' ties)
+    "tie_shares": "tie_shares_v1.tsv",
     # B3: the additional genes' functional measurements (no predictor column)
     "additional_measurements": "additional_genes_measurements_v1.tsv",
     "additional_measurements_provenance": "additional_genes_measurements_v1.provenance.json",
@@ -90,7 +106,7 @@ NAMES: dict[str, str] = {
     # the supplementary tables S1-S13 (atlas.supplement_tables): Sn_Table.xlsx and .tsv
     "supplement": "supplement_v6",
     # the other analyses that read the matrix
-    "tie_audit": "tie_audit_v2.tsv",
+    "tie_audit": "tie_audit_v3.tsv",
     "power": "power_v2.tsv",
     "head_to_head": "head_to_head_v2.tsv",
     "head_to_head_pvalues": "head_to_head_pvalues_v2.tsv",
@@ -150,6 +166,11 @@ PRODUCER: dict[str, str] = {
     "rank_ceiling_selftest_summary": "atlas.error_models",
     "external_coding_consequence": "atlas.external_coding",
     "external_coding_consequence_provenance": "atlas.external_coding",
+    "score_matrix_public": "atlas.public_tables",
+    "score_matrix_public_record": "atlas.public_tables",
+    "external_scores_public": "atlas.public_tables",
+    "external_scores_public_record": "atlas.public_tables",
+    "tie_shares": "atlas.tie_shares",
     "additional_measurements": "atlas.additional_measurements",
     "additional_measurements_provenance": "atlas.additional_measurements",
     "error_models": "atlas.error_models",
@@ -210,6 +231,86 @@ def built(results: Path = RESULTS) -> bool:
     tracked = {NAMES[k] for k in TRACKED_RESULTS}
     return results.is_dir() and any(p.name not in tracked for p in results.iterdir())
 
-def path(key: str, results: Path = RESULTS, **fields: str) -> Path:
-    """The product's path under results/ (or under another results directory)."""
+# a score table with withheld columns -> its public version
+PUBLIC = {"score_matrix": "score_matrix_public", "external_scores": "external_scores_public"}
+WITHHELD_HOW = (
+    "AlphaGenome and AlphaGenome Atlas scores are not redistributed with this release. To "
+    "recompute the column, register for the AlphaGenome API and run the steps of README.md, "
+    "'Recomputing the withheld columns'; to rerun the analyses of the other predictors on the "
+    "public tables, run `make verify-public`.")
+
+
+class WithheldColumnError(KeyError):
+    """A withheld (restricted) column asked of a public table."""
+
+    def __init__(self, columns, source) -> None:
+        self.columns, self.source = list(columns), str(source)
+        super().__init__(f"{', '.join(self.columns)}: withheld from {Path(self.source).name}. "
+                         + WITHHELD_HOW)
+
+    def __str__(self) -> str:                      # KeyError would print the repr
+        return self.args[0]
+
+
+def full_path(key: str, results: Path = RESULTS, **fields: str) -> Path:
+    """The product's own file, never its public version (for a module that writes it or
+    must read the withheld columns)."""
     return Path(results) / name(key, **fields)
+
+
+def path(key: str, results: Path = RESULTS, **fields: str) -> Path:
+    """The product's path under results/ (or under another results directory): for a score
+    table with withheld columns, its public version where only that is present."""
+    p = full_path(key, results, **fields)
+    if key in PUBLIC and not p.exists():
+        q = full_path(PUBLIC[key], results)
+        if q.exists():
+            return q
+    return p
+
+
+def is_public(p: Path | str) -> bool:
+    return Path(p).name in {NAMES[v] for v in PUBLIC.values()}
+
+
+def read_parquet(src: Path | str, columns: list[str] | None = None):
+    """A score table, as pd.read_parquet; src is a path or a key of NAMES. On a public
+    version a withheld column asked for fails (WithheldColumnError), and the frame returned
+    names any withheld column a later step asks of it."""
+    import pandas as pd
+    from atlas import predictors
+    p = path(src) if isinstance(src, str) and src in NAMES else Path(src)
+    if not is_public(p):
+        return pd.read_parquet(p, columns=columns)
+    asked = predictors.restricted_in(columns or [])
+    if asked:
+        raise WithheldColumnError(asked, p)
+    return PublicFrame(pd.read_parquet(p, columns=columns))
+
+
+@functools.lru_cache(maxsize=None)
+def _public_frame():
+    import pandas as pd
+    from atlas import predictors
+
+    class _PublicFrame(pd.DataFrame):
+        """A public score table: asking it for a withheld column names the column."""
+
+        @property
+        def _constructor(self):
+            return _PublicFrame
+
+        def __getitem__(self, key):
+            keys = [key] if isinstance(key, str) else (
+                list(key) if isinstance(key, (list, tuple, pd.Index)) else [])
+            gone = [k for k in keys if isinstance(k, str) and k in predictors.RESTRICTED_COLUMNS
+                    and k not in self.columns]
+            if gone:
+                raise WithheldColumnError(gone, "the public table")
+            return super().__getitem__(key)
+
+    return _PublicFrame
+
+
+def PublicFrame(df):                                # noqa: N802 (a constructor)
+    return _public_frame()(df)

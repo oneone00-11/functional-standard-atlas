@@ -69,3 +69,45 @@ def drop_overlap(df: pd.DataFrame, *models: str, gene: str = "gene") -> pd.DataF
     """The rows a quantity across genes over these predictors may use."""
     out = overlap_genes(*models)
     return df[~df[gene].isin(out)] if out else df
+
+
+# --------------------------------------------------------------------------------------
+# what this release does not redistribute (CONVENTIONS.md rule 7)
+# --------------------------------------------------------------------------------------
+# The scores of AlphaGenome and of the AlphaGenome Atlas are for non-commercial research use
+# and are not redistributed. No table of the release archive or of the tracked tree that
+# names variants carries one of these columns (atlas.package_release reads every table's
+# header); the statistics derived from them are published, a value of the scores is not
+# (a derived output writes no mode, minimum, maximum or score of a variant of them).
+# Every spelling found in a table of this repository or of the companion's release:
+RESTRICTED_COLUMNS = (
+    # AlphaGenome by the official definition: the merged score (alphagenome; the scorer's own
+    # output names it alphagenome_official) and its three scorers
+    "alphagenome", "alphagenome_official", "alphagenome_splice_sites",
+    "alphagenome_splice_site_usage", "alphagenome_splice_junctions",
+    # AlphaGenome by earlier definitions, and the companion's names
+    "alphagenome_splice", "alphagenome_splicing", "alphagenome_v061",
+    "SPLICE_SITES", "SPLICE_SITE_USAGE", "SPLICE_JUNCTIONS",
+    "min_raw_SPLICE_SITES", "min_raw_SPLICE_SITE_USAGE", "min_raw_SPLICE_JUNCTIONS",
+    # the AlphaGenome Atlas
+    "avi", "avi_splice_sites", "avi_splice_site_usage", "avi_splice_junctions",
+    "alphagenome_atlas_quantile",
+)
+# the predictors and auxiliary columns among them, as a table of statistics names them in its
+# model column
+RESTRICTED_PREDICTORS = tuple(c for c in PREDICTORS + AUXILIARY if c in RESTRICTED_COLUMNS)
+# the columns that name a variant; a table with one of them (or with all of LOCUS) and a
+# restricted column holds scores of variants
+VARIANT_KEYS = ("variant_id", "variant_urn", "hgvs_c", "hgvs_nt", "hgvs_pro", "accession")
+LOCUS = ("chrom", "pos", "ref", "alt")
+
+
+def names_variants(columns) -> bool:
+    """Does a table with these columns name its variants?"""
+    cols = {str(c) for c in columns}
+    return bool(cols & set(VARIANT_KEYS)) or set(LOCUS) <= cols
+
+
+def restricted_in(columns) -> list[str]:
+    """The restricted columns among these, in their order."""
+    return [str(c) for c in columns if str(c) in RESTRICTED_COLUMNS]

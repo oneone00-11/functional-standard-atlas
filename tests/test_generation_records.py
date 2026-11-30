@@ -33,7 +33,8 @@ CURRENT_JSON = ["score_matrix_provenance", "assay_aux_provenance",
                 # A5
                 "manuscript_summaries_summary",
                 # A6 part two (B)
-                "additional_measurements_provenance"]
+                "additional_measurements_provenance", "score_matrix_public_record",
+                "external_scores_public_record"]
 HOME_PATH = re.compile(r"(/Users/|/home/|[A-Za-z]:\\\\Users\\\\)[^/\\\\\"\s]+")
 
 

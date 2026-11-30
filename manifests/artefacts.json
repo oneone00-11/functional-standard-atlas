@@ -311,8 +311,8 @@
   },
   "results/manuscript_summaries_v1.tsv": {
    "role": "supp_table",
-   "sha256": "de18b09f1bc8b2166074e5745e4cb7fb4999a1c719a9dd1599d0439537547caf",
-   "bytes": 72233
+   "sha256": "c2cc20de09340855b4427f6e052f96edb4313965ade0d6f36dff9737cf48848f",
+   "bytes": 71972
   },
   "results/mapping_summary_v1.json": {
    "role": "supp_table",
@@ -804,15 +804,15 @@
    "sha256": "01b55f7dab8e0cbf6f6dbba659ef5f6bde875409cc2187bcb258c7ffdb7efd75",
    "bytes": 4407
   },
-  "results/tie_audit_v1.tsv": {
+  "results/tie_audit_v3.tsv": {
    "role": "supp_table",
-   "sha256": "b0996cbdb5159bbcde3a45c8c90a41f8c872efc1460629f9c16626ec1f183b5b",
-   "bytes": 8825
+   "sha256": "e06495106948fc11020add385c7fd07518b2f8083496bb90f0b06f6c1d4585e2",
+   "bytes": 10773
   },
-  "results/tie_audit_v2.tsv": {
+  "results/tie_shares_v1.tsv": {
    "role": "supp_table",
-   "sha256": "4f9d94c7b6ac822ad39547e8479d06bec4a30effa2f11ae5175a63763a3f5037",
-   "bytes": 11257
+   "sha256": "490703c5fb6c29e91d2b9bb6e91bc97acdbbded3d35f30c1e6070a5655925c6c",
+   "bytes": 2517
   },
   "results/within_class_rho_v1.tsv": {
    "role": "supp_table",

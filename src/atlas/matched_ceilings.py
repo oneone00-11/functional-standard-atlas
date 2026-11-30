@@ -192,7 +192,7 @@ def load_core(matrix: Path | None = None, aux: Path | None = None) -> pd.DataFra
 
 
 def load_external(path: Path | None = None) -> pd.DataFrame:
-    df = pd.read_parquet(path or paths.path("external_scores"))
+    df = paths.read_parquet(path or paths.path("external_scores"))
     df = df.rename(columns={"standard_error": "se"})
     df["region"] = df["hgvs_c"].map(classify_region)
     if not (df["region"] == df["stratum"]).all():

@@ -10,7 +10,7 @@ export PYTHONPATH := src
 PYTHON ?= python3
 MIN_PY := 3.12
 
-.PHONY: setup fetch freeze test check-python artefacts check-manuscript verify
+.PHONY: setup fetch freeze test check-python artefacts check-manuscript verify verify-public
 
 check-python:
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info[:2] >= (3, 12) else 1)' \
@@ -60,3 +60,10 @@ verify: test
 	$(PY) -m atlas.artefact_manifest --check
 	$(PY) -m atlas.number_gate
 	$(PY) -m atlas.manuscript_claims
+
+# What a reader without an AlphaGenome key can check (CONVENTIONS.md rule 7): every analysis
+# run again on the public score tables, each output compared with the delivered one (the
+# rows of a withheld predictor counted as not recomputed). Meant for an extracted release
+# archive, where only the public tables are; see atlas.verify_public.
+verify-public:
+	$(PY) -m atlas.verify_public

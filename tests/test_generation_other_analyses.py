@@ -76,11 +76,22 @@ def test_avi_leaves_brca1_and_rad51c_out_of_the_tie_audit_and_the_power():
     assert p.loc[("avi", "all"), "k_genes"] == 1 and p.loc[("cadd", "all"), "k_genes"] == 3
 
 
+def test_the_tie_audit_keeps_v5s_numbers_for_the_snv_only_predictors():
+    """v5's tie audit (tie_audit_v1.tsv) is kept in results/_previous/, which no release ships."""
+    old = RESULTS / "_previous" / "tie_audit_v1.tsv"
+    if not old.exists():
+        pytest.skip("tie_audit_v1.tsv is kept in results/_previous/, which no release ships; "
+                    "not in this checkout")
+    _built("tie_audit")
+    a = _read(old)
+    a = a[a["model"].isin(SNV14)]
+    keys = ["model", "stratum"]
+    _same(a, _read(paths.path("tie_audit")), keys, [c for c in a.columns if c not in keys])
+
+
 def test_robustness_keeps_v5s_numbers_for_the_snv_only_predictors():
-    _built("tie_audit", "power", "logo", "head_to_head", "tie_audit_v1.tsv", "power_v1.tsv",
-           "logo_v1.tsv", "head_to_head_v1.tsv")
-    for key, old, keys in (("tie_audit", "tie_audit_v1.tsv", ["model", "stratum"]),
-                           ("power", "power_v1.tsv", ["model", "stratum"]),
+    _built("power", "logo", "head_to_head", "power_v1.tsv", "logo_v1.tsv", "head_to_head_v1.tsv")
+    for key, old, keys in (("power", "power_v1.tsv", ["model", "stratum"]),
                            ("logo", "logo_v1.tsv", ["model", "stratum"])):
         a = _read(RESULTS / old)
         a = a[a["model"].isin(SNV14)]

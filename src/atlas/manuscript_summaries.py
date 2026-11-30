@@ -197,6 +197,13 @@ class Inputs:
             self._cache["matched"] = m
         return self._cache["matched"]
 
+    def matrix_provenance(self) -> dict:
+        """The score matrix's provenance record; where it is withheld with the full matrix
+        (CONVENTIONS.md rule 7), its content as the public version's record keeps it."""
+        if paths.path("score_matrix_provenance", self.results).exists():
+            return self.json("score_matrix_provenance")
+        return self.json("score_matrix_public_record")["full_provenance"]["content"]
+
     def auroc(self) -> pd.DataFrame:
         if "auroc_rows" not in self._cache:
             a = self.tsv("deposit_call_auroc")
@@ -802,30 +809,24 @@ def shares(R: Rows, I: Inputs) -> None:
 def ties(R: Rows, I: Inputs) -> None:
     """The share of tied scores in the 3-10 bp sets of Fig 2B: per gene with an estimable
     ceiling and per splice predictor, the SNVs whose score at least one other SNV of the same
-    set shares exactly, over the SNVs of the set; the set rebuilt from the score tables as
-    atlas.matched_ceilings builds its cells, and its sha256 checked against the cell's
-    set_sha (and its size against n), so that the share is taken on the variants of the
-    rho / ceiling it qualifies."""
-    import hashlib
-
-    from atlas import matched_ceilings as mc
+    set shares exactly, over the SNVs of the set. The shares are read from
+    results/tie_shares_v1.tsv (atlas.tie_shares, which rebuilds each set from the full score
+    tables as atlas.matched_ceilings builds its cells and checks it against the cell); here
+    each is matched to its cell again by set_sha and n, so that the share is taken on the
+    variants of the rho / ceiling it qualifies. No score is read (CONVENTIONS.md rule 7)."""
     m = I.matched()
     e = m[(m["stratum"] == "splice_3_10") & m["model"].isin(SPLICE3) & m["entering"]]
-    core = mc.load_core(paths.path("score_matrix", I.results), paths.path("assay_aux", I.results))
-    ext = mc.load_external(paths.path("external_scores", I.results))
-    tasks = {t[0]: t[2] for t in mc.cell_tasks(pd.concat([core, ext], ignore_index=True),
-                                               SPLICE3, ["splice_3_10"], scopes=("snv",))}
+    t = I.tsv("tie_shares").set_index(["group", "gene", "model"])
     share = {}
     for r in e.itertuples(index=False):
-        a = tasks[(r.group, r.gene, "splice_3_10", r.model, "snv")]
-        sha = hashlib.sha256("\n".join(sorted(a["ids"])).encode()).hexdigest()[:16]
-        if sha != r.set_sha or len(a["x"]) != int(r.n):
+        x = t.loc[(r.group, r.gene, r.model)]
+        if x["set_sha"] != r.set_sha or int(x["n"]) != int(r.n):
             raise ValueError(f"ties: the set of {r.gene} x {r.model} is not the cell's")
-        share[(r.gene, r.model)] = float(pd.Series(a["x"]).duplicated(keep=False).mean())
+        share[(r.gene, r.model)] = float(x["share_tied"])
     genes = sorted({g for g, _ in share})
     if any((g, p) not in share for g in genes for p in SPLICE3):
         raise ValueError("ties: a gene without all three splice predictors")
-    src = [F("matched_ceilings"), F("score_matrix"), F("assay_aux"), F("external_scores")]
+    src = [F("tie_shares")]
     for p in SPLICE3:
         by_gene = {g: share[(g, p)] for g in genes}
         top = max(by_gene, key=by_gene.get)
@@ -1590,7 +1591,7 @@ def accounting_agrees(v: pd.Series, I: Inputs) -> bool:
 def checks(t: pd.DataFrame, I: Inputs) -> dict:
     """Consistency of the inputs the rows rest on, the bound statements, the constants."""
     v = t.set_index("key")["value"]
-    prov = I.json("score_matrix_provenance")
+    prov = I.matrix_provenance()
     pr = I.tsv("predictor_resources")
     core = r"snv_count\.(BRCA1|BRCA2|BARD1|PALB2|BAP1|RAD51C|VHL)\."
     ext = r"snv_count\.(CTCF|SFPQ|RAD51D|XRCC2|SBDS)\.splice"

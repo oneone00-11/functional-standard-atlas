@@ -326,7 +326,7 @@ def _read_json(path: Path) -> dict:
 
 
 def provenance(t: pd.DataFrame, conc: pd.DataFrame, out: Path = OUT,
-               trial_out: Path = TRIAL_OUT) -> dict:
+               trial_out: Path = TRIAL_OUT, skipped: list[str] | None = None) -> dict:
     ext = _read_json(out / "external_scores.tsv.provenance.json")
     start = _read_json(out / "check_start_scores.tsv.provenance.json")
     end = _read_json(out / "check_end_scores.tsv.provenance.json")
@@ -376,10 +376,14 @@ def provenance(t: pd.DataFrame, conc: pd.DataFrame, out: Path = OUT,
                       if k.startswith("against") or k == "after_external"}
         | {"scored_utc_range": end.get("scored_utc_range")},
         "concordance": {"file": _rel(OUT_CONC),
-                        "release_holds": bool(conc.loc[conc["comparison"] == "release",
-                                                       "holds"].all())},
+                        "release_holds": (bool(conc.loc[conc["comparison"] == "release",
+                                                        "holds"].all())
+                                          if "comparison" in conc.columns
+                                          and (conc["comparison"] == "release").any() else None)}
+        | ({"skipped": skipped} if skipped else {}),
         "release": {"tag": TAG, "commit": TAG_COMMIT, "doi": DOI,
-                    "files": {rel: sha256_file(companion(rel)) for rel in FILES + (ANALYSIS_SET,)}},
+                    "files": {rel: sha256_file(companion(rel)) for rel in FILES + (ANALYSIS_SET,)
+                              if companion(rel).exists()}},
         "pip_freeze": env.get("pip_freeze"), "python": env.get("python"),
         "requirements": env.get("requirements"),
         "requirements_sha256": env.get("requirements_sha256"),
@@ -395,22 +399,34 @@ def assemble(out: Path = OUT) -> dict:
     m = pd.read_parquet(FROZEN, columns=["variant_id", "hgvs_c"]).set_index("variant_id")
     order = pd.read_parquet(FROZEN, columns=["variant_id"])["variant_id"]
     t = t.set_index("variant_id").loc[order].reset_index()   # the frozen matrix's order
-    s = pd.read_parquet(companion(ANALYSIS_SET), columns=["variant_id", "chrom", "pos", "ref", "alt"])
-    if len(s) != EXPECTED["release_set"] or not s["variant_id"].isin(t["variant_id"]).all():
-        raise SystemExit("the release analysis set is not 8,853 variants of the matrix")
-    release = read_release(companion(FILES[0]))
-    rows = release_concordance(t, release, s) + v5_concordance(t, pd.read_parquet(V5),
-                                                                m["hgvs_c"])
+    # the two comparisons read files a release archive does not hold (the companion's
+    # AlphaGenome scores, v5's older column: CONVENTIONS.md rule 7); without them each is
+    # skipped and the record says so
+    rows, skipped = [], []
+    if all(companion(rel).exists() for rel in FILES + (ANALYSIS_SET,)):
+        s = pd.read_parquet(companion(ANALYSIS_SET), columns=["variant_id", "chrom", "pos", "ref", "alt"])
+        if len(s) != EXPECTED["release_set"] or not s["variant_id"].isin(t["variant_id"]).all():
+            raise SystemExit("the release analysis set is not 8,853 variants of the matrix")
+        release = read_release(companion(FILES[0]))
+        rows += release_concordance(t, release, s)
+    else:
+        skipped.append("release: the companion's all_scores.tsv and analysis set are not here "
+                       "(the release archive withholds them)")
+    if V5.exists():
+        rows += v5_concordance(t, pd.read_parquet(V5), m["hgvs_c"])
+    else:
+        skipped.append(f"v5: {V5.name} is not here (the release archive withholds it)")
     conc = pd.DataFrame(rows)
     RESULTS.mkdir(exist_ok=True)
     t.drop(columns=["kind"]).to_parquet(OUT_TABLE, index=False)
     conc.to_csv(OUT_CONC, sep="\t", index=False, float_format="%.6f")
-    prov = provenance(t, conc, out)
+    prov = provenance(t, conc, out, skipped=skipped)
     OUT_PROV.write_text(json.dumps(prov, indent=1, ensure_ascii=False, default=str) + "\n")
     held = prov["concordance"]["release_holds"]
     print(f"wrote {_rel(OUT_TABLE)} ({len(t)} rows), {_rel(OUT_CONC)};"
-          f" release concordance {'holds' if held else 'DOES NOT hold'}")
-    if not held:
+          + (f" release concordance {'holds' if held else 'DOES NOT hold'}" if held is not None
+             else " " + "; ".join(skipped)))
+    if held is False:
         raise SystemExit("a release analysis-set variant differs: stopping")
     return prov
 

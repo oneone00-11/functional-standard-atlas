@@ -24,8 +24,15 @@ predictors of atlas.predictors, and beside the eighteen ordering claims every pa
 splice family and avi in splice_3_10, splice_11_50 and splice_region. avi's BRCA1 and
 RAD51C cells (atlas.predictors.SELECTION_OVERLAP) enter none of these quantities: they
 are left out of avi's tie structure, power, paired tests and leave-one-gene-out.
-Outputs: tie_audit_v2.tsv, power_v2.tsv, head_to_head_v2.tsv, head_to_head_pvalues_v2.tsv,
+Outputs: tie_audit_v3.tsv, power_v2.tsv, head_to_head_v2.tsv, head_to_head_pvalues_v2.tsv,
 logo_v2.tsv and robustness_v2.json.
+
+tie_audit_v3 is v2 with one difference: its modal_value is empty in the rows of the
+AlphaGenome and AlphaGenome Atlas columns (atlas.predictors.RESTRICTED_PREDICTORS). The most
+frequent score of a cell is a score of those columns, which this release does not
+redistribute (CONVENTIONS.md rule 7); the tie structure itself (n, n_distinct, modal_share,
+rho_ceiling_ties) is a statistic and stays. The table the module prints leaves the same cells
+empty.
 
 Usage (PYTHONPATH=src):  python -m atlas.robustness [--out results/]
 """
@@ -150,7 +157,9 @@ def tie_audit(mat: pd.DataFrame) -> pd.DataFrame:
             rows.append({
                 "model": model, "stratum": stratum, "n": len(v),
                 "n_distinct": int(len(vals)),
-                "modal_value": float(vals[counts.argmax()]),
+                # a withheld column's most frequent score is a score of it: left empty
+                "modal_value": (np.nan if model in predictors.RESTRICTED_PREDICTORS
+                                else float(vals[counts.argmax()])),
                 "modal_share": float(counts.max() / len(v)),
                 "rho_ceiling_ties": max_spearman_given_ties(v),
             })

@@ -136,7 +136,7 @@ def external_variants() -> tuple[pd.DataFrame, pd.DataFrame]:
         rows.append(x)
         cls |= dict(zip(x["id"], x["abnormal"]))
     dep = pd.concat(rows, ignore_index=True)
-    sc = pd.read_parquet(paths.path("external_scores"))
+    sc = paths.read_parquet(paths.path("external_scores"))
     sc = sc[sc["gene"].isin(EXTERNAL) & sc["functional_pathogenicity"].notna()].copy()
     sc["abnormal"] = sc["variant_urn"].map(cls).fillna(False).astype(bool)
     sc["region"] = sc["stratum"]

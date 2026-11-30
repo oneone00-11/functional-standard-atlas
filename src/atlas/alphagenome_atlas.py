@@ -168,21 +168,29 @@ def assemble(out: Path = OUT, anchors_out: Path = ANCHORS_OUT) -> dict:
     t = inp[["variant_id", "gene", "set"]].copy()
     for c in COLUMNS:
         t[c] = got[c].to_numpy()
-    avi = pd.read_parquet(companion(AVI))
-    newgenes = pd.read_parquet(companion(NEWGENES))
-    if (int((avi["set"] == "analysis").sum()), len(newgenes)) != (EXPECTED["analysis"],
-                                                                 EXPECTED["newgenes"]):
-        raise SystemExit("the release's score files are not 8,853 and 4,522 rows")
-    conc = concordance(t, avi, newgenes)
+    # the comparison with the release reads its score files, which a release archive does not
+    # hold (CONVENTIONS.md rule 7); without them it is skipped and the record says so
+    skipped = []
+    if companion(AVI).exists() and companion(NEWGENES).exists():
+        avi = pd.read_parquet(companion(AVI))
+        newgenes = pd.read_parquet(companion(NEWGENES))
+        if (int((avi["set"] == "analysis").sum()), len(newgenes)) != (EXPECTED["analysis"],
+                                                                     EXPECTED["newgenes"]):
+            raise SystemExit("the release's score files are not 8,853 and 4,522 rows")
+        conc = concordance(t, avi, newgenes)
+    else:
+        skipped.append("release: the companion's avi.parquet and newgenes_avi.parquet are not "
+                       "here (the release archive withholds them)")
+        conc = pd.DataFrame()
     run = _read_json(out / "atlas_scores.parquet.provenance.json")
     anc = _read_json(anchors_out / "atlas_scores.parquet.provenance.json")
     a = anc["anchors"]
-    conc = pd.concat([conc, pd.DataFrame([
+    anchors = pd.DataFrame([
         {"comparison": "release_anchors", "column": c, "n": a[c]["n_anchors"],
          "n_ours_missing": a[c]["n_anchors"] - a[c]["n_checked"], "n_identical": a[c]["n_identical"],
          "n_differing": a[c]["n_checked"] - a[c]["n_identical"], "max_abs_diff": np.nan,
-         "holds": a[c]["n_identical"] == a[c]["n_anchors"]} for c in COLUMNS])],
-        ignore_index=True)
+         "holds": a[c]["n_identical"] == a[c]["n_anchors"]} for c in COLUMNS])
+    conc = pd.concat([conc, anchors], ignore_index=True) if len(conc) else anchors
     RESULTS.mkdir(exist_ok=True)
     t.to_parquet(OUT_TABLE, index=False)
     conc.to_csv(OUT_CONC, sep="\t", index=False, float_format="%.6g")
@@ -204,18 +212,21 @@ def assemble(out: Path = OUT, anchors_out: Path = ANCHORS_OUT) -> dict:
         "anchors": {"run": {k: anc.get(k) for k in ("segments", "calls", "retries",
                                                      "accessed_utc")}, "check": a},
         "concordance": {"file": _rel(OUT_CONC),
-                        "holds": bool(conc["holds"].all())},
+                        "holds": bool(conc["holds"].all())}
+        | ({"skipped": skipped} if skipped else {}),
         "input": _read_json(WORK / "inputs.json"),
         "environment": env,
         "release": {"tag": TAG, "commit": TAG_COMMIT, "doi": DOI,
-                    "files": {rel: sha256_file(companion(rel)) for rel in FILES}},
+                    "files": {rel: sha256_file(companion(rel)) for rel in FILES
+                              if companion(rel).exists()}},
         "dependency": DEPENDENCY,
         "licence": LICENCE, "licence_source": run["licence_source"],
     }
     OUT_PROV.write_text(json.dumps(prov, indent=1, ensure_ascii=False, default=str) + "\n")
     print(f"wrote {_rel(OUT_TABLE)} ({len(t)} rows), "
           f"{_rel(OUT_CONC)}; concordance "
-          f"{'holds' if prov['concordance']['holds'] else 'DOES NOT hold'}")
+          f"{'holds' if prov['concordance']['holds'] else 'DOES NOT hold'}"
+          + ("; " + "; ".join(skipped) if skipped else ""))
     if not prov["concordance"]["holds"]:
         raise SystemExit("a row differs from the release: stopping")
     return prov

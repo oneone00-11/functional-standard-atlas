@@ -54,4 +54,4 @@ def load(population: str | None = SNV, matrix: Path | str | None = None,
     need = None
     if columns is not None:
         need = list(dict.fromkeys(list(columns) + ["ref", "alt", "hgvs_c"]))
-    return select(pd.read_parquet(src, columns=need), population)
+    return select(paths.read_parquet(src, columns=need), population)

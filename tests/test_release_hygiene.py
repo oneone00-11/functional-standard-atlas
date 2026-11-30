@@ -116,14 +116,17 @@ def test_the_scan_covers_the_whole_archive():
         # source tarball is not a git checkout, so there is nothing to enumerate
         # and nothing to assert. The gate applies where a release is built.
         pytest.skip("not a git checkout; the packaging manifest cannot be built")
+    from atlas.package_release import withheld
+    kept_out = set(withheld())      # the rule on withheld scores (CONVENTIONS.md rule 7)
     for top in ("data/raw", "data/frozen", "results"):
         base = REPO / top
         if not base.is_dir() or not any(base.rglob("*")):
             continue
         on_disk = {p.relative_to(REPO).as_posix() for p in base.rglob("*")
                    if p.is_file() and p.name != ".DS_Store"
-                   and "_scratch" not in p.parts and "_previous" not in p.parts}
-        missing = sorted(on_disk - set(files))
+                   and "_scratch" not in p.parts and "_previous" not in p.parts
+                   and "_restricted" not in p.parts}
+        missing = sorted(on_disk - set(files) - kept_out)
         assert not missing, (
             f"{top}/ ships but {len(missing)} of its files are outside the scan:\n  "
             + "\n  ".join(missing[:20]))

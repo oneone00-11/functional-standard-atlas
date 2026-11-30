@@ -34,7 +34,9 @@ SHIPPED_UNTRACKED = ("data/raw", "data/frozen", "results")
 # `_scratch` is where development output goes (CONVENTIONS.md): smoke tests,
 # probes and one-off checks, none of which belong in a published archive.
 EXCLUDE_PARTS = ("__pycache__", ".venv", ".pytest_cache", ".git", "cache",
-                 "_scratch", "_previous", "dist")
+                 "_scratch", "_previous", "_restricted", "dist")
+# `_restricted` holds files that are not tables but carry AlphaGenome or AlphaGenome Atlas
+# scores (CONVENTIONS.md rule 7): never shipped, by its place.
 # `_previous` (results/_previous/) holds the outputs of the previous manuscript and of the
 # intermediate generations, which the present one does not cite: kept on disk, never shipped.
 # `dist` is where release candidates are built. An archive must never contain a
@@ -63,8 +65,8 @@ def tracked(repo: Path = REPO) -> list[str]:
     return [ln.strip() for ln in r.stdout.splitlines() if ln.strip()]
 
 
-def manifest(repo: Path = REPO) -> list[str]:
-    """Every path that belongs in the release archive, sorted and deduplicated."""
+def candidates(repo: Path = REPO) -> list[str]:
+    """Every path the places and names allow, before the rule on withheld scores."""
     out: set[str] = {p for p in tracked(repo) if not _excluded(p)}
     for top in SHIPPED_UNTRACKED:
         base = repo / top
@@ -76,6 +78,81 @@ def manifest(repo: Path = REPO) -> list[str]:
                 if not _excluded(rel):
                     out.add(rel)
     return sorted(out)
+
+
+# --------------------------------------------------------------------------------------
+# AlphaGenome and AlphaGenome Atlas scores never ship (CONVENTIONS.md rule 7). No list of
+# files: every table's header is read (parquet, tsv, csv, and each sheet of an xlsx), and a
+# table that names its variants and carries a withheld column (atlas.predictors) stays out,
+# with every file of its directory that shares its stem (its provenance and other records:
+# x.parquet, x.provenance.json, x.parquet.provenance.json ...). A table of statistics only
+# (a column named AlphaGenome that holds rho) is no such table.
+# --------------------------------------------------------------------------------------
+TABLE_SUFFIXES = (".parquet", ".tsv", ".csv", ".xlsx")
+
+
+def headers(path: Path) -> list[list[str]]:
+    """The column names of a table file, one list per sheet (one for a flat file)."""
+    s = path.suffix.lower()
+    if s == ".parquet":
+        import pyarrow.parquet as pq
+        return [list(pq.ParquetFile(path).schema_arrow.names)]
+    if s in (".tsv", ".csv"):
+        import csv
+        with open(path, "rb") as fh:
+            first = fh.readline().decode("utf-8", "replace").rstrip("\r\n")
+        return [next(csv.reader([first], delimiter="\t" if s == ".tsv" else ","))] if first else [[]]
+    if s == ".xlsx":
+        import openpyxl
+        wb = openpyxl.load_workbook(path, read_only=True)
+        try:
+            return [[str(c) for c in next(ws.iter_rows(values_only=True), ()) if c is not None]
+                    for ws in wb.worksheets]
+        finally:
+            wb.close()
+    return []
+
+
+def withheld_columns(path: Path) -> list[str]:
+    """The withheld columns of a table that names its variants (empty for any other file)."""
+    from atlas import predictors
+    if path.suffix.lower() not in TABLE_SUFFIXES:
+        return []
+    out = []
+    for cols in headers(path):
+        if predictors.names_variants(cols):
+            out += predictors.restricted_in(cols)
+    return sorted(set(out))
+
+
+def _stem(name: str) -> str:
+    return name.split(".")[0]
+
+
+def withheld(repo: Path = REPO, files: list[str] | None = None) -> dict[str, str]:
+    """The files the rule keeps out of the archive -> why (the table's withheld columns, or
+    the table whose stem a record shares)."""
+    files = candidates(repo) if files is None else files
+    out: dict[str, str] = {}
+    tables = {}
+    for rel in files:
+        cols = withheld_columns(repo / rel)
+        if cols:
+            tables[rel] = cols
+            out[rel] = "withheld columns: " + ", ".join(cols)
+    by_stem = {(Path(t).parent.as_posix(), _stem(Path(t).name)): t for t in tables}
+    for rel in files:
+        key = (Path(rel).parent.as_posix(), _stem(Path(rel).name))
+        if rel not in out and key in by_stem:
+            out[rel] = f"a record of {Path(by_stem[key]).name}"
+    return out
+
+
+def manifest(repo: Path = REPO) -> list[str]:
+    """Every path that belongs in the release archive, sorted and deduplicated."""
+    files = candidates(repo)
+    out = withheld(repo, files)
+    return [f for f in files if f not in out]
 
 
 def build(dest: Path, repo: Path = REPO, prefix: str = "atlas") -> tuple[Path, int]:
