@@ -136,6 +136,14 @@
    "holds": true
   },
   {
+   "key": "canonical.lof_share.min",
+   "statement": "most variants at canonical splice sites scored at the loss-of-function level: above half in every gene",
+   "relation": ">",
+   "bound": 0.5,
+   "value": 0.6888888888888889,
+   "holds": true
+  },
+  {
    "key": "mavedb.published.designed_stability_share",
    "statement": "More than half of the published score sets, 1,623, came from a single protein-stability platform",
    "relation": ">",
@@ -181,6 +189,22 @@
    "relation": "genes with |change| > 0.05",
    "bound": 0.05,
    "value": "BAP1 and RAD51D",
+   "holds": true
+  },
+  {
+   "key": "error_models.heavy_tails.genes",
+   "statement": "heavier tails than a normal distribution: in more than half of the genes with standard errors",
+   "relation": ">",
+   "bound": 4.0,
+   "value": 7,
+   "holds": true
+  },
+  {
+   "key": "mavedb.rank.median_drop.human",
+   "statement": "most of all for human score sets: the drop from the median variance-scale to the median rank-scale ceiling is the largest in the human group",
+   "relation": "> every other group",
+   "bound": 0.08240839646190956,
+   "value": 0.09138020892069987,
    "holds": true
   }
  ],
@@ -1007,7 +1031,7 @@
   ],
   "all_resolved": true
  },
- "n_rows": 387,
+ "n_rows": 391,
  "by_section": {
   "abstract": 17,
   "author_summary": 3,
@@ -1021,12 +1045,12 @@
   "methods": 31,
   "results_1": 13,
   "results_2": 11,
-  "results_3": 25,
+  "results_3": 26,
   "results_4": 33,
   "results_5": 51,
   "results_6": 33,
   "results_7": 9,
-  "results_8": 36,
+  "results_8": 39,
   "s10_table": 3,
   "s12_table": 25,
   "s1_text": 25,

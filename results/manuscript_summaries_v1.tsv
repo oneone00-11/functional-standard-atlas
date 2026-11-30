@@ -144,6 +144,7 @@ error_scale.bin5.min	0.6542408393755309	0.65	neutral variants, the bin with the 
 error_scale.bin5.max	1.4044279329071747	1.40	neutral variants, the bin with the largest standard errors (bin 5): sigma_b_over_rms_se across genes, the highest	error_scale_v1.tsv	results_3
 error_models.neutral_class.min	372	372	SNVs of the neutral class, the smallest gene (SBDS)	error_models_v2.json	methods
 error_models.neutral_class.max	1807	1,807	SNVs of the neutral class, the largest gene (PALB2)	error_models_v2.json	methods
+error_models.heavy_tails.genes	7	7	genes with standard errors (8) whose neutral-variant residuals, standardised by the deposited errors, exceed 3 in absolute value more often than in a normal distribution (0.27%): share_abs_gt_3 of the neutral model; the others: XRCC2 (0.22%)	error_models_v2.tsv	results_3
 ceiling.coding_or_utr.genes	9	9	ceiling (neutral model) at coding_or_utr, estimable genes: genes	reliability_v4.tsv; external_reliability_v4.tsv	results_4; table_2
 ceiling.coding_or_utr.median	0.6311921696136924	0.63	ceiling (neutral model) at coding_or_utr, estimable genes: median	reliability_v4.tsv; external_reliability_v4.tsv	results_4; table_2
 ceiling.coding_or_utr.min	0.5122287442933378	0.51	ceiling (neutral model) at coding_or_utr, estimable genes: the lowest	reliability_v4.tsv; external_reliability_v4.tsv	figure_4; table_2
@@ -381,6 +382,9 @@ mavedb.rank.human.rank_median	0.8036430360326595	0.80	human score sets estimated
 mavedb.rank.human.variance_below_0_90	0.5170876671619614	52%	human score sets estimated from an error column: share with a variance-scale ceiling below 0.90	mavedb_rank_ceilings_v1.tsv	abstract; results_8
 mavedb.rank.human.rank_below_0_90	0.7949479940564635	79%	human score sets estimated from an error column: share with a rank-scale ceiling below 0.90	mavedb_rank_ceilings_v1.tsv	abstract; results_8
 mavedb.rank.human.rank_lower	584	most	human score sets estimated from an error column: the rank-scale ceiling the lower of the two (584 of 673)	mavedb_rank_ceilings_v1.tsv	discussion
+mavedb.rank.median_drop.human	0.09138020892069987	0.09	score sets with a usable ceiling (status ok) in the group human (690): the median variance-scale ceiling minus the median rank-scale ceiling	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.median_drop.other_natural	0.08240839646190956	0.08	score sets with a usable ceiling (status ok) in the group other_natural (50): the median variance-scale ceiling minus the median rank-scale ceiling	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.median_drop.designed_stability	0.004582750048876649	0.00	score sets with a usable ceiling (status ok) in the group designed_stability (80): the median variance-scale ceiling minus the median rank-scale ceiling	mavedb_rank_ceilings_v1.tsv	results_8
 mavedb.rank.sge.n	13	13	score sets whose title names saturation genome editing (SGE)	mavedb_rank_ceilings_v1.tsv	results_8
 mavedb.rank.sge.variance_min	0.7221282939625412	0.72	score sets whose title names saturation genome editing (SGE): ceiling_v2, the lowest	mavedb_rank_ceilings_v1.tsv	results_8
 mavedb.rank.sge.variance_max	0.9943156559485506	0.99	score sets whose title names saturation genome editing (SGE): ceiling_v2, the highest	mavedb_rank_ceilings_v1.tsv	results_8

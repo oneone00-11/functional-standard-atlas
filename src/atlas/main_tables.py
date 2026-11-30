@@ -2,7 +2,7 @@
 a Markdown preview of both, results/tables_v6_preview.md.
 
 Table 1, the twelve genes: the group (atlas or additional), the MaveDB score set, the
-working reference number, the transcript, the error information and how it was checked,
+identifier of the source it cites (a DOI, or the score set's URN), the transcript, the error information and how it was checked,
 the SNVs in each region, the number of predictors scored, and the rule by which the
 score set calls a variant abnormal. Table 2, one row per region: the genes with error
 information, the genes with an estimable ceiling, the ceiling's median (range), the
@@ -16,9 +16,9 @@ results/table2_v6_keys.tsv names the rows behind every cell of Table 2, and
 results/table1_v6_keys.tsv those behind Table 1's counts (A6: the number gate reads both). Names are atlas.manuscript_names'. A dash marks a cell
 the manuscript does not report: rho / ceiling where the sets lie outside the model's
 range or none is estimable, and the splice predictors' AUROC in the coding and UTR region
-and beyond 50 bp. The only typed entries are labels: the working reference numbers of the
-manuscript draft's reference list (renumbered at assembly), and the wording of the
-error-information categories and of the call rules (atlas.manuscript_names.call_rule,
+and beyond 50 bp. The only typed entries are labels: the identifiers of the cited sources
+(the manuscript prints their reference numbers; the number gate maps one to the other,
+config/manuscript_contexts.yaml), and the wording of the error-information categories and of the call rules (atlas.manuscript_names.call_rule,
 the thresholds read from the rules).
 
     python -m atlas.main_tables [--out DIR]
@@ -40,12 +40,16 @@ ADDITIONAL_GENES = ["CTCF", "RAD51D", "SBDS", "SFPQ", "XRCC2"]
 GENES = ATLAS_GENES + ADDITIONAL_GENES
 SPLICE3 = ["spliceai_ds", "pangolin_score", "alphagenome"]
 CODING3 = ["bayesdel_addaf", "cadd", "alphamissense"]
-# the manuscript draft's working reference numbers (v5's, and N for the new ones): PALB2,
-# CTCF and SFPQ are reported in one preprint (N20); the score set of SBDS is cited itself,
-# having no publication
-REFERENCE = {"BRCA1": "19", "BRCA2": "38", "BARD1": "40", "PALB2": "N20", "BAP1": "35",
-             "RAD51C": "36", "VHL": "37", "RAD51D": "N5", "XRCC2": "N5", "CTCF": "N20",
-             "SFPQ": "N20", "SBDS": "N16"}
+# the source each score set cites, by its identifier: a DOI, or for SBDS, whose score set
+# has no publication, the score set's URN. PALB2, CTCF and SFPQ are reported in one preprint,
+# RAD51D and XRCC2 in another. The manuscript prints the reference numbers; the number gate
+# maps each identifier to its number (config/manuscript_contexts.yaml, tables.table1.references)
+REFERENCE = {"BRCA1": "doi:10.1038/s41586-018-0461-z", "BAP1": "doi:10.1038/s41588-024-01799-3",
+             "RAD51C": "doi:10.1016/j.cell.2024.08.039", "VHL": "doi:10.1038/s41588-024-01800-z",
+             "BRCA2": "doi:10.1038/s41586-024-08388-8", "PALB2": "doi:10.64898/2026.02.14.705848",
+             "CTCF": "doi:10.64898/2026.02.14.705848", "SFPQ": "doi:10.64898/2026.02.14.705848",
+             "BARD1": "doi:10.1101/2025.11.03.25339440", "RAD51D": "doi:10.64898/2026.06.12.731983",
+             "XRCC2": "doi:10.64898/2026.06.12.731983", "SBDS": "urn:mavedb:00001284-a-1"}
 DASH = "—"
 EN = "–"
 CODING_NOTE = ("Coding and UTR: the SNVs with a score and a standard error; they serve to "
@@ -247,7 +251,8 @@ def preview(t1: pd.DataFrame, t2: pd.DataFrame) -> str:
         "Written by `atlas.main_tables` from `table1_v6.tsv` and `table2_v6.tsv`; the "
         "captions and the final layout are written at assembly.", "",
         "## Table 1. The twelve genes", "", _md(t1, italic_first=True), "",
-        "ᵃ " + CODING_NOTE + ". Reference: the manuscript draft's working number.", "",
+        "ᵃ " + CODING_NOTE + ". Reference: the identifier of the cited source (the "
+        "manuscript prints its reference number).", "",
         "## Table 2. The regions", "", _md(t2), "",
     ]) + "\n"
 

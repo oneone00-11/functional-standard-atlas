@@ -85,6 +85,7 @@ Q_VALUES = (0.5, 0.85, 0.97)
 Q_TIES = 0.85             # 1 - q^3: the expected correlation of a predictor without ties (S1 Text)
 CEILING_LOW = 0.90        # the share of human score sets with a ceiling below this (Fig 6C)
 TIES_AT_MOST = 0.05       # "nearly every variant a score of its own": no share of ties above this
+NORMAL_ABS_GT_3 = math.erfc(3 / math.sqrt(2))   # a normal distribution's share beyond 3 SDs (0.27%)
 MINUS = "−"
 
 
@@ -538,6 +539,25 @@ def error_scale(R: Rows, I: Inputs) -> None:
     R.add("error_models.neutral_class.max", max(nv.values()), cnt(max(nv.values())),
           "SNVs of the neutral class, the largest gene (" + max(nv, key=nv.get) + ")",
           F("error_models_summary"), "methods")
+    z = neutral_with_se(I)
+    heavy = z[z["share_abs_gt_3"] > NORMAL_ABS_GT_3]
+    other = z[~z.index.isin(heavy.index)]
+    R.add("error_models.heavy_tails.genes", len(heavy), cnt(len(heavy)),
+          f"genes with standard errors ({len(z)}) whose neutral-variant residuals, standardised by "
+          f"the deposited errors, exceed 3 in absolute value more often than in a normal "
+          f"distribution ({pct(NORMAL_ABS_GT_3, 2)}): share_abs_gt_3 of the neutral model; the "
+          "others: " + (", ".join(f"{g} ({pct(x, 2)})" for g, x in
+                                  zip(other["gene"], other["share_abs_gt_3"])) or "none"),
+          F("error_models"), "results_3")
+
+
+def neutral_with_se(I: Inputs) -> pd.DataFrame:
+    """The neutral-variant model of the genes with standard errors: one row per gene."""
+    em = I.tsv("error_models")
+    z = em[(em["model"] == "neutral") & em["kind"].str.contains("sigma(SE)", regex=False)]
+    if not z["gene"].is_unique:
+        raise ValueError("error models: more than one neutral row with standard errors per gene")
+    return z
 
 
 # --------------------------------------------------------------------------------------
@@ -1164,6 +1184,15 @@ def mavedb(R: Rows, I: Inputs) -> None:
     R.add("mavedb.rank.human.rank_lower", int((h["difference"] < 0).sum()), "most",
           d + f": the rank-scale ceiling the lower of the two ({int((h['difference'] < 0).sum())}"
           f" of {len(h)})", src, "discussion")
+    if sorted(ok["stratum"].unique()) != sorted(MAVEDB_GROUPS):
+        raise ValueError(f"MaveDB rank ceilings: groups {sorted(ok['stratum'].unique())}")
+    for g in MAVEDB_GROUPS:
+        x = ok[ok["stratum"] == g]
+        drop = float(x["ceiling_v2"].median() - x["ceiling_rank_own"].median())
+        R.add(f"mavedb.rank.median_drop.{g}", drop, dec(drop),
+              f"score sets with a usable ceiling (status ok) in the group {g} ({len(x)}): the "
+              "median variance-scale ceiling minus the median rank-scale ceiling", src,
+              "results_8")
     sg = ok[ok["title"].astype(str).str.contains(SGE_TITLE)]
     d = "score sets whose title names saturation genome editing (SGE)"
     R.add("mavedb.rank.sge.n", len(sg), cnt(len(sg)), d, src, "results_8")
@@ -1187,6 +1216,7 @@ BOUNDS = {   # key: (relation, bound: "text" or a number, the statement)
     "canonical.spliceai_median.min": (">=", "text", "the median SpliceAI delta score was at least 0.92 in every gene"),
     "auroc.splice_11_50.CTCF.max": ("<", 0.5, "CTCF ... with AUROCs below 0.5 at 11-50 bp"),
     "canonical.sensitivity.lof_share.min": (">", 0.5, "more than half of these SNVs scored at the loss-of-function level"),
+    "canonical.lof_share.min": (">", 0.5, "most variants at canonical splice sites scored at the loss-of-function level: above half in every gene"),
     "mavedb.published.designed_stability_share": (">", 0.5, "More than half of the published score sets, 1,623, came from a single protein-stability platform"),
     "selftest.signal.max_abs_error.max": ("<=", "text", "no data set was off by more than 0.05 (S1 Text)"),
     **{f"ties.splice_3_10.{p}.max": ("<=", TIES_AT_MOST,
@@ -1220,6 +1250,21 @@ def bound_checks(t: pd.DataFrame, I: Inputs) -> dict:
                 "statement": "changes beyond 0.05 confined to the genes named", "relation": "genes with |change| > 0.05",
                 "bound": 0.05, "value": genes,
                 "holds": genes == v.at["sensitivity.threshold.genes_beyond_0_05", "value"]})
+    # "heavier tails than a normal distribution": in more than half of the genes with errors
+    n_se = len(neutral_with_se(I))
+    k = int(v.at["error_models.heavy_tails.genes", "value"])
+    out.append({"key": "error_models.heavy_tails.genes",
+                "statement": "heavier tails than a normal distribution: in more than half of the "
+                             "genes with standard errors", "relation": ">", "bound": n_se / 2,
+                "value": k, "holds": bool(k > n_se / 2)})
+    # "most of all for human score sets": the human group's drop is the largest of the groups
+    drop = {g: float(v.at[f"mavedb.rank.median_drop.{g}", "value"]) for g in MAVEDB_GROUPS}
+    rest = max(x for g, x in drop.items() if g != "human")
+    out.append({"key": "mavedb.rank.median_drop.human",
+                "statement": "most of all for human score sets: the drop from the median "
+                             "variance-scale to the median rank-scale ceiling is the largest in "
+                             "the human group", "relation": "> every other group", "bound": rest,
+                "value": drop["human"], "holds": bool(drop["human"] > rest)})
     return {"rows": out, "holds": all(r["holds"] for r in out)}
 
 

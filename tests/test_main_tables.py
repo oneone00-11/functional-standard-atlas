@@ -38,9 +38,12 @@ def test_table1():
     assert (t1.loc[mt.ATLAS_GENES, "Predictors"] == "23").all()
     assert (t1.loc[mt.ADDITIONAL_GENES, "Predictors"] == "13").all()
     assert (t1.loc[mt.ADDITIONAL_GENES, "Note"] == mt.CODING_NOTE).all()
-    # the references (A6.2): PALB2, CTCF and SFPQ in one preprint, SBDS's score set cited itself
-    assert list(t1.loc[["PALB2", "CTCF", "SFPQ", "SBDS", "BRCA1", "RAD51D"], "Reference"]) == [
-        "N20", "N20", "N20", "N16", "19", "N5"]
+    # the references by identifier: PALB2, CTCF and SFPQ in one preprint, RAD51D and XRCC2 in
+    # another, SBDS's score set cited itself
+    assert list(t1.loc[["PALB2", "CTCF", "SFPQ", "SBDS", "BRCA1", "RAD51D", "XRCC2"], "Reference"]) == [
+        "doi:10.64898/2026.02.14.705848"] * 3 + ["urn:mavedb:00001284-a-1",
+        "doi:10.1038/s41586-018-0461-z"] + ["doi:10.64898/2026.06.12.731983"] * 2
+    assert t1["Reference"].str.match(r"^(doi:10\.\d{4,9}/\S+|urn:mavedb:\S+)$").all()
 
 
 def test_table2():

@@ -40,13 +40,9 @@ claims:
   - 5
 - id: c04
   doc: manuscript
-  anchor: At canonical splice sites, nearly all variants scored at the loss-of-function level, and rank
-    correlation could not compare predictors.
-  status: open
-  reason: '“Nearly all” at the loss-of-function level: across the 10 genes with at least 30 canonical-site
-    SNVs the share is 69–97% (canonical.lof_share), and in all 8 genes with error information it is above
-    half (bound). The word fits the upper part of the range; whether to keep it, or to write “most”, is
-    for Cowork and the author.'
+  anchor: At canonical splice sites, most variants scored at the loss-of-function level, and rank correlation
+    could not compare predictors.
+  status: verified
   keys:
   - canonical.lof_share.min
   - canonical.lof_share.max
@@ -55,6 +51,10 @@ claims:
   - canonical.rho.negative
   bounds:
   - canonical.sensitivity.lof_share.min
+  - canonical.lof_share.min
+  reason: '“Most” at the loss-of-function level: in each of the 10 genes with at least 30 canonical-site
+    SNVs the share is above half, from 69% to 97% (canonical.lof_share.min and .max; the bound canonical.lof_share.min
+    > 0.5).'
 - id: c05
   doc: manuscript
   anchor: We recommend reporting each correlation beside the rank-scale ceiling of the same variants,
@@ -249,10 +249,15 @@ claims:
 - id: c26
   doc: manuscript
   anchor: The scatter also had heavier tails than a normal distribution (S5 Table).
-  status: open
-  reason: 'No row holds it: the numbers are in S5 Table (the standardised residuals beyond 3, error_models_v2.tsv
-    share_abs_gt_3, against 0.27% for a normal distribution). A row for the gate, or the sentence kept
-    as a pointer to S5, is for Cowork to decide.'
+  status: verified
+  keys:
+  - error_models.heavy_tails.genes
+  bounds:
+  - error_models.heavy_tails.genes
+  reason: 'In 7 of the 8 genes with standard errors the share of neutral-variant residuals beyond 3, standardised
+    by the deposited errors, exceeds a normal distribution''s 0.27% (error_models_v2.tsv, share_abs_gt_3
+    of the neutral model; S5 Table); the exception is XRCC2 (0.22%). The bound: more than half of the
+    genes.'
 - id: c27
   doc: manuscript
   anchor: The main error model, the neutral-variant model, was therefore calibrated on this scatter
@@ -361,13 +366,9 @@ claims:
   - auroc.splice_11_50.medians.max
 - id: c38
   doc: manuscript
-  anchor: At canonical splice sites, correlations were low and in some genes negative, although nearly
-    all variants scored at the loss-of-function level
-  status: open
-  reason: '“Nearly all” at the loss-of-function level: across the 10 genes with at least 30 canonical-site
-    SNVs the share is 69–97% (canonical.lof_share), and in all 8 genes with error information it is above
-    half (bound). The word fits the upper part of the range; whether to keep it, or to write “most”, is
-    for Cowork and the author.'
+  anchor: At canonical splice sites, correlations were low and in some genes negative, although most variants
+    scored at the loss-of-function level
+  status: verified
   keys:
   - canonical.rho.min
   - canonical.rho.max
@@ -376,6 +377,10 @@ claims:
   - canonical.lof_share.max
   bounds:
   - canonical.spliceai_median.min
+  - canonical.lof_share.min
+  reason: '“Most” at the loss-of-function level: in each of the 10 genes with at least 30 canonical-site
+    SNVs the share is above half, from 69% to 97% (canonical.lof_share.min and .max; the bound canonical.lof_share.min
+    > 0.5).'
 - id: c39
   doc: manuscript
   anchor: The loss-of-function level is a score beyond the midpoint between the median scores of neutral
@@ -451,12 +456,7 @@ claims:
   doc: manuscript
   anchor: Where a ceiling could be computed, it was usually lower on the rank scale than on the variance
     scale, most of all for human score sets
-  status: open
-  reason: '“Usually lower” rests on 706 of 798 (error column) and all 22 (replicates). “Most of all for
-    human score sets” has no row to compare with: the human score sets are lower in 584 of 673 (87%),
-    slightly fewer than the 706 of 798 overall (88%); what is larger for them is the fall of the share
-    below 0.90 (52% to 79%), with no such row for the other groups. Cowork to decide the wording or a
-    row for the comparison.'
+  status: verified
   keys:
   - mavedb.rank.error_column_lower
   - mavedb.rank.error_column
@@ -465,6 +465,16 @@ claims:
   - mavedb.rank.human.rank_lower
   - mavedb.rank.human.variance_below_0_90
   - mavedb.rank.human.rank_below_0_90
+  - mavedb.rank.median_drop.human
+  - mavedb.rank.median_drop.other_natural
+  - mavedb.rank.median_drop.designed_stability
+  bounds:
+  - mavedb.rank.median_drop.human
+  reason: '“Usually lower” rests on 706 of the 798 score sets estimated from an error column and all 22
+    estimated from replicates. “Most of all for human score sets” compares the groups'' drop from the
+    median variance-scale ceiling to the median rank-scale ceiling, over the 820 score sets with a usable
+    ceiling: human 0.09, other natural targets 0.08, the protein-stability platform 0.00 (the bound: the
+    human group''s drop is the largest).'
 - id: c49
   doc: manuscript
   anchor: Benchmarks of variant effect predictors increasingly rest on functional measurements, yet a
@@ -650,14 +660,9 @@ claims:
   - canonical.spliceai_median.min
 - id: c68
   doc: manuscript
-  anchor: Although nearly all of these variants scored at the loss-of-function level, their scores spread
-    as widely as those of nonsense variants.
-  status: open
-  reason: '“Nearly all” at the loss-of-function level: across the 10 genes with at least 30 canonical-site
-    SNVs the share is 69–97% (canonical.lof_share), and in all 8 genes with error information it is above
-    half (bound). The word fits the upper part of the range; whether to keep it, or to write “most”, is
-    for Cowork and the author. The spread: 11–46% of the distance between the class medians at canonical
-    sites, against 15–56% for nonsense variants (rows printed in the Results).'
+  anchor: Although most of these variants scored at the loss-of-function level, their scores spread as
+    widely as those of nonsense variants.
+  status: verified
   keys:
   - canonical.lof_share.min
   - canonical.lof_share.max
@@ -665,6 +670,11 @@ claims:
   - canonical.lof_spread.max
   - controls.sd_nonsense_over_gap.min
   - controls.sd_nonsense_over_gap.max
+  bounds:
+  - canonical.lof_share.min
+  reason: '“Most” at the loss-of-function level: in each of the 10 genes with at least 30 canonical-site
+    SNVs the share is above half, from 69% to 97% (canonical.lof_share.min and .max; the bound canonical.lof_share.min
+    > 0.5).'
 - id: c69
   doc: manuscript
   anchor: Where nonsense or canonical splice-site variants serve as reference points for loss of function,

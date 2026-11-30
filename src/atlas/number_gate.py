@@ -28,7 +28,8 @@ and the gate fails, by class, where
                    outside 1 to the number of references
   BOUND            a bound statement's phrase is missing or the bound does not hold, or the
                    check of a row that prints no number fails
-  TABLE            a table cell differs from its file
+  TABLE            a table cell differs from its file, or a reference number differs from
+                   the one the configuration gives the cited source's identifier
   CONSTANT         a constant a context names is not in the record or not resolved
 Any failure gives exit status 1. manifests/manuscript_gate.json registers the sha256 of what
 was read and the counts of each class; the gate also fails where that registration is not
@@ -406,9 +407,17 @@ class Gate:
                         if c == col and want.get(mark["when"], ""):
                             w = w + mark["write"]
                     if c in spec.get("citations", []):
-                        if not re.fullmatch(r"\[\d+\]", g):
+                        # the file gives the cited source's identifier, the text its reference
+                        # number: the configuration maps one to the other (tables.<name>.references)
+                        num = spec.get("references", {}).get(w)
+                        if num is None:
                             bad.add(line)
-                            self.fail("TABLE", f"manuscript:{line}", f"Table {n}, {want.iloc[0]}, {c}: {g!r} is no citation")
+                            self.fail("TABLE", f"manuscript:{line}", f"Table {n}, {want.iloc[0]}, {c}: "
+                                      f"the file's {w!r} has no reference number in the configuration")
+                        elif g != f"[{num}]":
+                            bad.add(line)
+                            self.fail("TABLE", f"manuscript:{line}", f"Table {n}, {want.iloc[0]}, {c}: "
+                                      f"{g!r}, the file's {w!r} is [{num}]")
                         continue
                     if g != w:
                         bad.add(line)

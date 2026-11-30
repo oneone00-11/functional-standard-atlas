@@ -187,3 +187,29 @@ def test_every_constant_still_resolves_to_the_recorded_value():
     except FileNotFoundError as e:
         pytest.skip(f"an output the constants read is not in this checkout: {Path(e.filename).name}")
     assert now == rec["constants"]
+
+
+def _with_references(printed_a: str = "[1]", id_b: str = "doi:10.1/y"):
+    """The synthetic text with a reference column: the file gives identifiers, the text numbers."""
+    text = TEXT.replace("[Table 1: 3 rows, 2 columns]\nGene\tValue\nA\t1,458\nB\t0.5",
+                        f"[Table 1: 3 rows, 3 columns]\nGene\tValue\tReference\nA\t1,458\t{printed_a}\nB\t0.5\t[2]")
+    text = text.replace("[1 references, not reproduced here]", "[2 references, not reproduced here]")
+    cfg = copy.deepcopy(CONFIG)
+    cfg["tables"]["t"].update({"header": [["Gene", "Value", "Reference"]], "citations": ["Reference"],
+                               "references": {"doi:10.1/x": 1, "doi:10.1/y": 2}})
+    cfg["structure"]["citation"] = {"manuscript": 3}
+    tab = pd.DataFrame({"Gene": ["A", "B"], "Value": ["1,458", "0.5"], "Reference": ["doi:10.1/x", id_b]})
+    return _run(text=text, config=cfg, table=tab)
+
+
+def test_a_reference_number_is_checked_through_its_identifier():
+    """Table 1's Reference column: the file gives the cited source's identifier, the text its
+    number; a number that is not the identifier's is a TABLE failure, as is an identifier the
+    configuration does not map."""
+    assert _with_references().failures == []
+    g = _with_references(printed_a="[2]")
+    assert _classes(g) == {"TABLE", "UNCLAIMED"}
+    assert any("doi:10.1/x" in f["message"] and "[1]" in f["message"] for f in g.failures if f["class"] == "TABLE")
+    g = _with_references(id_b="doi:10.1/z")
+    assert "TABLE" in _classes(g)
+    assert any("no reference number" in f["message"] for f in g.failures)

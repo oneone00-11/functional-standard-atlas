@@ -1,7 +1,7 @@
 """The manuscript's text, as the number gate reads it (A6 part two, step 1).
 
 Readers have no Word file. This module takes the text out of the assembled manuscript and
-out of the source of S1 Text, and writes it under manuscript/, so that the gate
+out of the text of S1 Text, and writes it under manuscript/, so that the gate
 (atlas.number_gate) can be run by anyone, without the Word file:
 
   manuscript/manuscript.txt  the title and short title; every paragraph from Abstract to
@@ -11,10 +11,11 @@ out of the source of S1 Text, and writes it under manuscript/, so that the gate
                              Not taken: the title page's authors, affiliation, corresponding
                              author, e-mail and ORCID lines, and the reference list, of
                              which one line gives the number of entries.
-  manuscript/s1_text.md      the source of S1 Text from the line that begins "**S1 Text."
-                             to its end, byte for byte.
+  manuscript/s1_text.md      the text of S1 Text from the line that begins "**S1 Text." to
+                             its end, byte for byte; its references carry the numbers of
+                             the main text (S1 Text is a PDF typeset from the same source).
   manuscript/SOURCE.json     the sha256 of the three files read (the Word manuscript, the
-                             source of S1 Text and the PDF of S1 Text) and of the two
+                             text of S1 Text and the PDF of S1 Text) and of the two
                              written, with the version of these rules.
 
 The text file, rule version 1: one paragraph per line, a blank line between paragraphs, in
@@ -224,7 +225,7 @@ def build(docx_path: Path, s1_path: Path, s1_pdf: Path) -> dict[str, bytes]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--docx", type=Path, help=f"the Word manuscript (or ${ENV['docx']})")
-    ap.add_argument("--s1", type=Path, help=f"the source of S1 Text (or ${ENV['s1']})")
+    ap.add_argument("--s1", type=Path, help=f"the text of S1 Text (or ${ENV['s1']})")
     ap.add_argument("--s1-pdf", type=Path, help=f"the PDF of S1 Text (or ${ENV['s1_pdf']})")
     ap.add_argument("--out", type=Path, default=OUT)
     a = ap.parse_args(argv)

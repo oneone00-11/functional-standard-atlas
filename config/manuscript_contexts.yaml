@@ -2300,6 +2300,21 @@ bounds:
 - key: ties.splice_3_10.alphagenome.max
   doc: manuscript
   phrase: give nearly every variant a score of its own
+- key: canonical.lof_share.min
+  doc: manuscript
+  phrase: At canonical splice sites, most variants scored at the loss-of-function level
+- key: canonical.lof_share.min
+  doc: manuscript
+  phrase: although most variants scored at the loss-of-function level
+- key: canonical.lof_share.min
+  doc: manuscript
+  phrase: Although most of these variants scored at the loss-of-function level
+- key: error_models.heavy_tails.genes
+  doc: manuscript
+  phrase: heavier tails than a normal distribution
+- key: mavedb.rank.median_drop.human
+  doc: manuscript
+  phrase: most of all for human score sets
 s1_headings:
 - The ceiling bounds the correlation of any predictor
 - Variants that share one true value
@@ -2356,6 +2371,16 @@ tables:
     - Note
     citations:
     - Reference
+    references:
+      doi:10.1038/s41586-018-0461-z: 5
+      doi:10.1038/s41588-024-01799-3: 6
+      doi:10.1016/j.cell.2024.08.039: 7
+      doi:10.1038/s41588-024-01800-z: 8
+      doi:10.1038/s41586-024-08388-8: 9
+      doi:10.64898/2026.02.14.705848: 10
+      doi:10.1101/2025.11.03.25339440: 11
+      doi:10.64898/2026.06.12.731983: 12
+      urn:mavedb:00001284-a-1: 23
     marks:
       Coding and UTR:
         when: Note
@@ -2606,9 +2631,38 @@ unprinted:
   - kind: phrase
     doc: manuscript
     phrase: scattered to a similar extent, 11–46% of the same distance
+- key: error_models.heavy_tails.genes
+  by:
+  - kind: bound
+  - kind: phrase
+    doc: manuscript
+    phrase: heavier tails than a normal distribution
+- key: mavedb.rank.median_drop.human
+  by:
+  - kind: bound
+  - kind: phrase
+    doc: manuscript
+    phrase: most of all for human score sets
+- key: mavedb.rank.median_drop.other_natural
+  by:
+  - kind: statement
+    doc: manuscript
+    phrase: most of all for human score sets
+    left: mavedb.rank.median_drop.other_natural
+    relation: <
+    right: mavedb.rank.median_drop.human
+- key: mavedb.rank.median_drop.designed_stability
+  by:
+  - kind: statement
+    doc: manuscript
+    phrase: most of all for human score sets
+    left: mavedb.rank.median_drop.designed_stability
+    relation: <
+    right: mavedb.rank.median_drop.human
 structure:
   citation:
     manuscript: 98
+    s1_text: 1
   companion range:
     manuscript: 2
   cross-reference:

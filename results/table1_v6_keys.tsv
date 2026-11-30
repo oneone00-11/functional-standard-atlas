@@ -2,7 +2,7 @@ Gene	Column	Cell	Keys
 BAP1	Gene	BAP1	
 BAP1	Group	Atlas	
 BAP1	MaveDB score set	urn:mavedb:00000662-0-1	
-BAP1	Reference	35	
+BAP1	Reference	doi:10.1038/s41588-024-01799-3	
 BAP1	Transcript	NM_004656.4	
 BAP1	Error information	Standard errors, checked against the deposited test statistic	
 BAP1	Coding and UTR	6,981	snv_count.BAP1.coding_or_utr
@@ -16,7 +16,7 @@ BAP1	Note
 BARD1	Gene	BARD1	
 BARD1	Group	Atlas	
 BARD1	MaveDB score set	urn:mavedb:00001250-a-2	
-BARD1	Reference	40	
+BARD1	Reference	doi:10.1101/2025.11.03.25339440	
 BARD1	Transcript	NM_000465.4	
 BARD1	Error information	Standard errors, checked against the deposited 95% interval	
 BARD1	Coding and UTR	6,519	snv_count.BARD1.coding_or_utr
@@ -30,7 +30,7 @@ BARD1	Note
 BRCA1	Gene	BRCA1	
 BRCA1	Group	Atlas	
 BRCA1	MaveDB score set	urn:mavedb:00000097-0-2	
-BRCA1	Reference	19	
+BRCA1	Reference	doi:10.1038/s41586-018-0461-z	
 BRCA1	Transcript	NM_007294.4	
 BRCA1	Error information	Replicate scores (their mean is the score)	
 BRCA1	Coding and UTR	2,859	snv_count.BRCA1.coding_or_utr
@@ -44,7 +44,7 @@ BRCA1	Note
 BRCA2	Gene	BRCA2	
 BRCA2	Group	Atlas	
 BRCA2	MaveDB score set	urn:mavedb:00001225-a-1	
-BRCA2	Reference	38	
+BRCA2	Reference	doi:10.1038/s41586-024-08388-8	
 BRCA2	Transcript	NM_000059.4	
 BRCA2	Error information	None	
 BRCA2	Coding and UTR	6,270	snv_count.BRCA2.coding_or_utr
@@ -58,7 +58,7 @@ BRCA2	Note
 PALB2	Gene	PALB2	
 PALB2	Group	Atlas	
 PALB2	MaveDB score set	urn:mavedb:00001259-a-2	
-PALB2	Reference	N20	
+PALB2	Reference	doi:10.64898/2026.02.14.705848	
 PALB2	Transcript	NM_024675.4	
 PALB2	Error information	Standard errors, checked against the deposited 95% interval	
 PALB2	Coding and UTR	9,190	snv_count.PALB2.coding_or_utr
@@ -72,7 +72,7 @@ PALB2	Note
 RAD51C	Gene	RAD51C	
 RAD51C	Group	Atlas	
 RAD51C	MaveDB score set	urn:mavedb:00000673-0-1	
-RAD51C	Reference	36	
+RAD51C	Reference	doi:10.1016/j.cell.2024.08.039	
 RAD51C	Transcript	NM_058216.3	
 RAD51C	Error information	Standard errors not on the scale of the score	
 RAD51C	Coding and UTR	3,390	snv_count.RAD51C.coding_or_utr
@@ -86,7 +86,7 @@ RAD51C	Note
 VHL	Gene	VHL	
 VHL	Group	Atlas	
 VHL	MaveDB score set	urn:mavedb:00000675-a-1	
-VHL	Reference	37	
+VHL	Reference	doi:10.1038/s41588-024-01800-z	
 VHL	Transcript	NM_000551.4	
 VHL	Error information	None	
 VHL	Coding and UTR	1,694	snv_count.VHL.coding_or_utr
@@ -100,7 +100,7 @@ VHL	Note
 CTCF	Gene	CTCF	
 CTCF	Group	Additional	
 CTCF	MaveDB score set	urn:mavedb:00001262-a-3	
-CTCF	Reference	N20	
+CTCF	Reference	doi:10.64898/2026.02.14.705848	
 CTCF	Transcript	NM_006565.4	
 CTCF	Error information	Standard errors, checked against the deposited 95% interval	
 CTCF	Coding and UTR	4,692	snv_count.CTCF.coding_or_utr
@@ -114,7 +114,7 @@ CTCF	Note	Coding and UTR: the SNVs with a score and a standard error; they serve
 RAD51D	Gene	RAD51D	
 RAD51D	Group	Additional	
 RAD51D	MaveDB score set	urn:mavedb:00001260-a-2	
-RAD51D	Reference	N5	
+RAD51D	Reference	doi:10.64898/2026.06.12.731983	
 RAD51D	Transcript	NM_002878.4	
 RAD51D	Error information	Standard errors, checked against the deposited 95% interval	
 RAD51D	Coding and UTR	2,876	snv_count.RAD51D.coding_or_utr
@@ -128,7 +128,7 @@ RAD51D	Note	Coding and UTR: the SNVs with a score and a standard error; they ser
 SBDS	Gene	SBDS	
 SBDS	Group	Additional	
 SBDS	MaveDB score set	urn:mavedb:00001284-a-1	
-SBDS	Reference	N16	
+SBDS	Reference	urn:mavedb:00001284-a-1	
 SBDS	Transcript	ENST00000246868.7	
 SBDS	Error information	Standard errors, checked against the deposited 95% interval	
 SBDS	Coding and UTR	2,168	snv_count.SBDS.coding_or_utr
@@ -142,7 +142,7 @@ SBDS	Note	Coding and UTR: the SNVs with a score and a standard error; they serve
 SFPQ	Gene	SFPQ	
 SFPQ	Group	Additional	
 SFPQ	MaveDB score set	urn:mavedb:00001265-a-2	
-SFPQ	Reference	N20	
+SFPQ	Reference	doi:10.64898/2026.02.14.705848	
 SFPQ	Transcript	NM_005066.3	
 SFPQ	Error information	Standard errors, checked against the deposited 95% interval	
 SFPQ	Coding and UTR	3,609	snv_count.SFPQ.coding_or_utr
@@ -156,7 +156,7 @@ SFPQ	Note	Coding and UTR: the SNVs with a score and a standard error; they serve
 XRCC2	Gene	XRCC2	
 XRCC2	Group	Additional	
 XRCC2	MaveDB score set	urn:mavedb:00001264-a-2	
-XRCC2	Reference	N5	
+XRCC2	Reference	doi:10.64898/2026.06.12.731983	
 XRCC2	Transcript	NM_005431.2	
 XRCC2	Error information	Standard errors, checked against the deposited 95% interval	
 XRCC2	Coding and UTR	2,549	snv_count.XRCC2.coding_or_utr
