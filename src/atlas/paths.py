@@ -54,6 +54,9 @@ NAMES: dict[str, str] = {
     "rank_ceiling_selftest_summary": "rank_ceiling_selftest_v3.json",
     "external_coding_consequence": "external_coding_consequence_v1.parquet",
     "external_coding_consequence_provenance": "external_coding_consequence_v1.provenance.json",
+    # B3: the additional genes' functional measurements (no predictor column)
+    "additional_measurements": "additional_genes_measurements_v1.tsv",
+    "additional_measurements_provenance": "additional_genes_measurements_v1.provenance.json",
     "error_models": "error_models_v2.tsv",
     "error_models_summary": "error_models_v2.json",
     "error_scale": "error_scale_v1.tsv",
@@ -147,6 +150,8 @@ PRODUCER: dict[str, str] = {
     "rank_ceiling_selftest_summary": "atlas.error_models",
     "external_coding_consequence": "atlas.external_coding",
     "external_coding_consequence_provenance": "atlas.external_coding",
+    "additional_measurements": "atlas.additional_measurements",
+    "additional_measurements_provenance": "atlas.additional_measurements",
     "error_models": "atlas.error_models",
     "error_models_summary": "atlas.error_models",
     "error_scale": "atlas.error_models",
