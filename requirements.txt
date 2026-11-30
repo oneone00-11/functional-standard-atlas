@@ -6,11 +6,11 @@ pandas==3.0.5
 numpy==2.5.1
 pyyaml==6.0.3
 pytest==8.4.2
+# pyarrow: the parquet engine of pandas (every .parquet read and written)
 pyarrow==21.0.0
 matplotlib==3.11.1
 scipy==1.18.0
+# python-docx: the Word manuscript's text (atlas.manuscript_text)
 python-docx==1.2.0
-# openpyxl: Supplemental Table Excel writer (atlas.supplement, atlas.submission_package)
-# pypdf:    Additional file 2 assembly and its text-layer checks
+# openpyxl: the supplementary tables' workbooks (atlas.supplement_tables)
 openpyxl==3.1.5
-pypdf==6.17.0

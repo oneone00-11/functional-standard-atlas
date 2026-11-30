@@ -248,7 +248,7 @@ def public_url(size: int, md5: str, urls=NCBI_URLS, timeout: float = 30.0) -> di
         checked.append(rec)
         found = found or (url if rec["same_file"] else None)
     from datetime import datetime, timezone
-    return {"url": found, "note": None if found else "没有找到 (not found)",
+    return {"url": found, "note": None if found else "not found",
             "checked_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "checked": checked, "how": "HTTP HEAD for the VCF; the .md5 file read"}
 

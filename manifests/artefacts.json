@@ -1,11 +1,11 @@
 {
  "note": "SHA-256 of every delivered figure and table. Regenerate with `python -m atlas.artefact_manifest --write` after a rebuild; tests/test_artefact_manifest.py fails if a delivered artefact drifts from this record.",
- "n_files": 162,
+ "n_files": 160,
  "by_role": {
   "main_figure": 18,
   "supp_figure": 0,
   "main_table": 5,
-  "supp_table": 132,
+  "supp_table": 130,
   "figure_data": 7
  },
  "files": {
@@ -38,16 +38,6 @@
    "role": "supp_table",
    "sha256": "7ab90bb5b57642ad9bd1a4c8c50d4d9d128a18f3a06371731a66cc40dd6a5a19",
    "bytes": 13169
-  },
-  "results/clinical_evidence_v2.json": {
-   "role": "supp_table",
-   "sha256": "9dbd2c2ed075fd6725bdec64e37836ad4f9e81ef29670d0ac716b6a7f1ce4e87",
-   "bytes": 406
-  },
-  "results/clinical_evidence_v2.tsv": {
-   "role": "supp_table",
-   "sha256": "9750b4fc123a168e386a69c2b1d48496113ccd6c9a62d841a9b5acf473050807",
-   "bytes": 17137
   },
   "results/clinvar_status_counts_v1.tsv": {
    "role": "supp_table",

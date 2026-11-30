@@ -66,7 +66,7 @@ def test_the_trial_draws_ten_snvs_and_a_canonical_deletion_insertion_and_complex
 
 
 def test_the_release_table_is_read_round_trip(tmp_path):
-    vals = ["0.09389648586511612", "0.1", "1e-05", "0.30000000000000004"]
+    vals = ["0.7071067811865476", "0.1", "1e-05", "0.3183098861837907"]   # made-up values
     p = tmp_path / "all_scores.tsv"
     pd.DataFrame({"variant_id": ["a", "b", "c", "d"], "alphagenome_splicing": vals}).to_csv(
         p, sep="\t", index=False)

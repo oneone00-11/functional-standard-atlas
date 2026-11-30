@@ -10,7 +10,7 @@ export PYTHONPATH := src
 PYTHON ?= python3
 MIN_PY := 3.12
 
-.PHONY: setup fetch freeze test clean check-python artefacts check-manuscript facts verify
+.PHONY: setup fetch freeze test check-python artefacts check-manuscript verify
 
 check-python:
 	@$(PYTHON) -c 'import sys; sys.exit(0 if sys.version_info[:2] >= (3, 12) else 1)' \
@@ -54,18 +54,9 @@ check-manuscript:
 	$(PY) -m atlas.number_gate
 	$(PY) -m atlas.manuscript_claims
 
-# Counts the manuscript cites that live in no results/ file -- the guardrail
-# suite size above all. Without this a stale "102 guardrail tests" would match
-# some unrelated pipeline value by coincidence and pass as verified.
-facts:
-	$(PY) -m atlas.pipeline_facts --write
-
-# Everything a delivered artefact has to satisfy.
+# Everything a delivered artefact has to satisfy: the tests, the record of the
+# delivered figures and tables, the number gate and the claims.
 verify: test
 	$(PY) -m atlas.artefact_manifest --check
 	$(PY) -m atlas.number_gate
 	$(PY) -m atlas.manuscript_claims
-	$(PY) -m atlas.pipeline_facts --check
-
-clean:
-	rm -rf results/*

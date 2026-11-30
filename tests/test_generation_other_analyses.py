@@ -96,17 +96,27 @@ def test_robustness_keeps_v5s_numbers_for_the_snv_only_predictors():
 # --------------------------------------------------------------------------
 # the RNA readout, the classification, the ensemble
 # --------------------------------------------------------------------------
-def test_the_rna_readout_and_the_classification_keep_v5s_numbers():
-    _built("rna_readout", "rna_readout_v1.tsv", "clinical_evidence", "clinical_evidence_v1.tsv")
+def test_the_rna_readout_keeps_v5s_numbers():
+    _built("rna_readout", "rna_readout_v1.tsv")
     a = _read(RESULTS / "rna_readout_v1.tsv")
     a = a[a["model"].isin(SNV14 | {"(assay itself)"})]
     b = _read(paths.path("rna_readout"))
     _same(a, b, ["gene", "comparison", "model"], ["n", "rho", "z", "var"])
     assert set(zip(b.loc[b["selection_overlap"], "gene"], b.loc[b["selection_overlap"], "model"])) \
         == {("BRCA1", "avi")}
+
+
+def test_the_classification_keeps_v5s_numbers():
+    """The ClinVar classification of the previous generation (clinical_evidence_v2.tsv), kept in
+    results/_previous/ (no release ships it), against v5's: the fourteen SNV-only predictors."""
+    c2_path = RESULTS / "_previous" / paths.name("clinical_evidence")
+    if not c2_path.exists():
+        pytest.skip(f"{c2_path.name} is kept in results/_previous/, which no release ships; "
+                    "not in this checkout")
+    _built("clinical_evidence_v1.tsv")
     c1 = _read(RESULTS / "clinical_evidence_v1.tsv")
     c1 = c1[c1["model"].isin(SNV14)]
-    c2 = _read(paths.path("clinical_evidence"))
+    c2 = _read(c2_path)
     _same(c1, c2, ["model", "stratum"], [c for c in c1.columns if c not in ("model", "stratum")])
     assert set(c2.loc[c2["model"] == "avi", "excluded_genes"]) == {"BRCA1;RAD51C"}
     assert (c2.loc[c2["model"] == "avi", "k_genes"] == 2).all()        # BARD1 and PALB2

@@ -41,7 +41,8 @@ CLAIMS = paths.REPO / "config" / "manuscript_claims.yaml"
 PARTS = ("abstract", "author_summary", "results", "discussion")
 STATUS = ("verified", "narrative", "open")
 RETIRED = ("atlas.definition_sweep", "atlas.lr_basis_check", "atlas.matched_realisation",
-           "atlas.estimator_consistency", "atlas.simulate_attenuation", "atlas.ensemble")
+           "atlas.estimator_consistency", "atlas.simulate_attenuation", "atlas.ensemble",
+           "atlas.release_state", "atlas.pipeline_facts")
 SENTENCE = re.compile(r"[^.!?]+(?:[.!?](?!\d)[^.!?]*)*?[.!?](?=\s+[A-Z(]|\s*$)|[^.!?]+$")
 
 

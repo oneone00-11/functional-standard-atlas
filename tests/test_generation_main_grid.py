@@ -24,6 +24,7 @@ from atlas import paths, population, predictors  # noqa: E402
 from atlas import reliability as rl  # noqa: E402
 
 RESULTS = REPO / "results"
+PREVIOUS = RESULTS / "_previous"     # outputs of earlier generations, shipped with no release
 RNG = np.random.default_rng(11)
 
 
@@ -100,8 +101,11 @@ def test_regression_one_and_three_per_gene_values_equal_v5():
             o = pg.loc[(r.model, r.stratum, r.gene)]
             assert int(o["n"]) == int(r.n) and _bits(o["rho"], r.rho), (r.model, r.stratum, r.gene)
             checked += 1
-    for m in predictors.V5:
-        f = RESULTS / f"eval_{m}.json"
+    evals = {m: PREVIOUS / f"eval_{m}.json" for m in predictors.V5}
+    if not any(f.exists() for f in evals.values()):
+        pytest.skip("v5's eval_<predictor>.json are kept in results/_previous/, which no release "
+                    f"ships; not in this checkout ({checked} values of attenuation_v1.tsv checked)")
+    for m, f in evals.items():
         if not f.exists():
             continue
         genes = None if m in predictors.SNV_ONLY_IN_V5 else (

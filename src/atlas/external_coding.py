@@ -98,7 +98,7 @@ CHECK_SEED = 20261126
 CHECK_N = 100
 USER_AGENT = "atlas-external-coding/1.0"
 
-# the instruction's counts (Cowork, from the deposits' own codons): coding SNVs,
+# the instruction's counts (from the deposits' own codons): coding SNVs,
 # synonymous, missense, nonsense
 EXPECTED = {"CTCF": (4692, 943, 3498, 221), "SFPQ": (3609, 763, 2656, 182),
             "RAD51D": (2655, 678, 1874, 86), "XRCC2": (2312, 481, 1693, 121),

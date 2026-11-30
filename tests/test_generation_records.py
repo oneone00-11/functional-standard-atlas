@@ -42,11 +42,16 @@ def test_the_list_covers_every_json_name_of_this_generation():
     assert json_keys - earlier == set(CURRENT_JSON)
 
 
+# kept in results/_previous/ (no release ships it); the test reads it there
+PREVIOUS = {"clinical_evidence_summary"}
+
+
 @pytest.mark.parametrize("key", CURRENT_JSON)
 def test_no_home_directory_in_the_records(key):
-    p = paths.path(key)
+    p = paths.RESULTS / "_previous" / paths.name(key) if key in PREVIOUS else paths.path(key)
     if not p.exists():
-        pytest.skip(f"{p.name} not built in this checkout")
+        where = "results/_previous/, which no release ships" if key in PREVIOUS else "this checkout"
+        pytest.skip(f"{p.name} not in {where}")
     text = p.read_text(encoding="utf-8")
     assert str(Path.home()) not in text, f"{p.name} names the home directory"
     hit = HOME_PATH.search(text)
