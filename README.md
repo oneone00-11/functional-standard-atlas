@@ -49,7 +49,7 @@ Here `make test` skips the tests that need the withheld columns; those that comp
 
 It reports, for every output, the rows compared, the rows identical and the rows not recomputed. The analyses that rest on the withheld columns alone are not run (the comparison of the two AlphaGenome definitions, the shares of tied AlphaGenome scores). The comparison of the MaveDB score sets' two estimators fetches its score tables from the MaveDB API: it runs with `ATLAS_NETWORK_TESTS=1` (level 4) and is otherwise reported as not run.
 
-Every analysis is computed again, so a full run takes hours. `--only` runs a part: a layer (`manuscript`, `ceilings` or `predictors`) or analyses by name. The manuscript's layer alone, for instance, takes under a minute:
+Every analysis is computed again, so a full run takes hours: 6 h 42 min on a MacBook Pro with an Apple M5 (10 cores, 32 GB, macOS 26), the heavy analyses on eight worker processes. The slowest three were `matched_ceilings` (3 h 59 min), `reliability` (1 h 06 min) and `mavedb_rank_ceilings` (1 h 00 min). `--only` runs a part: a layer (`manuscript`, `ceilings` or `predictors`) or analyses by name. The manuscript's layer alone, for instance, takes under a minute:
 
 ```bash
 PYTHONPATH=src python -m atlas.verify_public --only manuscript

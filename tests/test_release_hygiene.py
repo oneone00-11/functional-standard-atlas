@@ -165,8 +165,8 @@ def test_manifest_accounts_for_a_reference_archive():
         + "\n  ".join(r["in_archive_only"][:20]))
 
 
-# A home directory's path: /Users/<name>/ or /home/<name>/ (not inside a URL), or the
-# JSON-escaped C:\\Users\\<name>; and this machine's own home directory.
+# A path inside a home directory: a user's folder under Users or home at the root (not
+# inside a URL), the same in the JSON-escaped Windows form, or this machine's own home.
 HOME_PATH = re.compile(rb"(?<![\w.-])/(?:Users|home)/[A-Za-z0-9._-]+/"
                        rb"|[A-Za-z]:\\\\Users\\\\[A-Za-z0-9._-]+")
 NOT_TEXT = {".parquet", ".xlsx", ".png", ".pdf", ".tif", ".tiff", ".jpg", ".jpeg", ".gz",
