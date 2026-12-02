@@ -20,10 +20,14 @@ archive also carries `data/raw/`, `data/frozen/` and the ~270 files in
 passing this check. It now scans `atlas.package_release.manifest()`, the
 definition of what actually goes in the archive, and a companion test asserts
 that definition covers every file in a candidate archive.
+
+A second gate, test_no_home_directory_path_ships: no text file of the archive names a home
+directory, apart from two places that keep their sources' records as they were made.
 """
 
 from __future__ import annotations
 
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -159,3 +163,38 @@ def test_manifest_accounts_for_a_reference_archive():
     assert not r["in_archive_only"], (
         "files present in the archive but not declared by package_release:\n  "
         + "\n  ".join(r["in_archive_only"][:20]))
+
+
+# A home directory's path: /Users/<name>/ or /home/<name>/ (not inside a URL), or the
+# JSON-escaped C:\\Users\\<name>; and this machine's own home directory.
+HOME_PATH = re.compile(rb"(?<![\w.-])/(?:Users|home)/[A-Za-z0-9._-]+/"
+                       rb"|[A-Za-z]:\\\\Users\\\\[A-Za-z0-9._-]+")
+NOT_TEXT = {".parquet", ".xlsx", ".png", ".pdf", ".tif", ".tiff", ".jpg", ".jpeg", ".gz",
+            ".bgz", ".tbi", ".zip", ".npz", ".pkl"}
+
+
+def _keeps_its_source_record(rel: str) -> bool:
+    """The two places whose files keep their sources' records as they were made: the
+    companion study's release, copied byte for byte and registered by SHA-256, and the
+    pip freeze each GPU scorer took on the rented machine (models/<scorer>/)."""
+    p = Path(rel)
+    return (rel.startswith("data/raw/companion_v3.1.0/")
+            or (p.parts[0] == "models" and p.name == "pipfreeze_runpod.txt"))
+
+
+def test_no_home_directory_path_ships():
+    """No text file of the archive names a home directory, the two places above aside. The
+    records under results/ are checked by test_generation_records; this covers everything
+    that ships, data/raw/ included."""
+    if not tracked():
+        pytest.skip("not a git checkout; the packaging list cannot be built")
+    home = str(Path.home()).encode()
+    hits = []
+    for rel in manifest():
+        p = REPO / rel
+        if _keeps_its_source_record(rel) or p.suffix.lower() in NOT_TEXT or not p.is_file():
+            continue
+        b = p.read_bytes()
+        if home in b or HOME_PATH.search(b):
+            hits.append(rel)
+    assert not hits, "a home directory's path would ship in:\n  " + "\n  ".join(hits)

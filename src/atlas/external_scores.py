@@ -418,7 +418,9 @@ def run_lookups(python: str = sys.executable) -> dict:
                          text=True).stdout.split("\n")
     env = {"scorers": "the committed models/{cadd,gpn_msa,conservation,gnomad}/score.py, "
                       "run unchanged from byte-identical copies in models/<scorer>/" + COPY_DIR,
-           "scorer_sha256": shas, "interpreter": python, "python": ver[0], "platform": ver[1],
+           # the home directory written as ~, as in the other records
+           "scorer_sha256": shas, "interpreter": str(python).replace(str(Path.home()), "~", 1),
+           "python": ver[0], "platform": ver[1],
            "pip_freeze": [x for x in freeze if x], "run_started_utc": started,
            "run_ended_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
            "n_scored": counts_, "input_sha256": sha256_file(SCORE_INPUT)}
