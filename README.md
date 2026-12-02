@@ -47,7 +47,15 @@ Here `make test` skips the tests that need the withheld columns; those that comp
 - **the analyses that use no predictor score:** the ceilings, the error models and the self-test, the validation, the control classes, the MaveDB score sets;
 - **the analyses by predictor:** ρ, ρ / ceiling, AUROC, the paired comparisons, the RNA readout. They are run without the withheld predictors; their rows of the other predictors must equal the delivered rows, and the rows of the withheld ones are counted as not recomputed.
 
-It reports, for every output, the rows compared, the rows identical and the rows not recomputed. The analyses that rest on the withheld columns alone are not run (the comparison of the two AlphaGenome definitions, the shares of tied AlphaGenome scores).
+It reports, for every output, the rows compared, the rows identical and the rows not recomputed. The analyses that rest on the withheld columns alone are not run (the comparison of the two AlphaGenome definitions, the shares of tied AlphaGenome scores). The comparison of the MaveDB score sets' two estimators fetches its score tables from the MaveDB API: it runs with `ATLAS_NETWORK_TESTS=1` (level 4) and is otherwise reported as not run.
+
+Every analysis is computed again, so a full run takes hours. `--only` runs a part: a layer (`manuscript`, `ceilings` or `predictors`) or analyses by name. The manuscript's layer alone, for instance, takes under a minute:
+
+```bash
+PYTHONPATH=src python -m atlas.verify_public --only manuscript
+```
+
+Each run writes its report (every output's comparison and every analysis's time) to `verify_public_report.json` in its scratch directory, or to `--report FILE`.
 
 The archive itself is the list of files that `python -m atlas.package_release --list` prints; `--build dist/<name>.zip` writes it, and `--verify <the extracted archive>` checks an extracted archive against the list.
 

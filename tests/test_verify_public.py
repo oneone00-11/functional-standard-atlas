@@ -75,3 +75,33 @@ def test_the_paired_comparisons_draw_as_in_the_full_run(tmp_path, monkeypatch):
     keep = ~delivered["model_a"].eq("alphagenome")
     pd.testing.assert_frame_equal(got, delivered[keep].reset_index(drop=True))
     assert len(rob.HEAD_TO_HEAD) == 4
+
+
+def test_a_delivered_table_without_the_withheld_rows_keeps_every_value(tmp_path):
+    """The copy that matched_ceilings' own checks read here: the other predictors' rows, every
+    float bit for bit (17 significant digits, tiny, huge, empty)."""
+    import numpy as np
+    rng = np.random.default_rng(3)
+    x = np.concatenate([rng.normal(size=6), [1e-300, 1.7976931348623157e308, np.nan]])
+    t = pd.DataFrame({"gene": [f"G{i}" for i in range(9)],
+                      "model": ["cadd", "alphagenome", "avi", "evo2", "cadd", "spliceai_ds",
+                                "avi_splice_sites", "gpn_msa", "cadd"],
+                      "rho": x, "n": range(9), "estimable": [True, False] * 4 + [True]})
+    src = tmp_path / "d" / "t.tsv"
+    src.parent.mkdir()
+    t.to_csv(src, sep="\t", index=False)
+    out = vp.without_withheld_rows(src, tmp_path)
+    back = pd.read_csv(out, sep="\t", float_precision="round_trip")
+    want = pd.read_csv(src, sep="\t", float_precision="round_trip")
+    want = want[~want["model"].isin(["alphagenome", "avi", "avi_splice_sites"])].reset_index(drop=True)
+    pd.testing.assert_frame_equal(back, want, check_exact=True)
+    assert len(back) == 6
+
+
+def test_a_layer_selects_its_analyses():
+    names = lambda only: [m for m, _, _ in vp.selected(only)]  # noqa: E731
+    assert names(["manuscript"]) == ["manuscript_summaries", "main_tables", "figures",
+                                     "supplement_tables"]
+    assert names(["robustness", "manuscript"])[-1] == "robustness"
+    assert len(names(None)) == len(vp.RUNS)
+    assert "mavedb_estimator_comparison" in vp.NETWORK

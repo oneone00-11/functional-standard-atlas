@@ -10,7 +10,8 @@ delivered file:
                tables: byte for byte (the manuscript's layer reads no withheld column)
   ceilings     the analyses that use no predictor (the ceilings, the error models and the
                self-test, the validation, the control classes, the MaveDB score sets): byte
-               for byte
+               for byte; the comparison of the MaveDB estimators fetches its score tables
+               from the MaveDB API and runs only with ATLAS_NETWORK_TESTS=1
   predictors   the analyses by predictor (rho, rho / ceiling, AUROC, the paired comparisons,
                the RNA readout): run with the withheld predictors taken out of
                atlas.predictors' lists, so that each runs as it was written for the others;
@@ -25,7 +26,11 @@ Each analysis runs in a process of its own. The report gives, for every output, 
 compared, the rows identical and the rows not recomputed; the exit status is 1 where a
 compared row or a file of the first two kinds differs.
 
-    python -m atlas.verify_public [--scratch DIR] [--only module,module]
+    python -m atlas.verify_public [--scratch DIR] [--only module|layer,...] [--report FILE]
+
+A layer is manuscript, ceilings or predictors (--only manuscript: the manuscript's layer
+alone). The report (JSON, with each analysis's seconds) goes to --report, or into the
+scratch directory.
 """
 from __future__ import annotations
 
@@ -57,7 +62,7 @@ RUNS = [
     ("neutral_sensitivity", "ceilings", ["--workers", "8"]),
     ("external_reliability", "ceilings", ["--workers", "8"]),
     ("mavedb_rank_trial", "ceilings", ["--workers", "8"]),
-    ("mavedb_rank_ceilings", "ceilings", ["--workers", "8"]),
+    ("mavedb_rank_ceilings", "ceilings", ["run", "--workers", "8"]),
     ("mavedb_accounting", "ceilings", []),
     ("mavedb_estimator_comparison", "ceilings", []),
     ("evaluate_ext", "predictors", []),
@@ -70,6 +75,15 @@ RUNS = [
 # the analyses that rest on the withheld columns alone: nothing to rerun
 NOT_RUN = {"alphagenome_definition_change": "compares two AlphaGenome definitions",
            "tie_shares": "counts the ties of AlphaGenome's scores among others"}
+# the analyses that fetch their inputs over the network: run where that is allowed
+# (ATLAS_NETWORK_TESTS=1, as for the tests; README level 4), elsewhere reported as not run
+NETWORK = {"mavedb_estimator_comparison": "fetches its score tables from the MaveDB API"}
+# the modules whose --out names their output file, not a directory
+OUT_FILE = {"mavedb_estimator_comparison"}
+
+
+def network_allowed() -> bool:
+    return os.environ.get("ATLAS_NETWORK_TESTS") == "1"
 MODEL_COLUMNS = ("model", "model_a", "model_b", "predictor")
 
 
@@ -127,6 +141,37 @@ def replay_head_to_head(mod, delivered: Path | None = None) -> None:
     mod.head_to_head = replayed
 
 
+def without_withheld_rows(path: Path, into: Path | None = None) -> Path:
+    """A copy of a delivered table without the rows of the withheld predictors (its model
+    column), in a temporary directory; read and written so that every value comes back bit
+    for bit (round-trip floats)."""
+    f = pd.read_csv(path, sep="\t", float_precision="round_trip")
+    gone = set(predictors.RESTRICTED_PREDICTORS)
+    into = into or Path(tempfile.mkdtemp(prefix="verify_public_"))
+    target = into / Path(path).name
+    f[~f["model"].isin(gone)].to_csv(target, sep="\t", index=False)
+    return target
+
+
+def checks_on_the_other_predictors(mod) -> None:
+    """atlas.matched_ceilings computes its second and third generations again and checks them
+    against their delivered files, bit for bit, before it writes anything (check_v2 and
+    atlas.rank_cells.check_v3); those files hold the withheld predictors' rows too. Here each
+    check reads its delivered file without those rows: the other predictors' rows are checked
+    bit for bit, by the module's own checks."""
+    from atlas import rank_cells
+    real_v2, real_v3 = mod.check_v2, rank_cells.check_v3
+
+    def check_v2(t2, path=mod.TABLE_V2):
+        return real_v2(t2, without_withheld_rows(path))
+
+    def check_v3(here, path, keys, first=None, realisation=False):
+        return real_v3(here, without_withheld_rows(path), keys, first, realisation)
+
+    mod.check_v2 = check_v2
+    rank_cells.check_v3 = check_v3
+
+
 def run_one(module: str, out: Path, extra: list[str]) -> None:
     kind = next(k for m, k, _ in RUNS if m == module)
     if kind == "predictors":
@@ -136,6 +181,8 @@ def run_one(module: str, out: Path, extra: list[str]) -> None:
     if module == "robustness":
         # the withheld pairs are skipped by the module itself (their columns are absent)
         replay_head_to_head(mod)
+    if module == "matched_ceilings":
+        checks_on_the_other_predictors(mod)
     if module == "deposit_classes":
         # its own check compares the tables with the delivered files, which hold the withheld
         # predictors' rows too; this module compares the rows itself (compare_rows), so the
@@ -149,7 +196,8 @@ def run_one(module: str, out: Path, extra: list[str]) -> None:
                                              "holds": one["computed_here"]["holds"]}
             return c
         mod.auroc_checks = consistency_only
-    rc = mod.main(["--out", str(out)] + extra)
+    target = out / paths.name(module) if module in OUT_FILE else out
+    rc = mod.main(["--out", str(target)] + extra)
     if rc not in (None, 0):
         raise SystemExit(rc)
 
@@ -227,10 +275,17 @@ def delivered_for(module: str, rel: Path) -> Path:
     return paths.RESULTS / rel
 
 
+def selected(only: list[str] | None = None) -> list[tuple]:
+    """The analyses to run: all, or those named, or those of the layers named."""
+    return [r for r in RUNS if not only or r[0] in only or r[1] in only]
+
+
 def verify(scratch: Path, only: list[str] | None = None) -> dict:
-    report = {"not_run": NOT_RUN, "runs": []}
-    for module, kind, extra in RUNS:
-        if only and module not in only:
+    report = {"not_run": NOT_RUN, "not_run_here": {}, "runs": []}
+    for module, kind, extra in selected(only):
+        if module in NETWORK and not network_allowed():
+            report["not_run_here"][module] = NETWORK[module] + "; set ATLAS_NETWORK_TESTS=1"
+            print(f"{module:30s} {kind:11s} not run: {report['not_run_here'][module]}", flush=True)
             continue
         out = scratch / module
         out.mkdir(parents=True, exist_ok=True)
@@ -283,8 +338,10 @@ def failed(report: dict) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--scratch", type=Path, default=None)
-    ap.add_argument("--only", default="")
-    ap.add_argument("--report", type=Path, default=None, help="write the report (JSON) here")
+    ap.add_argument("--only", default="",
+                    help="analyses or layers (manuscript, ceilings, predictors), comma-separated")
+    ap.add_argument("--report", type=Path, default=None,
+                    help="write the report (JSON) here (default: the scratch directory)")
     ap.add_argument("--one", default=None, help=argparse.SUPPRESS)
     ap.add_argument("--out", type=Path, default=None, help=argparse.SUPPRESS)
     ap.add_argument("--extra", default="", help=argparse.SUPPRESS)
@@ -300,12 +357,25 @@ def main(argv: list[str] | None = None) -> int:
     report = verify(scratch, [m for m in a.only.split(",") if m] or None)
     bad = failed(report)
     report["failed"] = bad
-    if a.report:
-        a.report.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
-    print(f"[verify-public] {len(report['runs'])} analyses; "
+    report["seconds"] = round(sum(e["seconds"] for e in report["runs"]), 1)
+    target = a.report or scratch / "verify_public_report.json"
+    target.write_text(json.dumps(report, indent=1) + "\n", encoding="utf-8")
+    here = report["not_run_here"]
+    slow = sorted(report["runs"], key=lambda e: -e["seconds"])[:3]
+    slowest = ", ".join(e["module"] + " " + _hours(e["seconds"]) for e in slow)
+    print(f"[verify-public] {len(report['runs'])} analyses in {_hours(report['seconds'])}"
+          + (f"; the slowest: {slowest}" if slow else ""))
+    print(f"[verify-public] report: {target}")
+    print(f"[verify-public] {len(report['runs'])} analyses"
+          + (f" ({len(here)} not run here: {', '.join(here)})" if here else "") + "; "
           + ("every output as delivered or its rows of the other predictors identical"
              if not bad else f"{len(bad)} differ: " + "; ".join(bad[:10])))
     return 1 if bad else 0
+
+
+def _hours(seconds: float) -> str:
+    h, m = divmod(int(round(seconds / 60)), 60)
+    return f"{h} h {m:02d} min" if h else f"{m} min" if m else f"{seconds:.0f} s"
 
 
 if __name__ == "__main__":
