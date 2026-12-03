@@ -287,6 +287,25 @@ def withheld_here(results: Path = RESULTS) -> bool:
                for k, v in PUBLIC.items())
 
 
+# The platform the delivered outputs were built on, with requirements.lock.txt and Python 3.12
+# (README.md, 'What "byte-identical" means here'): there every output is rebuilt byte for
+# byte. Elsewhere the last digits of floating-point values, the workbooks' compressed bytes
+# and the image files' bytes can differ; the tests that rebuild the figures and the
+# supplementary tables then compare the data files' bytes and the workbooks' cells, and
+# atlas.verify_public compares the content of an output whose bytes differ.
+RECORDED_PLATFORM = ("Darwin", "arm64")
+
+
+def this_platform() -> tuple[str, str]:
+    """The operating system and the machine, as platform.system() and platform.machine()."""
+    import platform
+    return platform.system(), platform.machine()
+
+
+def on_recorded_platform() -> bool:
+    return this_platform() == RECORDED_PLATFORM
+
+
 def read_parquet(src: Path | str, columns: list[str] | None = None):
     """A score table, as pd.read_parquet; src is a path or a key of NAMES. On a public
     version a withheld column asked for fails (WithheldColumnError), and the frame returned
