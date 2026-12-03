@@ -1,7 +1,9 @@
-"""The six main figures (A5.3): the scripts run, and run again they give the delivered
-bytes; the TIFF files meet the figure specification (RGB, LZW, 600 dpi, one layer, the
-page's width, at most its height, at most 10 MB); the data files carry the numbers the
-figures print, from manuscript_summaries_v1."""
+"""The six main figures (A5.3): the scripts run, and run again they give the delivered data
+files byte for byte everywhere, and the delivered image files byte for byte on the recorded
+platform (atlas.paths.RECORDED_PLATFORM; elsewhere their bytes may differ); the TIFF files
+meet the figure specification (RGB, LZW, 600 dpi, one layer, the page's width, at most its
+height, at most 10 MB); the data files carry the numbers the figures print, from
+manuscript_summaries_v1."""
 from __future__ import annotations
 
 import os
@@ -16,8 +18,12 @@ REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 from atlas import paths  # noqa: E402
+from atlas.verify_public import IMAGE_SUFFIXES  # noqa: E402
 
 DELIVERED = paths.path("figures")
+ELSEWHERE = (f"the image files are rebuilt byte for byte on the recorded platform "
+             f"({' '.join(paths.RECORDED_PLATFORM)}) only, not here "
+             f"({' '.join(paths.this_platform())}); the data files are compared everywhere")
 PX_WIDTH = round(19.05 / 2.54 * 600)
 PX_MAX_HEIGHT = round(22.23 / 2.54 * 600)
 
@@ -39,11 +45,27 @@ def rebuilt(tmp_path_factory) -> Path:
     return paths.path("figures", out)
 
 
-def test_every_script_runs_and_gives_the_delivered_bytes(rebuilt):
+def _split(names: list[str]) -> tuple[list[str], list[str]]:
+    """The data files (the six figN_data.tsv and legend_facts.md) and the image files."""
+    image = [n for n in names if Path(n).suffix.lower() in IMAGE_SUFFIXES]
+    return [n for n in names if n not in image], image
+
+
+def test_every_script_runs_and_gives_the_delivered_data_files(rebuilt):
     names = sorted(p.name for p in DELIVERED.iterdir())
     assert len(names) == 25
     assert names == sorted(p.name for p in rebuilt.iterdir())
-    for n in names:
+    data, image = _split(names)
+    assert (len(data), len(image)) == (7, 18)
+    for n in data:
+        assert (rebuilt / n).read_bytes() == (DELIVERED / n).read_bytes(), n
+
+
+@pytest.mark.skipif(not paths.on_recorded_platform(), reason=ELSEWHERE)
+def test_the_image_files_are_the_delivered_bytes_on_the_recorded_platform(rebuilt):
+    _, image = _split(sorted(p.name for p in DELIVERED.iterdir()))
+    assert len(image) == 18
+    for n in image:
         assert (rebuilt / n).read_bytes() == (DELIVERED / n).read_bytes(), n
 
 

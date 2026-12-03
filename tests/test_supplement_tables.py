@@ -1,6 +1,9 @@
 """The supplementary tables (A5.5, A6.2): the rows of every sheet, a definition for every
 column, the workbook beside its text files, the free text in the manuscript's words, S3's
-expected correlations, and the tables computed again give the delivered bytes."""
+expected correlations; computed again, the tables give the delivered text files byte for
+byte and the delivered workbooks cell by cell everywhere, and the workbooks' bytes on the
+recorded platform (atlas.paths.RECORDED_PLATFORM; elsewhere their compressed bytes may
+differ)."""
 from __future__ import annotations
 
 import re
@@ -14,8 +17,12 @@ sys.path.insert(0, str(REPO / "src"))
 
 from atlas import paths  # noqa: E402
 from atlas import supplement_tables as st  # noqa: E402
+from atlas import verify_public as vp  # noqa: E402
 
 D = paths.path("supplement")
+ELSEWHERE = (f"the workbooks are rebuilt byte for byte on the recorded platform "
+             f"({' '.join(paths.RECORDED_PLATFORM)}) only, not here "
+             f"({' '.join(paths.this_platform())}); their cells are compared everywhere")
 ROWS = {1: {"predictors": 23}, 2: {"per_gene": 469, "pooled": 115},
         3: {"regions": 39, "unions": 18}, 4: {"regions": 676, "unions": 340},
         5: {"error_models": 24, "error_scale": 40}, 6: {"validation": 15},
@@ -58,13 +65,39 @@ def test_a_seed_beyond_two_to_the_53_is_kept_as_text():
     assert all(isinstance(r[i], str) and r[i].isdigit() for r in rows[1:])
 
 
-def test_computed_again_the_same_bytes(tmp_path):
+@pytest.fixture(scope="module")
+def rebuilt(tmp_path_factory) -> Path:
     _delivered()
-    assert st.main(["--out", str(tmp_path)]) == 0
+    out = tmp_path_factory.mktemp("supplement")
+    assert st.main(["--out", str(out)]) == 0
     names = sorted(p.name for p in D.iterdir())
-    assert len(names) == 40 and names == sorted(p.name for p in tmp_path.iterdir())
+    assert len(names) == 40 and names == sorted(p.name for p in out.iterdir())
+    return out
+
+
+def test_computed_again_the_same_text_files(rebuilt):
+    names = sorted(p.name for p in D.glob("*.tsv"))
+    assert len(names) == 27
     for name in names:
-        assert (tmp_path / name).read_bytes() == (D / name).read_bytes(), name
+        assert (rebuilt / name).read_bytes() == (D / name).read_bytes(), name
+
+
+def test_computed_again_the_same_workbook_cells(rebuilt):
+    """Everywhere: each workbook's sheets (their names and order), each sheet's rows and
+    columns, and every cell, as make verify-public compares a workbook whose bytes differ."""
+    names = sorted(p.name for p in D.glob("*.xlsx"))
+    assert len(names) == 13
+    for name in names:
+        r = vp.compare_workbook(D / name, rebuilt / name)
+        assert r["status"] in (vp.CELLS_IDENTICAL, vp.CELLS_EQUAL), (name, r)
+
+
+@pytest.mark.skipif(not paths.on_recorded_platform(), reason=ELSEWHERE)
+def test_computed_again_the_same_workbook_bytes_on_the_recorded_platform(rebuilt):
+    names = sorted(p.name for p in D.glob("*.xlsx"))
+    assert len(names) == 13
+    for name in names:
+        assert (rebuilt / name).read_bytes() == (D / name).read_bytes(), name
 
 
 def _tsvs():
