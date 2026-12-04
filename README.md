@@ -1,6 +1,6 @@
 # functional-standard-atlas
 
-This repository holds the data, the code and the outputs of the study *Rank-scale reliability ceilings for benchmarking variant effect predictors against saturation genome editing*.
+This repository holds the data, the code and the outputs of the study *Rank-scale reliability ceilings for benchmarking variant effect predictors against saturation genome editing*. This is release 3.0.0 (tag `v3.0.0-submission`). Its archive, which also holds the data and the outputs that git does not, is at Zenodo: doi:10.5281/zenodo.24811671 (all versions: doi:10.5281/zenodo.21828448).
 
 The study brings together saturation genome editing (SGE) measurements of 12 genes from MaveDB and divides their variants into regions by distance from the nearest splice site. For the 9 genes whose score sets deposit error information, it estimates the rank correlation that the measurement itself can support in each region, the rank-scale ceiling, and reads the correlations of up to 23 variant effect predictors against it. The same estimate is applied to the score sets deposited in MaveDB.
 
@@ -123,7 +123,7 @@ data/raw/          source files as published; the scorers' inputs (not in git; i
 data/raw/_previous/ inputs only earlier generations used        (never in the archive)
 data/external/     the previous manuscript's list of variants with a ClinVar record, which atlas.clinvar_status compares with
 data/frozen/       the frozen matrix and its SHA-256 manifest    (not in git; in the archive)
-data/refs/         GRCh38 sequence and annotation, Ensembl 112   (neither in git nor in the archive; downloaded, see level 4)
+data/refs/         GRCh38 sequence and annotation, Ensembl 112; the ClinVar VCF   (neither in git nor in the archive; see level 4)
 manifests/         the record of the delivered figures and tables; the number gate's registration
 manuscript/        the text of the manuscript and of S1 Text, as the number gate reads it
 models/<name>/     a scorer, its environment and its NOTES.md

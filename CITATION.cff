@@ -25,10 +25,14 @@ keywords:
 license: MIT
 license-url: "https://opensource.org/licenses/MIT"
 version: "3.0.0"
+date-released: "2026-12-04"
 identifiers:
   - type: doi
     value: "10.5281/zenodo.21828448"
     description: Concept DOI for all versions of the archived repository
+  - type: doi
+    value: "10.5281/zenodo.24811671"
+    description: DOI of release 3.0.0
 references:
   - type: data
     title: MaveDB
