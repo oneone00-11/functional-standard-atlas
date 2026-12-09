@@ -16,8 +16,9 @@ Every number token of the two texts must be claimed by one of
              record holds, and the entry must be resolved
   cell       a cell of Table 1 or 2, or of S1 Text's Table A or B, the table checked cell
              for cell against its file
-  structure  a rule of this module (citations, cross-references, regions, formulas ...),
-             each with the number of tokens it claims registered per text
+  structure  a rule of this module (citations, cross-references, regions, formulas, the
+             prefix of a DOI in its web address ...), each with the number of tokens it
+             claims registered per text
 and the gate fails, by class, where
   UNCLAIMED        a number has no source
   NOT_PRINTING     a context is there but does not print its row's text (a number changed)
@@ -338,6 +339,9 @@ class Gate:
             S(doc, "region", r"(>50) bp")
             S(doc, "region", r"\b(?:beyond|Beyond|within) (10|50) bp")
             S(doc, "companion range", r"\b(3–50) bp")
+            # the prefix of a DOI in its web address (https://doi.org/10.5281/...): a name, not
+            # a quantity (the suffix's number follows a point and is no token)
+            S(doc, "identifier", r"\bhttps://doi\.org/(10\.\d{4,9})/")
         S("manuscript", "table marker", r"\[Table (\d+): (\d+) rows, (\d+) columns\]|\[End of Table (\d+)\]",
           group=0)                      # the lines of manuscript.txt that open and close a table
         S("manuscript", "list", r"(?<![\w)])\((\d)\)(?= [a-z])")

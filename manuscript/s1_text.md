@@ -24,6 +24,8 @@ C² = 1 − k(k² − 1) / (n(n² − 1)), which tends to 1 − q³ as n grows. 
 
 The ceiling is therefore √(1 − q³) however small the measurement error: 0.94 for q = 0.5, 0.62 for q = 0.85 and 0.30 for q = 0.97. Equation (3) is an upper limit, reached when the errors are small relative to the effects, and larger errors lower the ceiling further. The reliability computed from variances does not register this limit, because it tends to 1 as the errors vanish.
 
+Limits of this kind have been derived for Spearman's correlation between zero-inflated variables, which have a probability mass at zero [24, 25]. When one variable has such a mass q and the other has none, the best possible upper bound is 1 − q³ for the correlation defined from probabilities of concordance and discordance [25]. With average ranks for tied values, as used here, the rank variance of the first variable is smaller by the factor 1 − q³, and the bound becomes √(1 − q³), the ceiling of equation (3).
+
 **3. Predictors that score every variant differently**
 
 By equation (2), a predictor reaches the ceiling only if its ranks are a linear function of the expected ranks. Such a predictor gives equal scores to variants with equal expected ranks, in particular to variants without effect. A predictor that gives every variant a different score has ranks that are a permutation of 1, …, n, so that σ_a = σ_R, and its expected correlation is highest when it orders the variants as their expected ranks do. Because the expected ranks are an average of permutations, the covariance between this order and the expected ranks is at least σ_μ², and the highest expected correlation of a predictor without ties therefore lies between C² and C:

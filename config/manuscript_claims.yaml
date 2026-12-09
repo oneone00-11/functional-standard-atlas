@@ -756,3 +756,30 @@ claims:
   - mavedb.permit
   - mavedb.permit_share
   - mavedb.ceilings.ok
+- id: c81
+  doc: manuscript
+  anchor: Limits of this kind have been derived for Spearman's correlation between variables with a probability
+    mass at zero
+  status: narrative
+  reason: A statement about cited work (references 24 and 25), which no number of this study settles; S1
+    Text section 2 gives the bound derived there and how it becomes the ceiling of equation (3).
+- id: c82
+  doc: manuscript
+  anchor: Stating whether a deposited error is a standard error or a standard deviation, and the number
+    of replicates behind it
+  status: narrative
+  reason: A recommendation. Its premise, that most MaveDB ceilings are lower bounds, is the Results' statement
+    that in 570 of the 820 score sets a deposited standard deviation was used as the standard error (mavedb.ceilings.sd_as_se
+    and mavedb.ceilings.ok, checked there by the gate); “most” itself is no bound statement of the derived
+    quantities.
+- id: c83
+  doc: manuscript
+  anchor: The ceiling rests on a model of measurement error, and the two models used here describe different
+    properties of the data.
+  status: verified
+  constants:
+  - file: src/atlas/rank_cells.py
+    name: MODELS
+    number: '2'
+  reason: The number of error models is the constant MODELS; the sentence writes it as a word, which the
+    number gate does not read. What each model describes is the next sentence (c72).

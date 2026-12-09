@@ -316,37 +316,37 @@ controls.sd_nonsense_over_gap.min	0.1513222338902701	15%	the 10 genes whose nons
 controls.sd_nonsense_over_gap.max	0.5568318855991273	56%	the 10 genes whose nonsense class scatters at least 2 times as widely as the neutral class (spread_ratio; all but BRCA1, BRCA2): sd_nonsense_over_gap, the highest	control_classes_v1.tsv	results_6
 controls.local_corr_nonsense.min	0.45649925110929795	0.46	the 10 genes whose nonsense class scatters at least 2 times as widely as the neutral class (spread_ratio; all but BRCA1, BRCA2): local_corr_nonsense, the lowest	control_classes_v1.tsv	s7_table
 controls.local_corr_nonsense.max	0.8830715720237462	0.88	the 10 genes whose nonsense class scatters at least 2 times as widely as the neutral class (spread_ratio; all but BRCA1, BRCA2): local_corr_nonsense, the highest	control_classes_v1.tsv	s7_table
-pairs.splice3.splice_3_10.genes	7	7	paired tests at splice_3_10, SpliceAI, Pangolin and AlphaGenome against each other: genes (k_genes)	head_to_head_v2.tsv	results_7
-pairs.splice3.splice_3_10.max_abs_delta	0.01599173268514642	0.016	paired tests at splice_3_10, SpliceAI, Pangolin and AlphaGenome against each other: the largest absolute difference of the pooled rho (delta_rho)	head_to_head_v2.tsv	results_7
-pairs.splice3.splice_3_10.ci_include_0	3	3	paired tests at splice_3_10, SpliceAI, Pangolin and AlphaGenome against each other: intervals of the difference that include 0	head_to_head_v2.tsv	results_7
-pairs.splice7.scores	7	7	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: scores	head_to_head_v2.tsv	results_7; methods
-pairs.splice7.pairs	63	63	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: pairs	head_to_head_v2.tsv	results_7; methods
-pairs.splice7.ci_excludes_0	14	14	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: pairs whose interval excludes 0	head_to_head_v2.tsv	results_7
+pairs.splice3.splice_3_10.genes	7	7	paired tests at splice_3_10, SpliceAI, Pangolin and AlphaGenome against each other: genes (k_genes)	head_to_head_v2.tsv	results_5
+pairs.splice3.splice_3_10.max_abs_delta	0.01599173268514642	0.016	paired tests at splice_3_10, SpliceAI, Pangolin and AlphaGenome against each other: the largest absolute difference of the pooled rho (delta_rho)	head_to_head_v2.tsv	results_5
+pairs.splice3.splice_3_10.ci_include_0	3	3	paired tests at splice_3_10, SpliceAI, Pangolin and AlphaGenome against each other: intervals of the difference that include 0	head_to_head_v2.tsv	results_5
+pairs.splice7.scores	7	7	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: scores	head_to_head_v2.tsv	results_5; methods
+pairs.splice7.pairs	63	63	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: pairs	head_to_head_v2.tsv	results_5; methods
+pairs.splice7.ci_excludes_0	14	14	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: pairs whose interval excludes 0	head_to_head_v2.tsv	results_5
 pairs.splice7.ci_excludes_0.splice_3_10	2	2	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: pairs whose interval excludes 0, at splice_3_10	head_to_head_v2.tsv	s10_table
 pairs.splice7.ci_excludes_0.splice_11_50	7	7	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: pairs whose interval excludes 0, at splice_11_50	head_to_head_v2.tsv	s10_table
 pairs.splice7.ci_excludes_0.splice_region	5	5	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: pairs whose interval excludes 0, at splice_region	head_to_head_v2.tsv	s10_table
-pairs.splice7.ci_excludes_0.with_atlas	14	each	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: of those, pairs with a score of AlphaGenome Atlas	head_to_head_v2.tsv	results_7
-pairs.splice7.ci_excludes_0.splice3	0	none	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: of those, pairs between SpliceAI, Pangolin and AlphaGenome	head_to_head_v2.tsv	results_7
-readout.genes	4	4	atlas genes with an RNA readout (BARD1, BRCA1, PALB2, VHL)	rna_readout_v2.json	results_7; methods
-mavedb.published	2803	2,803	published MaveDB score sets: the rows of the survey	mavedb_survey_v2.tsv	results_8; figure_6
-mavedb.permit	2452	2,452	score sets with a per-variant error column or replicates that reproduce the score (permits errors or replicates)	mavedb_survey_v2.tsv	results_8; figure_6
-mavedb.permit_share	0.8747770246164823	87%	the same over all published	mavedb_survey_v2.tsv	results_8
+pairs.splice7.ci_excludes_0.with_atlas	14	each	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: of those, pairs with a score of AlphaGenome Atlas	head_to_head_v2.tsv	results_5
+pairs.splice7.ci_excludes_0.splice3	0	none	paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region: of those, pairs between SpliceAI, Pangolin and AlphaGenome	head_to_head_v2.tsv	results_5
+readout.genes	4	4	atlas genes with an RNA readout (BARD1, BRCA1, PALB2, VHL)	rna_readout_v2.json	methods
+mavedb.published	2803	2,803	published MaveDB score sets: the rows of the survey	mavedb_survey_v2.tsv	results_7; figure_6
+mavedb.permit	2452	2,452	score sets with a per-variant error column or replicates that reproduce the score (permits errors or replicates)	mavedb_survey_v2.tsv	results_7; figure_6
+mavedb.permit_share	0.8747770246164823	87%	the same over all published	mavedb_survey_v2.tsv	results_7
 mavedb.human	1281	1,281	score sets with a human target (human), in every group: the human targets of the stability platform included	mavedb_survey_v2.tsv	s12_table
 mavedb.human_permit	1027	1,027	of these, score sets with error information (the platform's human targets included)	mavedb_survey_v2.tsv	s12_table
 mavedb.human_permit_share	0.8017174082747853	80%	the same over all score sets with a human target (the platform's included)	mavedb_survey_v2.tsv	s12_table
 mavedb.groups	3	3	groups the score sets are summarised in: the stability platform (platform designed_stability, whatever the target), human score sets (otherwise a human target), score sets of other natural targets (the rest); the strata of mavedb_ceilings_v2.tsv	mavedb_survey_v2.tsv; mavedb_ceilings_v2.tsv	methods
-mavedb.published.human	1020	1,020	published human score sets (a human target, outside the stability platform)	mavedb_survey_v2.tsv	results_8; figure_6; s12_table
+mavedb.published.human	1020	1,020	published human score sets (a human target, outside the stability platform)	mavedb_survey_v2.tsv	results_7; figure_6; s12_table
 mavedb.published.other_natural	160	160	published score sets of other natural targets (outside the platform)	mavedb_survey_v2.tsv	figure_6; s12_table
-mavedb.published.designed_stability	1623	1,623	published score sets of the stability platform	mavedb_survey_v2.tsv	results_8; figure_6; s12_table
-mavedb.published.designed_stability_share	0.5790224759186586	more than half	published score sets of the stability platform over all published	mavedb_survey_v2.tsv	results_8
-mavedb.ceilings.candidates.human_share	0.7519607843137255	75%	human score sets with error information (the ceiling candidates of the group human) over the published human score sets	mavedb_survey_v2.tsv; mavedb_ceilings_v2.tsv	results_8
+mavedb.published.designed_stability	1623	1,623	published score sets of the stability platform	mavedb_survey_v2.tsv	results_7; figure_6; s12_table
+mavedb.published.designed_stability_share	0.5790224759186586	more than half	published score sets of the stability platform over all published	mavedb_survey_v2.tsv	results_7
+mavedb.ceilings.candidates.human_share	0.7519607843137255	75%	human score sets with error information (the ceiling candidates of the group human) over the published human score sets	mavedb_survey_v2.tsv; mavedb_ceilings_v2.tsv	results_7
 mavedb.latest_published	2026-07-29	29 July 2026	the latest published_date of the survey's score sets	mavedb_metadata_v2.tsv	methods
-mavedb.audit.weighted	0.9937448559670782	99.4%	the audit: the share of sampled score sets with an error column judged correctly classified, weighted by stratum size	mavedb_survey_reaudit_v2.json	results_8
-mavedb.audit.implied	2436.8	2,437	the audit: score sets implied to permit a ceiling	mavedb_survey_reaudit_v2.json	results_8
-mavedb.audit.implied_lo	2151.878255802352	2,152	the same: the lower end (the strata's Wilson 95% bounds, weighted)	mavedb_survey_reaudit_v2.json	results_8
-mavedb.audit.implied_hi	2447.787238575652	2,448	the same: the upper end	mavedb_survey_reaudit_v2.json	results_8
-mavedb.audit.none_sampled	40	40	the audit: sampled score sets the survey classed as carrying neither	mavedb_survey_reaudit_v2.json	results_8; methods
-mavedb.audit.none_missed	10	10	of these, score sets with usable information	mavedb_survey_reaudit_v2.json	results_8
+mavedb.audit.weighted	0.9937448559670782	99.4%	the audit: the share of sampled score sets with an error column judged correctly classified, weighted by stratum size	mavedb_survey_reaudit_v2.json	results_7
+mavedb.audit.implied	2436.8	2,437	the audit: score sets implied to permit a ceiling	mavedb_survey_reaudit_v2.json	results_7
+mavedb.audit.implied_lo	2151.878255802352	2,152	the same: the lower end (the strata's Wilson 95% bounds, weighted)	mavedb_survey_reaudit_v2.json	results_7
+mavedb.audit.implied_hi	2447.787238575652	2,448	the same: the upper end	mavedb_survey_reaudit_v2.json	results_7
+mavedb.audit.none_sampled	40	40	the audit: sampled score sets the survey classed as carrying neither	mavedb_survey_reaudit_v2.json	results_7; methods
+mavedb.audit.none_missed	10	10	of these, score sets with usable information	mavedb_survey_reaudit_v2.json	results_7
 mavedb.audit.draw_large	30	30	the audit: score sets drawn from each of the larger strata	mavedb_survey_reaudit_v2.json	methods
 mavedb.audit.large_strata	3	3	the audit: strata with that draw	mavedb_survey_reaudit_v2.json	methods
 mavedb.audit.draw_small	12	12	the audit: the smallest stratum, drawn whole (12)	mavedb_survey_reaudit_v2.json	methods
@@ -359,34 +359,34 @@ mavedb.ceilings.insufficient.other_natural	17	17	ceiling candidates with status 
 mavedb.ceilings.no_score_scale_error.designed_stability	0	0	ceiling candidates with status no_score_scale_error in the group designed_stability	mavedb_ceilings_v2.tsv	s12_table
 mavedb.ceilings.no_score_scale_error.human	11	11	ceiling candidates with status no_score_scale_error in the group human	mavedb_ceilings_v2.tsv	s12_table
 mavedb.ceilings.no_score_scale_error.other_natural	0	0	ceiling candidates with status no_score_scale_error in the group other_natural	mavedb_ceilings_v2.tsv	s12_table
-mavedb.ceilings.ok.designed_stability	80	80	ceiling candidates with status ok in the group designed_stability	mavedb_ceilings_v2.tsv	results_8; figure_6; s12_table
-mavedb.ceilings.ok.human	690	690	ceiling candidates with status ok in the group human	mavedb_ceilings_v2.tsv	results_8; figure_6; s12_table
-mavedb.ceilings.ok.other_natural	50	50	ceiling candidates with status ok in the group other_natural	mavedb_ceilings_v2.tsv	results_8; figure_6; s12_table
-mavedb.ceilings.suspicious.designed_stability	1526	1,526	ceiling candidates with status suspicious in the group designed_stability	mavedb_ceilings_v2.tsv	results_8; s12_table
+mavedb.ceilings.ok.designed_stability	80	80	ceiling candidates with status ok in the group designed_stability	mavedb_ceilings_v2.tsv	results_7; figure_6; s12_table
+mavedb.ceilings.ok.human	690	690	ceiling candidates with status ok in the group human	mavedb_ceilings_v2.tsv	results_7; figure_6; s12_table
+mavedb.ceilings.ok.other_natural	50	50	ceiling candidates with status ok in the group other_natural	mavedb_ceilings_v2.tsv	results_7; figure_6; s12_table
+mavedb.ceilings.suspicious.designed_stability	1526	1,526	ceiling candidates with status suspicious in the group designed_stability	mavedb_ceilings_v2.tsv	results_7; s12_table
 mavedb.ceilings.suspicious.human	27	27	ceiling candidates with status suspicious in the group human	mavedb_ceilings_v2.tsv	s12_table
 mavedb.ceilings.suspicious.other_natural	0	0	ceiling candidates with status suspicious in the group other_natural	mavedb_ceilings_v2.tsv	s12_table
-mavedb.ceilings.candidates.designed_stability	1608	1,608	ceiling candidates in the group designed_stability: its score sets with error information	mavedb_ceilings_v2.tsv	results_8; figure_6; s12_table
-mavedb.ceilings.candidates.human	767	767	ceiling candidates in the group human: its score sets with error information	mavedb_ceilings_v2.tsv	results_8; figure_6; s12_table
+mavedb.ceilings.candidates.designed_stability	1608	1,608	ceiling candidates in the group designed_stability: its score sets with error information	mavedb_ceilings_v2.tsv	results_7; figure_6; s12_table
+mavedb.ceilings.candidates.human	767	767	ceiling candidates in the group human: its score sets with error information	mavedb_ceilings_v2.tsv	results_7; figure_6; s12_table
 mavedb.ceilings.candidates.other_natural	77	77	ceiling candidates in the group other_natural: its score sets with error information	mavedb_ceilings_v2.tsv	figure_6; s12_table
-mavedb.ceilings.ok	820	820	score sets with a usable ceiling (status ok)	mavedb_ceilings_v2.tsv	results_8; figure_6
-mavedb.ceilings.sd_as_se	570	570	of these, score sets whose standard error is a deposited standard deviation (method sd_as_se)	mavedb_ceilings_v2.tsv	results_8
-mavedb.rank.not_above_floor	10	10	score sets whose rank-scale ceiling does not exceed its no-signal floor	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.ceilings.ok	820	820	score sets with a usable ceiling (status ok)	mavedb_ceilings_v2.tsv	results_7; figure_6
+mavedb.ceilings.sd_as_se	570	570	of these, score sets whose standard error is a deposited standard deviation (method sd_as_se)	mavedb_ceilings_v2.tsv	results_7
+mavedb.rank.not_above_floor	10	10	score sets whose rank-scale ceiling does not exceed its no-signal floor	mavedb_rank_ceilings_v1.tsv	results_7
 mavedb.rank.not_above_floor.one_experiment	7	7	of these, the most from one experiment (00001214)	mavedb_rank_ceilings_v1.tsv	s12_table
-mavedb.rank.error_column	798	798	score sets estimated from an error column	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.error_column_lower	706	706	of these, the rank-scale ceiling below the variance-scale one (difference < 0)	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.replicates	22	22	score sets estimated from replicates	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.replicates_lower	22	22	of these, the rank-scale ceiling below the variance-scale one (all)	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.human.n	673	673	human score sets estimated from an error column	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.human.variance_median	0.8951012699391547	0.90	human score sets estimated from an error column: the variance-scale ceiling, median	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.human.rank_median	0.8036430360326595	0.80	human score sets estimated from an error column: the rank-scale ceiling, median	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.human.variance_below_0_90	0.5170876671619614	52%	human score sets estimated from an error column: share with a variance-scale ceiling below 0.90	mavedb_rank_ceilings_v1.tsv	abstract; results_8
-mavedb.rank.human.rank_below_0_90	0.7949479940564635	79%	human score sets estimated from an error column: share with a rank-scale ceiling below 0.90	mavedb_rank_ceilings_v1.tsv	abstract; results_8
+mavedb.rank.error_column	798	798	score sets estimated from an error column	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.error_column_lower	706	706	of these, the rank-scale ceiling below the variance-scale one (difference < 0)	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.replicates	22	22	score sets estimated from replicates	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.replicates_lower	22	22	of these, the rank-scale ceiling below the variance-scale one (all)	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.human.n	673	673	human score sets estimated from an error column	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.human.variance_median	0.8951012699391547	0.90	human score sets estimated from an error column: the variance-scale ceiling, median	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.human.rank_median	0.8036430360326595	0.80	human score sets estimated from an error column: the rank-scale ceiling, median	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.human.variance_below_0_90	0.5170876671619614	52%	human score sets estimated from an error column: share with a variance-scale ceiling below 0.90	mavedb_rank_ceilings_v1.tsv	abstract; results_7
+mavedb.rank.human.rank_below_0_90	0.7949479940564635	79%	human score sets estimated from an error column: share with a rank-scale ceiling below 0.90	mavedb_rank_ceilings_v1.tsv	abstract; results_7
 mavedb.rank.human.rank_lower	584	most	human score sets estimated from an error column: the rank-scale ceiling the lower of the two (584 of 673)	mavedb_rank_ceilings_v1.tsv	discussion
-mavedb.rank.median_drop.human	0.09138020892069987	0.09	score sets with a usable ceiling (status ok) in the group human (690): the median variance-scale ceiling minus the median rank-scale ceiling	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.median_drop.other_natural	0.08240839646190956	0.08	score sets with a usable ceiling (status ok) in the group other_natural (50): the median variance-scale ceiling minus the median rank-scale ceiling	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.median_drop.designed_stability	0.004582750048876649	0.00	score sets with a usable ceiling (status ok) in the group designed_stability (80): the median variance-scale ceiling minus the median rank-scale ceiling	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.sge.n	13	13	score sets whose title names saturation genome editing (SGE)	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.sge.variance_min	0.7221282939625412	0.72	score sets whose title names saturation genome editing (SGE): ceiling_v2, the lowest	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.sge.variance_max	0.9943156559485506	0.99	score sets whose title names saturation genome editing (SGE): ceiling_v2, the highest	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.sge.rank_min	0.5140222682686232	0.51	score sets whose title names saturation genome editing (SGE): ceiling_rank_own, the lowest	mavedb_rank_ceilings_v1.tsv	results_8
-mavedb.rank.sge.rank_max	0.8145261805377755	0.81	score sets whose title names saturation genome editing (SGE): ceiling_rank_own, the highest	mavedb_rank_ceilings_v1.tsv	results_8
+mavedb.rank.median_drop.human	0.09138020892069987	0.09	score sets with a usable ceiling (status ok) in the group human (690): the median variance-scale ceiling minus the median rank-scale ceiling	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.median_drop.other_natural	0.08240839646190956	0.08	score sets with a usable ceiling (status ok) in the group other_natural (50): the median variance-scale ceiling minus the median rank-scale ceiling	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.median_drop.designed_stability	0.004582750048876649	0.00	score sets with a usable ceiling (status ok) in the group designed_stability (80): the median variance-scale ceiling minus the median rank-scale ceiling	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.sge.n	13	13	score sets whose title names saturation genome editing (SGE)	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.sge.variance_min	0.7221282939625412	0.72	score sets whose title names saturation genome editing (SGE): ceiling_v2, the lowest	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.sge.variance_max	0.9943156559485506	0.99	score sets whose title names saturation genome editing (SGE): ceiling_v2, the highest	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.sge.rank_min	0.5140222682686232	0.51	score sets whose title names saturation genome editing (SGE): ceiling_rank_own, the lowest	mavedb_rank_ceilings_v1.tsv	results_7
+mavedb.rank.sge.rank_max	0.8145261805377755	0.81	score sets whose title names saturation genome editing (SGE): ceiling_rank_own, the highest	mavedb_rank_ceilings_v1.tsv	results_7

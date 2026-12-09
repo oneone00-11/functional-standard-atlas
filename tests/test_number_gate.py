@@ -122,6 +122,20 @@ def test_a_citation_outside_the_reference_list_and_a_changed_count():
     assert _classes(_run(config=cfg)) == {"STRUCTURE"}
 
 
+def test_the_prefix_of_a_doi_in_its_web_address_is_an_identifier():
+    """The rule identifier claims the prefix of a DOI in its web address, with its count
+    registered; the same number outside a DOI's address has no source."""
+    text = TEXT.replace("fell below 0.5 [1].",
+                        "fell below 0.5 [1], archived under https://doi.org/10.5281/zenodo.123.")
+    cfg = copy.deepcopy(CONFIG)
+    cfg["structure"]["identifier"] = {"manuscript": 1}
+    assert _run(text=text, config=cfg).failures == []
+    assert _classes(_run(text=text)) == {"STRUCTURE"}
+    g = _run(text=text.replace("https://doi.org/10.5281/", "the DOI 10.5281/"), config=cfg)
+    assert _classes(g) == {"UNCLAIMED", "STRUCTURE"}
+    assert any("'10.5281'" in f["message"] for f in g.failures if f["class"] == "UNCLAIMED")
+
+
 def test_a_bound_that_fails_or_whose_phrase_is_gone():
     rec = copy.deepcopy(RECORD)
     rec["bound_statements"][0]["holds"] = False

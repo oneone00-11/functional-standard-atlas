@@ -5,12 +5,13 @@ out of the text of S1 Text, and writes it under manuscript/, so that the gate
 (atlas.number_gate) can be run by anyone, without the Word file:
 
   manuscript/manuscript.txt  the title and short title; every paragraph from Abstract to
-                             the end of Materials and methods, with the figure legends and
-                             the tables' titles and notes where they stand; the two tables
-                             row by row; the descriptions of the supporting information.
-                             Not taken: the title page's authors, affiliation, corresponding
-                             author, e-mail and ORCID lines, and the reference list, of
-                             which one line gives the number of entries.
+                             the reference list (the Acknowledgments included), with the
+                             figure legends and the tables' titles and notes where they
+                             stand; the two tables row by row; the descriptions of the
+                             supporting information. Not taken: the title page's authors,
+                             affiliation, corresponding author, e-mail and ORCID lines,
+                             and the reference list, of which one line gives the number
+                             of entries.
   manuscript/s1_text.md      the text of S1 Text from the line that begins "**S1 Text." to
                              its end, byte for byte; its references carry the numbers of
                              the main text (S1 Text is a PDF typeset from the same source).

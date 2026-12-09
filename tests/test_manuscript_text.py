@@ -39,7 +39,8 @@ def test_the_text_holds_no_personal_line_and_no_reference_list():
     assert lines[0].startswith("Rank-scale reliability ceilings")
     heads = [l for l in lines if l.startswith("# ")]
     assert heads == ["# Abstract", "# Author summary", "# Introduction", "# Results", "# Discussion",
-                     "# Materials and methods", "# References", "# Supporting information"]
+                     "# Materials and methods", "# Acknowledgments", "# References",
+                     "# Supporting information"]
     i = lines.index("# References")
     assert lines[i + 2].endswith("references, not reproduced here]")
     si = lines[lines.index("# Supporting information") + 1:]

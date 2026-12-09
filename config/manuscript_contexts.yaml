@@ -42,7 +42,7 @@ rows:
   hits: 1
 - key: atlas.predictors_core
   doc: manuscript
-  context: scored by up to 23 predictors, and estimated
+  context: scored by up to 23 predictors.
   hits: 1
 - key: atlas.predictors_core
   doc: manuscript
@@ -66,7 +66,7 @@ rows:
   hits: 1
 - key: atlas.genes_error_information
   doc: manuscript
-  context: for the 9 genes with error information the rank correlation
+  context: For the 9 genes with error information, we estimated
   hits: 1
 - key: atlas.genes_error_information
   doc: manuscript
@@ -91,7 +91,7 @@ rows:
 - key: atlas.genes_error_information
   doc: manuscript
   context: estimated for the 9 genes with error information
-  hits: 2
+  hits: 1
 - key: atlas.genes_error_se
   doc: manuscript
   context: as standard errors in 8 genes
@@ -792,6 +792,10 @@ rows:
   doc: manuscript
   context: Across the 7 atlas genes, no difference
   hits: 1
+- key: pairs.splice3.splice_3_10.genes
+  doc: manuscript
+  context: Across the 7 atlas genes, paired tests did not separate
+  hits: 1
 - key: pairs.splice3.splice_3_10.max_abs_delta
   doc: manuscript
   context: at 3–10 bp exceeded 0.016
@@ -823,10 +827,6 @@ rows:
 - key: pairs.splice7.ci_excludes_0.splice3
   doc: manuscript
   context: and none separated SpliceAI, Pangolin and AlphaGenome
-  hits: 1
-- key: readout.genes
-  doc: manuscript
-  context: For the 4 genes with an RNA readout
   hits: 1
 - key: readout.genes
   doc: manuscript
@@ -1546,15 +1546,6 @@ constants:
   - context: the mean bias was within 0.05
     hits: 1
 - constant:
-    file: src/atlas/rank_cells.py
-    name: MODELS
-    number: '2'
-  meaning: 'the error models: the neutral-variant and the deposited-error model'
-  doc: manuscript
-  contexts:
-  - context: and the 2 models used here
-    hits: 1
-- constant:
     file: src/atlas/manuscript_summaries.py
     name: SPLICE3
     number: '3'
@@ -1671,7 +1662,7 @@ constants:
     0 and 1'
   doc: manuscript
   contexts:
-  - context: The dashed line at 0.5 marks the loss-of-function level
+  - context: The dashed line at 0.5, midway between the two medians
     hits: 1
 - constant:
     file: figures/v6/fig1_atlas.py
@@ -1735,7 +1726,7 @@ constants:
   doc: manuscript
   contexts:
   - context: the neutral class, synonymous SNVs with a SpliceAI delta score below 0.1
-    hits: 1
+    hits: 2
   - context: a SpliceAI delta score below 0.1. In the bin
     hits: 1
 - constant:
@@ -2336,6 +2327,9 @@ s1_formulas:
 - because it tends to 1 as the errors vanish
 - are a permutation of 1, …, n
 - has an expected correlation of 1 − q³
+- the best possible upper bound is 1 − q³
+- smaller by the factor 1 − q³
+- the bound becomes √(1 − q³)
 tables:
   table1:
     number: 1
@@ -2661,19 +2655,21 @@ unprinted:
     right: mavedb.rank.median_drop.human
 structure:
   citation:
-    manuscript: 98
-    s1_text: 1
+    manuscript: 100
+    s1_text: 4
   companion range:
     manuscript: 2
   cross-reference:
     manuscript: 17
   equation:
-    s1_text: 8
+    s1_text: 9
   formula:
     manuscript: 3
-    s1_text: 23
+    s1_text: 26
   heading:
     s1_text: 5
+  identifier:
+    manuscript: 1
   list:
     manuscript: 14
   name:

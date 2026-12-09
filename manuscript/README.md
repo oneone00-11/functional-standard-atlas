@@ -9,7 +9,7 @@ tables, so that a reader can run it without the Word file.
 
 | File | What it is |
 |---|---|
-| `manuscript.txt` | Taken from the assembled Word manuscript by `python -m atlas.manuscript_text`: the title and short title; every paragraph from Abstract to the end of Materials and methods, with the figure legends and the tables' titles and notes where they stand; Tables 1 and 2 row by row; the descriptions of the supporting information. The title page's author lines and the reference list are not reproduced; one line gives the number of references. The rules (rule version 1) are in the module's docstring. |
+| `manuscript.txt` | Taken from the assembled Word manuscript by `python -m atlas.manuscript_text`: the title and short title; every paragraph from Abstract to the reference list (the Acknowledgments included), with the figure legends and the tables' titles and notes where they stand; Tables 1 and 2 row by row; the descriptions of the supporting information. The title page's author lines and the reference list are not reproduced; one line gives the number of references. The rules (rule version 1) are in the module's docstring. |
 | `s1_text.md` | The text of S1 Text, byte for byte from its title line to its end; its references carry the numbers of the main text. S1 Text itself is a PDF typeset from the same source. |
 | `SOURCE.json` | The sha256 of the three files read (the Word manuscript, the text of S1 Text and its PDF) and of the two files written. |
 

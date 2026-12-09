@@ -306,13 +306,13 @@
   },
   "results/manuscript_summaries_v1.json": {
    "role": "supp_table",
-   "sha256": "77f405a6d0eb89b0481ef305b796b869fa0d3a2faaae722204bce3c85f91f604",
-   "bytes": 32446
+   "sha256": "1cf76e68209287efde3f8a5f826a9233bbec15afc61eb44101e14cd8a9d74547",
+   "bytes": 32428
   },
   "results/manuscript_summaries_v1.tsv": {
    "role": "supp_table",
-   "sha256": "c2cc20de09340855b4427f6e052f96edb4313965ade0d6f36dff9737cf48848f",
-   "bytes": 71972
+   "sha256": "141cfca150c549a8274bae77bd1a41f10e93c40f867816d422f35cf8643c5e2b",
+   "bytes": 71961
   },
   "results/mapping_summary_v1.json": {
    "role": "supp_table",

@@ -13,7 +13,7 @@ One row per number:
   definition  one sentence: the rows, the filter, what is computed
   sources     the files read, separated by "; "
   section     the part of the manuscript the row was first made for: abstract,
-              author_summary, introduction, results_1 ... results_8, discussion, methods,
+              author_summary, introduction, results_1 ... results_7, discussion, methods,
               table_1, s1_text, figure_N (several separated by "; "); where each number is
               printed is given by config/manuscript_contexts.yaml (atlas.number_gate)
 
@@ -983,7 +983,7 @@ def controls(R: Rows, I: Inputs) -> None:
 
 
 # --------------------------------------------------------------------------------------
-# results 7: paired comparisons and the readout
+# results 5 (its end): paired comparisons; the readout (methods)
 # --------------------------------------------------------------------------------------
 def pairs(R: Rows, I: Inputs) -> None:
     h = I.tsv("head_to_head")
@@ -993,24 +993,24 @@ def pairs(R: Rows, I: Inputs) -> None:
         raise ValueError(f"{len(x)} pairs of the three splice predictors at splice_3_10")
     d = "paired tests at splice_3_10, SpliceAI, Pangolin and AlphaGenome against each other"
     R.add("pairs.splice3.splice_3_10.genes", int(x["k_genes"].iloc[0]), cnt(x["k_genes"].iloc[0]),
-          d + ": genes (k_genes)", src, "results_7")
+          d + ": genes (k_genes)", src, "results_5")
     R.add("pairs.splice3.splice_3_10.max_abs_delta", float(x["delta_rho"].abs().max()),
           dec(x["delta_rho"].abs().max(), 3), d + ": the largest absolute difference of the "
-          "pooled rho (delta_rho)", src, "results_7")
+          "pooled rho (delta_rho)", src, "results_5")
     inc0 = int(((x["boot_ci_lo"] <= 0) & (x["boot_ci_hi"] >= 0)).sum())
     R.add("pairs.splice3.splice_3_10.ci_include_0", inc0, cnt(inc0),
-          d + ": intervals of the difference that include 0", src, "results_7")
+          d + ": intervals of the difference that include 0", src, "results_5")
     fam = h[h["model_a"].isin(SPLICE7) & h["model_b"].isin(SPLICE7)
             & h["stratum"].isin(["splice_3_10", "splice_11_50", "splice_region"])]
     d = ("paired tests among the seven splice scores (SpliceAI, Pangolin, AlphaGenome and the four "
          "scores of AlphaGenome Atlas) at splice_3_10, splice_11_50 and splice_region")
     R.add("pairs.splice7.scores", len(set(fam["model_a"]) | set(fam["model_b"])),
           cnt(len(set(fam["model_a"]) | set(fam["model_b"]))), d + ": scores", src,
-          "results_7; methods")
-    R.add("pairs.splice7.pairs", len(fam), cnt(len(fam)), d + ": pairs", src, "results_7; methods")
+          "results_5; methods")
+    R.add("pairs.splice7.pairs", len(fam), cnt(len(fam)), d + ": pairs", src, "results_5; methods")
     ex = fam[(fam["boot_ci_lo"] > 0) | (fam["boot_ci_hi"] < 0)]
     R.add("pairs.splice7.ci_excludes_0", len(ex), cnt(len(ex)),
-          d + ": pairs whose interval excludes 0", src, "results_7")
+          d + ": pairs whose interval excludes 0", src, "results_5")
     for s in ("splice_3_10", "splice_11_50", "splice_region"):
         n = int((ex["stratum"] == s).sum())
         R.add(f"pairs.splice7.ci_excludes_0.{s}", n, cnt(n),
@@ -1018,29 +1018,29 @@ def pairs(R: Rows, I: Inputs) -> None:
     atlas = ex["model_a"].isin(ATLAS4) | ex["model_b"].isin(ATLAS4)
     R.add("pairs.splice7.ci_excludes_0.with_atlas", int(atlas.sum()),
           "each" if atlas.all() else cnt(atlas.sum()),
-          d + ": of those, pairs with a score of AlphaGenome Atlas", src, "results_7")
+          d + ": of those, pairs with a score of AlphaGenome Atlas", src, "results_5")
     s3 = ex["model_a"].isin(SPLICE3) & ex["model_b"].isin(SPLICE3)
     R.add("pairs.splice7.ci_excludes_0.splice3", int(s3.sum()), word(int(s3.sum())),
-          d + ": of those, pairs between SpliceAI, Pangolin and AlphaGenome", src, "results_7")
+          d + ": of those, pairs between SpliceAI, Pangolin and AlphaGenome", src, "results_5")
     g = I.json("rna_readout_summary")["genes"]
     R.add("readout.genes", len(g), cnt(len(g)), "atlas genes with an RNA readout ("
-          + ", ".join(g) + ")", F("rna_readout_summary"), "results_7; methods")
+          + ", ".join(g) + ")", F("rna_readout_summary"), "methods")
 
 
 # --------------------------------------------------------------------------------------
-# results 8: MaveDB
+# results 7: MaveDB
 # --------------------------------------------------------------------------------------
 def mavedb(R: Rows, I: Inputs) -> None:
     sv = I.tsv("mavedb_survey")
     src = F("mavedb_survey")
     ok = sv["permits"].isin(["errors", "replicates"])
     R.add("mavedb.published", len(sv), cnt(len(sv)), "published MaveDB score sets: the rows of "
-          "the survey", src, "results_8; figure_6")
+          "the survey", src, "results_7; figure_6")
     R.add("mavedb.permit", int(ok.sum()), cnt(ok.sum()),
           "score sets with a per-variant error column or replicates that reproduce the score "
-          "(permits errors or replicates)", src, "results_8; figure_6")
+          "(permits errors or replicates)", src, "results_7; figure_6")
     R.add("mavedb.permit_share", float(ok.mean()), pct(ok.mean()), "the same over all published",
-          src, "results_8")
+          src, "results_7")
     hu = _true(sv["human"])
     R.add("mavedb.human", int(hu.sum()), cnt(hu.sum()),
           "score sets with a human target (human), in every group: the human targets of the "
@@ -1072,16 +1072,16 @@ def mavedb(R: Rows, I: Inputs) -> None:
              "designed_stability": "score sets of the stability platform"}
     for g in MAVEDB_GROUPS:
         R.add(f"mavedb.published.{g}", int(pub[g]), cnt(pub[g]), "published " + words[g], src,
-              ("results_8; " if g != "other_natural" else "") + "figure_6; s12_table")
+              ("results_7; " if g != "other_natural" else "") + "figure_6; s12_table")
     share = float(pub["designed_stability"] / len(sv))
     R.add("mavedb.published.designed_stability_share", share,
           "more than half" if share > 0.5 else pct(share),
-          "published score sets of the stability platform over all published", src, "results_8")
+          "published score sets of the stability platform over all published", src, "results_7")
     n_hc = int((grp[ok] == "human").sum())
     R.add("mavedb.ceilings.candidates.human_share", n_hc / int(pub["human"]),
           pct(n_hc / int(pub["human"])),
           "human score sets with error information (the ceiling candidates of the group human) "
-          "over the published human score sets", [src, F("mavedb_ceilings")], "results_8")
+          "over the published human score sets", [src, F("mavedb_ceilings")], "results_7")
     md = I.tsv("mavedb_metadata")
     last = str(md["published_date"].max())
     y, mo, dd = (int(t) for t in last.split("-"))
@@ -1095,19 +1095,19 @@ def mavedb(R: Rows, I: Inputs) -> None:
     w = ra["weighted"]["proportion"]
     R.add("mavedb.audit.weighted", float(w), pct(w, 1),
           "the audit: the share of sampled score sets with an error column judged correctly "
-          "classified, weighted by stratum size", src, "results_8")
+          "classified, weighted by stratum size", src, "results_7")
     im = ra["implied_permits"]["all"]
     R.add("mavedb.audit.implied", float(im["permits"]), cnt(im["permits"]),
-          "the audit: score sets implied to permit a ceiling", src, "results_8")
+          "the audit: score sets implied to permit a ceiling", src, "results_7")
     R.add("mavedb.audit.implied_lo", float(im["range"][0]), cnt(im["range"][0]),
-          "the same: the lower end (the strata's Wilson 95% bounds, weighted)", src, "results_8")
+          "the same: the lower end (the strata's Wilson 95% bounds, weighted)", src, "results_7")
     R.add("mavedb.audit.implied_hi", float(im["range"][1]), cnt(im["range"][1]),
-          "the same: the upper end", src, "results_8")
+          "the same: the upper end", src, "results_7")
     R.add("mavedb.audit.none_sampled", int(ra["none"]["sampled"]), cnt(ra["none"]["sampled"]),
           "the audit: sampled score sets the survey classed as carrying neither", src,
-          "results_8; methods")
+          "results_7; methods")
     R.add("mavedb.audit.none_missed", int(ra["none"]["missed"]), cnt(ra["none"]["missed"]),
-          "of these, score sets with usable information", src, "results_8")
+          "of these, score sets with usable information", src, "results_7")
     draw = ra["draw"]
     R.add("mavedb.audit.draw_large", int(draw["conventional"]), cnt(draw["conventional"]),
           "the audit: score sets drawn from each of the larger strata", src, "methods")
@@ -1124,9 +1124,9 @@ def mavedb(R: Rows, I: Inputs) -> None:
     for st in tab.index:
         for g in tab.columns:
             if st == "ok":
-                sec = "results_8; figure_6; s12_table"
+                sec = "results_7; figure_6; s12_table"
             elif (st, g) == ("suspicious", "designed_stability"):
-                sec = "results_8; s12_table"
+                sec = "results_7; s12_table"
             else:
                 sec = "s12_table"
             R.add(f"mavedb.ceilings.{st}.{g}", int(tab.loc[st, g]), cnt(tab.loc[st, g]),
@@ -1134,14 +1134,14 @@ def mavedb(R: Rows, I: Inputs) -> None:
     for g in tab.columns:
         R.add(f"mavedb.ceilings.candidates.{g}", int(tab[g].sum()), cnt(tab[g].sum()),
               f"ceiling candidates in the group {g}: its score sets with error information", src,
-              ("results_8; " if g != "other_natural" else "") + "figure_6; s12_table")
+              ("results_7; " if g != "other_natural" else "") + "figure_6; s12_table")
     R.add("mavedb.ceilings.ok", int(tab.loc["ok"].sum()), cnt(tab.loc["ok"].sum()),
-          "score sets with a usable ceiling (status ok)", src, "results_8; figure_6")
+          "score sets with a usable ceiling (status ok)", src, "results_7; figure_6")
     okc = c[c["status"] == "ok"]
     R.add("mavedb.ceilings.sd_as_se", int((okc["method"] == "sd_as_se").sum()),
           cnt((okc["method"] == "sd_as_se").sum()),
           "of these, score sets whose standard error is a deposited standard deviation "
-          "(method sd_as_se)", src, "results_8")
+          "(method sd_as_se)", src, "results_7")
 
     r = I.tsv("mavedb_rank_ceilings")
     src = F("mavedb_rank_ceilings")
@@ -1149,39 +1149,39 @@ def mavedb(R: Rows, I: Inputs) -> None:
     nf = ok[~_true(ok["above_floor"])]
     R.add("mavedb.rank.not_above_floor", len(nf), cnt(len(nf)),
           "score sets whose rank-scale ceiling does not exceed its no-signal floor", src,
-          "results_8")
+          "results_7")
     exp = nf["urn"].str.extract(r"urn:mavedb:(\d+)-")[0].value_counts()
     R.add("mavedb.rank.not_above_floor.one_experiment", int(exp.iloc[0]), cnt(exp.iloc[0]),
           f"of these, the most from one experiment ({exp.index[0]})", src, "s12_table")
     er = ok[ok["method"] != "replicates"]
     rp = ok[ok["method"] == "replicates"]
     R.add("mavedb.rank.error_column", len(er), cnt(len(er)),
-          "score sets estimated from an error column", src, "results_8")
+          "score sets estimated from an error column", src, "results_7")
     R.add("mavedb.rank.error_column_lower", int((er["difference"] < 0).sum()),
           cnt((er["difference"] < 0).sum()),
           "of these, the rank-scale ceiling below the variance-scale one (difference < 0)", src,
-          "results_8")
+          "results_7")
     R.add("mavedb.rank.replicates", len(rp), cnt(len(rp)),
-          "score sets estimated from replicates", src, "results_8")
+          "score sets estimated from replicates", src, "results_7")
     R.add("mavedb.rank.replicates_lower", int((rp["difference"] < 0).sum()),
           cnt((rp["difference"] < 0).sum()),
           "of these, the rank-scale ceiling below the variance-scale one ("
-          + ("all" if (rp["difference"] < 0).all() else "not all") + ")", src, "results_8")
+          + ("all" if (rp["difference"] < 0).all() else "not all") + ")", src, "results_7")
     h = er[er["stratum"] == "human"]
     d = "human score sets estimated from an error column"
-    R.add("mavedb.rank.human.n", len(h), cnt(len(h)), d, src, "results_8")
+    R.add("mavedb.rank.human.n", len(h), cnt(len(h)), d, src, "results_7")
     R.add("mavedb.rank.human.variance_median", float(h["ceiling_v2"].median()),
           dec(h["ceiling_v2"].median()), d + ": the variance-scale ceiling, median", src,
-          "results_8")
+          "results_7")
     R.add("mavedb.rank.human.rank_median", float(h["ceiling_rank_own"].median()),
           dec(h["ceiling_rank_own"].median()), d + ": the rank-scale ceiling, median", src,
-          "results_8")
+          "results_7")
     R.add("mavedb.rank.human.variance_below_0_90", float((h["ceiling_v2"] < CEILING_LOW).mean()),
           pct((h["ceiling_v2"] < CEILING_LOW).mean()), d + ": share with a variance-scale ceiling "
-          "below 0.90", src, "abstract; results_8")
+          "below 0.90", src, "abstract; results_7")
     R.add("mavedb.rank.human.rank_below_0_90", float((h["ceiling_rank_own"] < CEILING_LOW).mean()),
           pct((h["ceiling_rank_own"] < CEILING_LOW).mean()), d + ": share with a rank-scale "
-          "ceiling below 0.90", src, "abstract; results_8")
+          "ceiling below 0.90", src, "abstract; results_7")
     R.add("mavedb.rank.human.rank_lower", int((h["difference"] < 0).sum()), "most",
           d + f": the rank-scale ceiling the lower of the two ({int((h['difference'] < 0).sum())}"
           f" of {len(h)})", src, "discussion")
@@ -1193,15 +1193,15 @@ def mavedb(R: Rows, I: Inputs) -> None:
         R.add(f"mavedb.rank.median_drop.{g}", drop, dec(drop),
               f"score sets with a usable ceiling (status ok) in the group {g} ({len(x)}): the "
               "median variance-scale ceiling minus the median rank-scale ceiling", src,
-              "results_8")
+              "results_7")
     sg = ok[ok["title"].astype(str).str.contains(SGE_TITLE)]
     d = "score sets whose title names saturation genome editing (SGE)"
-    R.add("mavedb.rank.sge.n", len(sg), cnt(len(sg)), d, src, "results_8")
+    R.add("mavedb.rank.sge.n", len(sg), cnt(len(sg)), d, src, "results_7")
     for col, tag in (("ceiling_v2", "variance"), ("ceiling_rank_own", "rank")):
         R.add(f"mavedb.rank.sge.{tag}_min", float(sg[col].min()), dec(sg[col].min()),
-              d + f": {col}, the lowest", src, "results_8")
+              d + f": {col}, the lowest", src, "results_7")
         R.add(f"mavedb.rank.sge.{tag}_max", float(sg[col].max()), dec(sg[col].max()),
-              d + f": {col}, the highest", src, "results_8")
+              d + f": {col}, the highest", src, "results_7")
 
 
 # --------------------------------------------------------------------------------------

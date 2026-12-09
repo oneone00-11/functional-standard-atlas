@@ -3,20 +3,20 @@
  "read": {
   "manuscript": {
    "file": "Manuscript.docx",
-   "sha256": "259d86eb43e45ee9e0bb8f29f4e64cfae4a7f08327019110c432d8d85f466432"
+   "sha256": "7a4162d379b97122e85c03ff88b44c299297b80641da26f6041d264ea08a4a29"
   },
   "s1_text_source": {
    "file": "S1_Text_text.md",
-   "sha256": "30a4a17ce26f0403e43b3bdfc790556417aab615c3457181fbd45f2eb1e27e3a"
+   "sha256": "ecb8002fdec4da692de559013c58020c14d9f23998e0fede76672b621835552d"
   },
   "s1_text_pdf": {
    "file": "S1_Text.pdf",
-   "sha256": "ae1d3a9a69e63be0e8e79b10423b872825db279dfbcdd0d2cd5b742a7c3a6a35"
+   "sha256": "aa306aade7006ca9990f5d42c6d9e632b716e3bdd3d2452b57d4a297752a49d6"
   }
  },
  "written": {
-  "manuscript.txt": "436d2090c48687f106f32cfa4676f12c9a0a088361439bea7af7de059578a3ef",
-  "s1_text.md": "30a4a17ce26f0403e43b3bdfc790556417aab615c3457181fbd45f2eb1e27e3a"
+  "manuscript.txt": "01f312c53f49b6eef20275ed5a5765ddba5bb32e1282bdaec3c4fcfde0f7c1a1",
+  "s1_text.md": "ecb8002fdec4da692de559013c58020c14d9f23998e0fede76672b621835552d"
  },
  "rules": "see the docstring of atlas.manuscript_text (rule version 1) and manuscript/README.md"
 }
