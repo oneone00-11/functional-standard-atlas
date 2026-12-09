@@ -10,7 +10,7 @@ A companion study calibrates splice predictors on these genes; it analyses varia
 
 - **The measurements.** The score sets of the 7 atlas genes (BAP1, BARD1, BRCA1, BRCA2, PALB2, RAD51C, VHL), mapped to GRCh38 and frozen in `data/frozen/frozen-matrix-v1.parquet` (64,178 variants, 46,392 of them SNVs); the 5 additional genes' measurements (CTCF, RAD51D, SBDS, SFPQ, XRCC2) in `results/additional_genes_measurements_v1.tsv`. Neither holds a predictor score; together they are the matrix of functional measurements the manuscript describes. The third-party files they were built from are in `data/raw/`.
 - **The scorers.** One directory per predictor under `models/`, each with its own environment, its scoring script and a `NOTES.md` that records how and when its scores were obtained.
-- **The analysis.** `src/atlas/`: the regions, the rank correlations, the rank-scale ceiling under the neutral-variant model and the deposited-error model, its self-test and its validation against replicates, the control classes, the paired comparisons, and the ceilings of the MaveDB score sets.
+- **The analysis.** `src/atlas/`: the regions, the rank correlations, the rank-scale ceiling under the neutral-variant model and the deposited-error model, its self-test and its validation against replicates, the control classes, the paired comparisons, and the ceilings of the MaveDB score sets. `atlas.ceiling` estimates the ceiling for any table of scores and standard errors (see 'Estimating the ceiling of your own score table').
 - **The manuscript's layer.** The derived quantities every number of the text is taken from (`results/manuscript_summaries_v1.tsv` and `.json`), Tables 1 and 2, the six figures (`results/figures_v6/`), the 13 supplementary tables (`results/supplement_v6/`), and the text of the manuscript and of S1 Text (`manuscript/`). `make check-manuscript` checks every number of the two texts against its source and every sentence of the abstract, author summary, results and discussion against what it rests on.
 
 ## Scores this release does not redistribute
@@ -18,6 +18,74 @@ A companion study calibrates splice predictors on these genes; it analyses varia
 **What this release leaves out.** Scores of AlphaGenome and AlphaGenome Atlas are restricted to non-commercial research use and are not redistributed. Neither the archive of this release nor the repository at its tag holds any of them. The release holds instead (1) the score tables with every other predictor column, (2) every statistic derived from the withheld columns that the manuscript reports, (3) a record of each withheld column (number of rows, number of scored variants and SHA-256), and (4) the scripts that recompute the columns for users who register for the API. No conclusion of the study rests on these columns alone.
 
 The score tables are `results/score_matrix_atlas_v3_public.parquet` (the atlas genes) and `results/external_scores_v2_public.parquet` (the additional genes' intronic SNVs); their records are the files of the same names ending `.record.json`. The rule that keeps the scores out is `CONVENTIONS.md` rule 7.
+
+## Estimating the ceiling of your own score table
+
+The manuscript recommends reporting each correlation beside the rank-scale ceiling of the same variants. `atlas.ceiling` estimates that ceiling, with its 95% interval and its no-signal floor, for any table that gives each variant a score and a standard error, under the manuscript's deposited-error model: Gaussian errors on one scale for all the variants, the square root of their mean squared standard error. It needs a clone of the repository after `make setup` (level 1 below) and no other file. The table is a CSV or TSV file with a header line and one row per variant, its columns named on the command line: `--score` (by default `score`), `--se` (by default `se`), `--id` for the variants' identifiers (by default the row number) and `--predictor` for any number of predictor columns.
+
+`examples/ceiling_example.tsv` is a synthetic table of 400 variants, 292 of them without effect, with a synthetic predictor; `examples/make_ceiling_example.py` writes it. Three of its rows have no usable standard error and are dropped.
+
+```bash
+PYTHONPATH=src .venv/bin/python -m atlas.ceiling examples/ceiling_example.tsv --id variant --predictor predictor
+```
+
+```
+ceiling_example.tsv: 397 variants counted, 3 dropped (a variant counts where its score
+and standard error are finite and the standard error is above 0). Deposited-error model:
+Gaussian errors with one pooled standard error, 0.34. Rank-scale ceiling 0.64 (95%
+interval 0.58 to 0.72, 1,000 bootstrap resamples); no-signal floor 0.32 (500 data sets
+without effect). The ceiling is estimable: the lower bound of its interval is above the
+floor. Variance-scale ceiling of the same variants: 0.85. predictor: rho 0.30, rho /
+ceiling 0.47 (95% interval 0.32 to 0.61). Seeds 10809105079487721428 and
+12307664455811480333.
+
+{
+ "n": 397,
+ "n_dropped": 3,
+ "pooled_se": 0.33998800227016457,
+ "ceiling": 0.6424822357551012,
+ "ceiling_lo": 0.5833784673035081,
+ "ceiling_hi": 0.7157178558029639,
+ "floor": 0.3237240835753843,
+ "estimable": true,
+ "variance_scale_ceiling": 0.8516804957820023,
+ "rank_reliability": 0.4127834232608734,
+ "predictors": {
+  "predictor": {
+   "rho": 0.3044347730903746,
+   "rho_over_ceiling": 0.47384154167714265,
+   "rho_over_ceiling_lo": 0.3199413894326383,
+   "rho_over_ceiling_hi": 0.6106999713978637,
+   "note": null
+  }
+ },
+ "bootstrap": 1000,
+ "nulls": 500,
+ "seed": 10809105079487721428,
+ "null_seed": 12307664455811480333,
+ "name": "ceiling_example.tsv",
+ "seconds": 14.2
+}
+```
+
+The paragraph rounds; the JSON that follows it holds every number in full, and `--out FILE` also writes it to a file. Its fields:
+
+- `n`, `n_dropped`: the variants counted, those with a finite score and a standard error above 0, and the rows dropped. A table with fewer than 30 variants counted is refused, as the manuscript estimates no ceiling on fewer.
+- `pooled_se`: the error scale, the square root of the mean squared standard error of the variants counted.
+- `ceiling`: the rank-scale ceiling, the square root of the expected Spearman correlation between two independent measurements of the same variants. `ceiling_lo` and `ceiling_hi`: its 95% interval, from `bootstrap` resamples of the variants (1,000 by default, as in the manuscript).
+- `floor`: the no-signal floor, the 95th percentile of the estimates from `nulls` simulated data sets without effect (500 by default, as in the manuscript). `estimable`: whether the lower bound of the interval exceeds the floor.
+- `variance_scale_ceiling`: √(max(0, 1 − mean(SE²) / var(score))), the ceiling of the same variants on the variance scale, for comparison.
+- `rank_reliability`: the expected Spearman correlation between two independent measurements itself; the ceiling is its square root, or 0 where it is negative.
+- `predictors`: for each `--predictor` column, Spearman's ρ with the score (average ranks for ties) and, where the ceiling is estimable, ρ / ceiling with a 95% interval from the same resamples, each of which gives both a correlation and a ceiling. Where the ceiling is not estimable, ρ / ceiling is not given. A predictor column must have a value for every variant counted, so restrict the table to the variants a predictor scores first. The command does not orient a predictor: one whose high values go with low scores gives a negative ρ.
+- `seed`, `null_seed` and `name`: the seeds come from `--name` (by default the table's file name) and the identifiers of the variants counted, so the same table always gives the same numbers. `seconds`: the time taken.
+
+This is the deposited-error model. The neutral-variant model, which the manuscript reports first, takes the error from the scatter of variants without effect and needs a neutral class (synonymous SNVs with a SpliceAI delta score below 0.1), which a table of scores and standard errors does not provide; it is in `atlas.error_models`. Three cautions, all from the manuscript:
+
+1. Compute the ceiling on the same variants as the correlation it is reported beside.
+2. A deposited standard deviation may describe the spread of replicates and not the error of their mean. A ceiling computed from it is then a lower bound.
+3. The estimate is biased upward where the signal is weak. Compare each ceiling with its no-signal floor, and report no ρ / ceiling where the ceiling is not estimable.
+
+With the default settings, on a MacBook Pro with an Apple M5 and one process, the example takes about 15 seconds and a MaveDB score set of 1,149 variants about 33 seconds. On another platform the last digits of the JSON's numbers can differ (see 'What "byte-identical" means here' below), and `seconds` differs from run to run.
 
 ## Reproducing the study
 
@@ -124,6 +192,7 @@ data/raw/_previous/ inputs only earlier generations used        (never in the ar
 data/external/     the previous manuscript's list of variants with a ClinVar record, which atlas.clinvar_status compares with
 data/frozen/       the frozen matrix and its SHA-256 manifest    (not in git; in the archive)
 data/refs/         GRCh38 sequence and annotation, Ensembl 112; the ClinVar VCF   (neither in git nor in the archive; see level 4)
+examples/          a synthetic score table for atlas.ceiling and the script that writes it
 manifests/         the record of the delivered figures and tables; the number gate's registration
 manuscript/        the text of the manuscript and of S1 Text, as the number gate reads it
 models/<name>/     a scorer, its environment and its NOTES.md
